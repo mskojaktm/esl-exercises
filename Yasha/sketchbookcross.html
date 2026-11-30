@@ -1,0 +1,667 @@
+<!-- ... existing code ... -->
+    .cw-cell.cell-focused.status-wrong {
+      background-color: #fecaca;
+      box-shadow: 0 0 0 2.5px #dc2626;
+    }
+
+    .cw-cell.cell-locked {
+      background-color: #f1f5f9;
+    }
+
+    .cw-cell.cell-locked.status-correct {
+      background-color: #dcfce7;
+    }
+
+    .cw-cell.cell-locked.status-wrong {
+      background-color: #fee2e2;
+    }
+
+    .cw-cell.cell-hinted .cw-input {
+      color: #4f46e5;
+      font-weight: 800;
+    }
+
+    .cw-number {
+      position: absolute;
+<!-- ... existing code ... -->
+      <!-- Left Column: Crossword Grid + Controls -->
+      <section class="lg:col-span-7 xl:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="active-clue-banner" class="text-xs sm:text-sm font-semibold text-slate-700 bg-amber-100/80 border border-amber-300/70 px-3 py-1.5 rounded-lg">
+              1 Down (10 letters · 2 words)
+            </span>
+            <span id="attempts-badge" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+              Attempts left: <strong id="attempts-count" class="font-extrabold text-indigo-600">5</strong> / 5
+            </span>
+          </div>
+          <span class="text-xs text-slate-400 hidden sm:inline">
+            Click active cell again to switch direction
+          </span>
+        </div>
+
+        <!-- Horizontally scrollable wrapper for narrow screens -->
+        <div class="w-full overflow-x-auto pb-2 flex justify-start sm:justify-center">
+          <div id="crossword-grid" class="cw-grid" role="grid" aria-label="Crossword Grid"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+          <button
+            id="btn-check-word"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 disabled:opacity-45 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-400"
+          >
+            Check word
+          </button>
+          <button
+            id="btn-hint"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 active:bg-amber-200 disabled:opacity-45 disabled:cursor-not-allowed text-amber-800 border border-amber-300 font-semibold text-sm transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300"
+          >
+            Hint (<span id="hint-quota-label">0/3</span>)
+          </button>
+          <button
+            id="btn-check"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 active:bg-sky-200 text-sky-700 border border-sky-200 font-semibold text-sm transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-300"
+          >
+            Check all
+          </button>
+          <button
+            id="btn-show"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-700 border border-emerald-200 font-semibold text-sm transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-300"
+          >
+            Show answers
+          </button>
+          <button
+            id="btn-clear"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-semibold text-sm transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-300"
+          >
+            Clear
+          </button>
+        </div>
+
+        <!-- Feedback Status Bar -->
+        <div
+          id="feedback-box"
+          class="hidden mt-4 px-4 py-3 rounded-xl text-sm font-semibold border transition-all"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </section>
+<!-- ... existing code ... -->
+    // State structures
+    const MAX_ATTEMPTS_PER_WORD = 5;
+    const HINT_LENGTH_RATIO = 0.35; // Up to 35% of each word's letters can be revealed as hints
+
+    const cellMatrix = Array.from({ length: NUM_ROWS }, () =>
+      Array.from({ length: NUM_COLS }, () => null)
+    );
+    const wordState = {};
+    let activeWordId = CROSSWORD_DATA[0].id;
+    let focusedCoord = { row: CROSSWORD_DATA[0].row, col: CROSSWORD_DATA[0].col };
+
+    /**
+     * Calculate maximum proportional letter hints allowed for a given word length.
+     */
+    function getMaxHintsForWord(word) {
+      return Math.max(1, Math.floor(word.answer.length * HINT_LENGTH_RATIO));
+    }
+
+    /**
+     * Initialize per-word attempts, hint usage, and lock states.
+     */
+    function initWordStates() {
+      CROSSWORD_DATA.forEach((word) => {
+        wordState[word.id] = {
+          attemptsLeft: MAX_ATTEMPTS_PER_WORD,
+          hintsUsed: 0,
+          maxHints: getMaxHintsForWord(word),
+          solved: false,
+          locked: false
+        };
+      });
+    }
+
+    /**
+     * Return an ordered array of cell objects belonging to a word.
+     */
+    function getWordCells(word) {
+      const cells = [];
+      for (let i = 0; i < word.answer.length; i++) {
+        const r = word.direction === 'down' ? word.row + i : word.row;
+        const c = word.direction === 'across' ? word.col + i : word.col;
+        if (cellMatrix[r][c]) {
+          cells.push(cellMatrix[r][c]);
+        }
+      }
+      return cells;
+    }
+
+    /**
+     * Check whether a specific cell should be read-only (hinted or part of a locked/solved word).
+     */
+    function isCellLocked(cell) {
+      if (!cell) return true;
+      if (cell.hinted) return true;
+      return cell.words.some((wId) => wordState[wId] && wordState[wId].locked);
+    }
+
+    /**
+     * Sync readOnly attributes and visual lock classes on all grid inputs.
+     */
+    function syncCellLockStates() {
+      for (let r = 0; r < NUM_ROWS; r++) {
+        for (let c = 0; c < NUM_COLS; c++) {
+          const cell = cellMatrix[r][c];
+          if (!cell) continue;
+          const locked = isCellLocked(cell);
+          cell.inputEl.readOnly = locked;
+          cell.wrapperEl.classList.toggle('cell-locked', locked);
+          cell.wrapperEl.classList.toggle('cell-hinted', Boolean(cell.hinted));
+        }
+      }
+    }
+
+    /**
+     * Populate the 2D cellMatrix from CROSSWORD_DATA with solutions, word links, and numbers.
+     */
+    function buildCellMatrix() {
+      CROSSWORD_DATA.forEach((word) => {
+        for (let i = 0; i < word.answer.length; i++) {
+          const r = word.direction === 'down' ? word.row + i : word.row;
+          const c = word.direction === 'across' ? word.col + i : word.col;
+
+          if (!cellMatrix[r][c]) {
+            cellMatrix[r][c] = {
+              row: r,
+              col: c,
+              solution: word.answer[i],
+              words: [],
+              number: null,
+              hinted: false,
+              wrapperEl: null,
+              inputEl: null
+            };
+          }
+
+          cellMatrix[r][c].words.push(word.id);
+
+          if (i === 0) {
+            cellMatrix[r][c].number = word.number;
+          }
+        }
+      });
+    }
+
+    /**
+     * Render the interactive crossword grid cells, clue numbers, and inputs into the DOM.
+     */
+    function renderGrid() {
+// ... existing code ...
+          // Fallback for mobile virtual keyboards where keydown may report 'Unidentified'
+          input.addEventListener('input', () => {
+            if (isCellLocked(cellData)) {
+              input.value = cellData.hinted ? cellData.solution : input.value.slice(0, 1);
+              return;
+            }
+            const cleaned = input.value.replace(/[^a-zA-Z]/g, '').toUpperCase();
+            if (cleaned.length > 0) {
+              clearValidationStyles();
+              input.value = cleaned.slice(-1);
+              moveCursorInActiveWord(1);
+            } else {
+              input.value = '';
+            }
+          });
+
+          wrapper.appendChild(input);
+// ... existing code ...
+        const arrowSymbol = word.direction === 'across' ? '&rarr;' : '&darr;';
+        const state = wordState[word.id];
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between gap-1 mb-1">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-800 text-white text-xs font-bold shrink-0">
+              <span>${word.number}</span>
+              <span>${arrowSymbol}</span>
+            </span>
+            <span class="text-[11px] font-semibold text-slate-500 text-right leading-tight">
+              ${formatLengthBadge(word)}
+            </span>
+          </div>
+          <div class="my-1 flex items-center justify-center">
+            ${word.svg}
+          </div>
+          <div class="w-full mt-1 pt-1 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-semibold">
+            <span id="clue-attempts-${word.id}" class="text-slate-600">
+              Tries: ${state.attemptsLeft}/${MAX_ATTEMPTS_PER_WORD}
+            </span>
+            <span id="clue-hints-${word.id}" class="text-indigo-600">
+              Hints: ${state.hintsUsed}/${state.maxHints}
+            </span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          selectWord(word.id, true);
+        });
+// ... existing code ...
+    /**
+     * Handle keyboard input: letters, Backspace, Delete, and Arrow keys.
+     */
+    function handleKeyDown(e, r, c) {
+      const key = e.key;
+      const cell = cellMatrix[r][c];
+
+      // Single A-Z letter entry
+      if (/^[a-zA-Z]$/.test(key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        if (isCellLocked(cell)) {
+          moveCursorInActiveWord(1);
+          return;
+        }
+        clearValidationStyles();
+        cell.inputEl.value = key.toUpperCase();
+        moveCursorInActiveWord(1);
+        return;
+      }
+
+      // Backspace: clear current cell (if unlocked), or step back and clear previous unlocked cell
+      if (key === 'Backspace') {
+        e.preventDefault();
+        if (!isCellLocked(cell) && cell.inputEl.value !== '') {
+          clearValidationStyles();
+          cell.inputEl.value = '';
+        } else {
+          const word = CROSSWORD_DATA.find((w) => w.id === activeWordId);
+          if (!word) return;
+          const offset =
+            word.direction === 'across' ? c - word.col : r - word.row;
+          if (offset > 0) {
+            const prevRow = word.direction === 'down' ? r - 1 : r;
+            const prevCol = word.direction === 'across' ? c - 1 : c;
+            focusedCoord = { row: prevRow, col: prevCol };
+            const prevCell = cellMatrix[prevRow][prevCol];
+            if (prevCell) {
+              if (!isCellLocked(prevCell)) {
+                clearValidationStyles();
+                prevCell.inputEl.value = '';
+              }
+              prevCell.inputEl.focus();
+            }
+            updateHighlight();
+          }
+        }
+        return;
+      }
+
+      if (key === 'Delete') {
+        e.preventDefault();
+        if (!isCellLocked(cell)) {
+          clearValidationStyles();
+          cell.inputEl.value = '';
+        }
+        return;
+      }
+
+      // Arrow navigation
+// ... existing code ...
+      // Update top banner, attempts counter, and hint button quota
+      if (activeWord) {
+        const dirLabel = activeWord.direction === 'across' ? 'Across' : 'Down';
+        const state = wordState[activeWord.id];
+
+        document.getElementById('active-clue-banner').textContent =
+          `${activeWord.number} ${dirLabel} (${formatLengthBadge(activeWord)})`;
+
+        const attemptsBadge = document.getElementById('attempts-badge');
+        const attemptsCountEl = document.getElementById('attempts-count');
+        attemptsCountEl.textContent = state.attemptsLeft;
+
+        attemptsBadge.className =
+          'inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg border ';
+        if (state.solved) {
+          attemptsBadge.className += 'bg-emerald-50 text-emerald-700 border-emerald-200';
+          attemptsCountEl.className = 'font-extrabold text-emerald-700';
+        } else if (state.attemptsLeft <= 1) {
+          attemptsBadge.className += 'bg-rose-50 text-rose-700 border-rose-200';
+          attemptsCountEl.className = 'font-extrabold text-rose-700';
+        } else if (state.attemptsLeft <= 2) {
+          attemptsBadge.className += 'bg-amber-50 text-amber-800 border-amber-200';
+          attemptsCountEl.className = 'font-extrabold text-amber-700';
+        } else {
+          attemptsBadge.className += 'bg-slate-100 text-slate-700 border-slate-200';
+          attemptsCountEl.className = 'font-extrabold text-indigo-600';
+        }
+
+        const checkWordBtn = document.getElementById('btn-check-word');
+        checkWordBtn.disabled = state.locked;
+
+        const hintBtn = document.getElementById('btn-hint');
+        const hintQuotaLabel = document.getElementById('hint-quota-label');
+        const remainingHints = state.maxHints - state.hintsUsed;
+        hintQuotaLabel.textContent = `${remainingHints}/${state.maxHints}`;
+        hintBtn.disabled = state.locked || remainingHints <= 0;
+      }
+
+      // Refresh mini status counters on every clue card
+      CROSSWORD_DATA.forEach((w) => {
+        const st = wordState[w.id];
+        const attemptsEl = document.getElementById(`clue-attempts-${w.id}`);
+        const hintsEl = document.getElementById(`clue-hints-${w.id}`);
+        if (attemptsEl) {
+          if (st.solved) {
+            attemptsEl.textContent = '✓ Solved';
+            attemptsEl.className = 'text-emerald-600 font-bold';
+          } else if (st.attemptsLeft === 0) {
+            attemptsEl.textContent = '0/5 tries';
+            attemptsEl.className = 'text-rose-600 font-bold';
+          } else {
+            attemptsEl.textContent = `Tries: ${st.attemptsLeft}/${MAX_ATTEMPTS_PER_WORD}`;
+            attemptsEl.className = st.attemptsLeft <= 2 ? 'text-amber-700 font-bold' : 'text-slate-600';
+          }
+        }
+        if (hintsEl) {
+          hintsEl.textContent = `Hints: ${st.hintsUsed}/${st.maxHints}`;
+        }
+      });
+    }
+
+    /**
+     * Display a styled feedback banner below the action buttons.
+     */
+    function showFeedback(message, tone = 'amber') {
+      const feedbackBox = document.getElementById('feedback-box');
+      feedbackBox.classList.remove(
+        'hidden',
+        'bg-emerald-50',
+        'text-emerald-800',
+        'border-emerald-200',
+        'bg-amber-50',
+        'text-amber-800',
+        'border-amber-200',
+        'bg-rose-50',
+        'text-rose-800',
+        'border-rose-200',
+        'bg-indigo-50',
+        'text-indigo-800',
+        'border-indigo-200'
+      );
+
+      const styles = {
+        emerald: ['bg-emerald-50', 'text-emerald-800', 'border-emerald-200'],
+        amber: ['bg-amber-50', 'text-amber-800', 'border-amber-200'],
+        rose: ['bg-rose-50', 'text-rose-800', 'border-rose-200'],
+        indigo: ['bg-indigo-50', 'text-indigo-800', 'border-indigo-200']
+      };
+      feedbackBox.classList.add(...(styles[tone] || styles.amber));
+      feedbackBox.textContent = message;
+    }
+
+    /**
+     * Remove green/red validation states on unlocked cells and hide status banner when editing.
+     */
+    function clearValidationStyles() {
+      for (let r = 0; r < NUM_ROWS; r++) {
+        for (let c = 0; c < NUM_COLS; c++) {
+          const cell = cellMatrix[r][c];
+          if (!cell) continue;
+          if (!isCellLocked(cell)) {
+            cell.wrapperEl.classList.remove('status-correct', 'status-wrong');
+          }
+        }
+      }
+      const feedbackBox = document.getElementById('feedback-box');
+      feedbackBox.classList.add('hidden');
+    }
+
+    /**
+     * Reveal one unrevealed letter in the active word up to its proportional length limit.
+     */
+    function useWordHint() {
+      const word = CROSSWORD_DATA.find((w) => w.id === activeWordId);
+      if (!word) return;
+      const state = wordState[word.id];
+
+      if (state.locked) {
+        showFeedback('This word is already locked.', 'amber');
+        return;
+      }
+
+      if (state.hintsUsed >= state.maxHints) {
+        showFeedback(
+          `No hints left for ${word.number} ${word.direction} (max ${state.maxHints} of ${word.answer.length} letters).`,
+          'amber'
+        );
+        return;
+      }
+
+      const cells = getWordCells(word);
+      // Prefer revealing an empty or incorrect cell first; otherwise lock a correct unhinted cell
+      const candidate =
+        cells.find((c) => !c.hinted && (c.inputEl.value || '').toUpperCase() !== c.solution) ||
+        cells.find((c) => !c.hinted);
+
+      if (!candidate) {
+        showFeedback('All letters in this word are already revealed.', 'indigo');
+        return;
+      }
+
+      candidate.inputEl.value = candidate.solution;
+      candidate.hinted = true;
+      candidate.wrapperEl.classList.remove('status-wrong');
+      candidate.wrapperEl.classList.add('status-correct', 'cell-hinted');
+
+      state.hintsUsed += 1;
+      syncCellLockStates();
+      updateHighlight();
+
+      const remaining = state.maxHints - state.hintsUsed;
+      const dirLabel = word.direction === 'across' ? 'Across' : 'Down';
+      showFeedback(
+        `💡 Hint revealed for ${word.number} ${dirLabel}! (${remaining} of ${state.maxHints} hints remaining for this word).`,
+        'indigo'
+      );
+    }
+
+    /**
+     * Check only the currently active word and consume 1 of its 5 attempts if incorrect.
+     */
+    function checkActiveWord() {
+      const word = CROSSWORD_DATA.find((w) => w.id === activeWordId);
+      if (!word) return;
+      const state = wordState[word.id];
+      const dirLabel = word.direction === 'across' ? 'Across' : 'Down';
+
+      if (state.locked) {
+        if (state.solved) {
+          showFeedback(`✅ ${word.number} ${dirLabel} is already solved!`, 'emerald');
+        } else {
+          showFeedback(`🔒 No attempts left for ${word.number} ${dirLabel}.`, 'rose');
+        }
+        return;
+      }
+
+      const cells = getWordCells(word);
+      let correctInWord = 0;
+
+      cells.forEach((cell) => {
+        const val = (cell.inputEl.value || '').trim().toUpperCase();
+        cell.wrapperEl.classList.remove('status-correct', 'status-wrong');
+        if (val === cell.solution) {
+          correctInWord++;
+          cell.wrapperEl.classList.add('status-correct');
+        } else {
+          cell.wrapperEl.classList.add('status-wrong');
+        }
+      });
+
+      if (correctInWord === word.answer.length) {
+        state.solved = true;
+        state.locked = true;
+        syncCellLockStates();
+        updateHighlight();
+
+        const allSolved = CROSSWORD_DATA.every((w) => wordState[w.id].solved);
+        if (allSolved) {
+          showFeedback('🎉 Perfect! All words are correct.', 'emerald');
+        } else {
+          showFeedback(
+            `✅ ${word.number} ${dirLabel} is correct! (${state.attemptsLeft} of ${MAX_ATTEMPTS_PER_WORD} attempts left).`,
+            'emerald'
+          );
+        }
+        return;
+      }
+
+      // Deduct 1 attempt for an incorrect check
+      state.attemptsLeft = Math.max(0, state.attemptsLeft - 1);
+
+      if (state.attemptsLeft === 0) {
+        state.locked = true;
+        syncCellLockStates();
+        updateHighlight();
+        showFeedback(
+          `🔒 Out of attempts (0/5 left) for ${word.number} ${dirLabel}! This word is now locked.`,
+          'rose'
+        );
+      } else {
+        updateHighlight();
+        showFeedback(
+          `${correctInWord} of ${word.answer.length} letters correct in ${word.number} ${dirLabel}. ${state.attemptsLeft} of ${MAX_ATTEMPTS_PER_WORD} attempts remaining.`,
+          'amber'
+        );
+      }
+    }
+
+    /**
+     * Validate every active letter cell across the entire grid and deduct 1 attempt
+     * from any unlocked, unsolved word that has been attempted.
+     */
+    function checkAnswers() {
+      let totalLetters = 0;
+      let correctLetters = 0;
+
+      // Update per-word attempt counters for unlocked words that contain any user input
+      CROSSWORD_DATA.forEach((word) => {
+        const state = wordState[word.id];
+        if (state.locked) return;
+
+        const cells = getWordCells(word);
+        const hasAnyInput = cells.some((c) => !c.hinted && (c.inputEl.value || '').trim() !== '');
+        if (!hasAnyInput) return;
+
+        const isWordSolved = cells.every(
+          (c) => (c.inputEl.value || '').trim().toUpperCase() === c.solution
+        );
+
+        if (isWordSolved) {
+          state.solved = true;
+          state.locked = true;
+        } else {
+          state.attemptsLeft = Math.max(0, state.attemptsLeft - 1);
+          if (state.attemptsLeft === 0) {
+            state.locked = true;
+          }
+        }
+      });
+
+      for (let r = 0; r < NUM_ROWS; r++) {
+        for (let c = 0; c < NUM_COLS; c++) {
+          const cell = cellMatrix[r][c];
+          if (!cell) continue;
+
+          totalLetters++;
+          const val = (cell.inputEl.value || '').trim().toUpperCase();
+          cell.wrapperEl.classList.remove('status-correct', 'status-wrong');
+
+          if (val === cell.solution) {
+            correctLetters++;
+            cell.wrapperEl.classList.add('status-correct');
+          } else {
+            cell.wrapperEl.classList.add('status-wrong');
+          }
+        }
+      }
+
+      syncCellLockStates();
+      updateHighlight();
+
+      if (correctLetters === totalLetters) {
+        showFeedback('🎉 Perfect! All words are correct.', 'emerald');
+      } else {
+        showFeedback(
+          `${correctLetters} of ${totalLetters} letters are correct. Check remaining attempts per word.`,
+          'amber'
+        );
+      }
+    }
+
+    /**
+     * Fill all cells with their correct solution letters.
+     */
+    function showAnswers() {
+      CROSSWORD_DATA.forEach((word) => {
+        wordState[word.id].solved = true;
+        wordState[word.id].locked = true;
+      });
+
+      for (let r = 0; r < NUM_ROWS; r++) {
+        for (let c = 0; c < NUM_COLS; c++) {
+          const cell = cellMatrix[r][c];
+          if (!cell) continue;
+          cell.inputEl.value = cell.solution;
+          cell.wrapperEl.classList.remove('status-wrong');
+          cell.wrapperEl.classList.add('status-correct');
+        }
+      }
+
+      syncCellLockStates();
+      updateHighlight();
+      showFeedback('🎉 Perfect! All words are correct.', 'emerald');
+    }
+
+    /**
+     * Clear all user input, reset per-word attempts and hints, and unlock all cells.
+     */
+    function clearGrid() {
+      initWordStates();
+
+      for (let r = 0; r < NUM_ROWS; r++) {
+        for (let c = 0; c < NUM_COLS; c++) {
+          const cell = cellMatrix[r][c];
+          if (!cell) continue;
+          cell.inputEl.value = '';
+          cell.hinted = false;
+          cell.wrapperEl.classList.remove('status-correct', 'status-wrong', 'cell-hinted', 'cell-locked');
+        }
+      }
+
+      syncCellLockStates();
+      const feedbackBox = document.getElementById('feedback-box');
+      feedbackBox.classList.add('hidden');
+      selectWord(CROSSWORD_DATA[0].id, true);
+    }
+
+    // Initialize application on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      initWordStates();
+      buildCellMatrix();
+      renderGrid();
+      renderClues();
+      syncCellLockStates();
+      updateHighlight();
+
+      document.getElementById('btn-check-word').addEventListener('click', checkActiveWord);
+      document.getElementById('btn-hint').addEventListener('click', useWordHint);
+      document.getElementById('btn-check').addEventListener('click', checkAnswers);
+      document.getElementById('btn-show').addEventListener('click', showAnswers);
+      document.getElementById('btn-clear').addEventListener('click', clearGrid);
+    });
+  </script>
+</body>
+</html>
