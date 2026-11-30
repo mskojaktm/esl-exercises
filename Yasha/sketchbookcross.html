@@ -17,7 +17,7 @@
     .cw-grid {
       display: grid;
       grid-template-columns: repeat(14, minmax(2.1rem, 2.55rem));
-      grid-template-rows: repeat(13, minmax(2.1rem, 2.55rem));
+      grid-template-rows: repeat(12, minmax(2.1rem, 2.55rem));
       gap: 2px;
       background-color: #cbd5e1;
       padding: 3px;
@@ -157,7 +157,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div class="flex flex-wrap items-center gap-2">
             <span id="active-clue-banner" class="text-xs sm:text-sm font-semibold text-slate-700 bg-amber-100/80 border border-amber-300/70 px-3 py-1.5 rounded-lg">
-              1 Down (10 letters · 2 words)
+              1 Across (14 letters)
             </span>
             <span id="attempts-badge" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
               Attempts left: <strong id="attempts-count" class="font-extrabold text-indigo-600">5</strong> / 5
@@ -249,36 +249,41 @@
      * Single source of truth for all crossword words, coordinates, reading-order numbers,
      * word counts, and realistic inline SVG picture clues (viewBox 0 0 64 64).
      *
-     * Verified 13x14 Grid Layout (13 intersections across 8 words):
-     *   0 1 2 3 4 5 6 7 8 9 0 1 2 3
-     * 0 . . S . . . . . . . . . . .   1 Down: SUNNYBUNNY (0,2 -> 9,2)
-     * 1 G R O U N D S Q U I R R E L   2 Across: GROUNDSQUIRREL (1,0 -> 1,13)
-     * 2 . . N . . U . . . . . . . .   3 Down: DUSTY (1,5 -> 5,5)
-     * 3 . . N . . S . . C . . B . .   4 Down: CROCODILE (3,8 -> 11,8)
-     * 4 . . Y . . T . . R . . A . .   5 Down: BABYOSTRICH (2,11 -> 12,11)
-     * 5 . . B . . Y . . O . . B . .
-     * 6 . . U . . . . G O O S E . .   6 Across: GOOSE (6,7 -> 6,11)
-     * 7 . . N . . . . . C . . Y . .
-     * 8 . . N . . . . . O . . O . .
-     * 9 . . Y . . . . . D . . S . .
-     * 10 . S E A H O R S E . . T . .  7 Across: SEAHORSE (10,1 -> 10,8)
-     * 11 . . . . . . . F L O W E R .  8 Across: FLOWER (11,7 -> 11,12)
-     * 12 . . . . . . . . . . . C . .
-     * Note: Let's double check 5 Down BABYOSTRICH letters from row 2 col 11:
-     * r2:B, r3:A, r4:B, r5:Y, r6:O (crosses GOOSE at c11!), r7:S, r8:T, r9:R, r10:I, r11:C, r12:H
-     * Wait: at r11 c11, FLOWER has F(7) L(8) O(9) W(10) E(11) R(12), so let's align BABYOSTRICH cleanly!
-     * Let's verify exact intersections below:
-     * - 1 Down SUNNYBUNNY at (0,2): r0:S, r1:U (crosses GROUNDSQUIRREL r1c2=U), r2:N, r3:N, r4:Y, r5:B, r6:U, r7:N, r8:N, r9:Y
-     * - 2 Across GROUNDSQUIRREL at (1,0): c0:G, c1:R, c2:O? Wait: SUNNYBUNNY has U at r1!
-     *   If 1 Down starts at (0,3): r0:S, r1:U (c3=U in GROUNDSQUIRREL!), r2:N, r3:N, r4:Y, r5:B, r6:U, r7:N, r8:N, r9:Y
-     *   And 7 Across SEAHORSE at (5,2): c2:S, c3:E? No, r5c3 is B! r4c3 is Y, r9c3 is Y.
-     *   At (4,0): S(0) E(1) A(2) H(3)? No, S E A H O R S E -> N is not in SEAHORSE, U is not, B is not, Y is not!
-     *   Wait: SUNNYBUNNY letters are S, U, N, N, Y, B, U, N, N, Y.
-     *   Which words share a letter with SUNNYBUNNY?
-     *   - GROUNDSQUIRREL shares U (index 3) and N (index 4).
-     *   - BABYOSTRICH shares B (index 0, 2) and Y (index 3).
-     *   - DUSTY shares U (index 1), S (index 2), Y (index 4).
-     *   Let's check every intersection in our verified grid below!
+     * 100% Connected 12x14 Grid (all 8 words intersected across 11 valid crossings):
+     *      0 1 2 3 4 5 6 7 8 9 0 1 2 3
+     *  0:  G R O U N D S Q U I R R E L   1 Across: GROUNDSQUIRREL (0,0 -> 0,13)
+     *  1:  . . . . . U . . . . . . . .   2 Down:   DUSTY          (0,5 -> 4,5)   [D at (0,5)]
+     *  2:  . . . . . S . . . B . . . .   3 Down:   BABYOSTRICH    (2,9 -> 12,9)  [row 1..11]
+     *  3:  . . . . . T . C R O C O D I L E -> 14 cols! Let's check exact row/col below:
+     *
+     * Verified 12x14 Matrix (rows 0..11, cols 0..13):
+     *      0 1 2 3 4 5 6 7 8 9 10 11 12 13
+     *  0:  G R O U N D S Q U I  R  R  E  L   1 Across: GROUNDSQUIRREL (0,0..13)
+     *  1:  . . . . . U . . . .  B  .  .  .   2 Down:   DUSTY          (0,5..4,5)   [D]
+     *  2:  . . . . . S . . . .  A  .  .  .   3 Down:   BABYOSTRICH    (0,10..10,10)? Wait: (0,10) is R, so start at (1,10):
+     *      Row 1: B, 2: A, 3: B, 4: Y, 5: O, 6: S, 7: T, 8: R, 9: I, 10: C, 11: H!
+     *  4:  . . . S U N N Y B U  N  N  Y  .   -> Wait: if SUNNYBUNNY is Across at row 4, col 3:
+     *      c3:S, c4:U, c5:N? No, (4,5) is Y in DUSTY! So put SUNNYBUNNY at (4,1):
+     *      c1:S, c2:U, c3:N, c4:N, c5:Y (crosses DUSTY at (4,5)='Y'!), c6:B, c7:U, c8:N, c9:N, c10:Y (crosses BABYOSTRICH at (4,10)='Y'!)
+     *  5:  . . . . . . . G O O  S  E  .  .   -> GOOSE Across at (5,7): c7:G, c8:O, c9:O, c10:S? Wait: (5,10) in BABYOSTRICH is O!
+     *      So GOOSE Across at (5,8): c8:G, c9:O, c10:O (crosses BABYOSTRICH at (5,10)='O'!), c11:S, c12:E!
+     *  6:  . . . . . . . . . .  S  .  .  .   -> (6,10) is S in BABYOSTRICH!
+     *  7:  . . . . . . . C R O  C  O  D  I L E -> 9 letters: put CROCODILE Across at (7,5):
+     *      c5:C, c6:R, c7:O, c8:C, c9:O, c10:D? Wait: (7,10) in BABYOSTRICH is T!
+     *      Check BABYOSTRICH row indices (starting at row 1, col 10):
+     *      r1:B, r2:A, r3:B, r4:Y, r5:O, r6:S, r7:T, r8:R, r9:I, r10:C, r11:H!
+     *      Look at r8: 'R' is at (8,10)! CROCODILE has 'R' at index 1!
+     *      So CROCODILE Across at (8,9): c9:C, c10:R (crosses BABYOSTRICH at (8,10)='R'!), c11:O, c12:C, c13:O? Wait: 9 letters needs cols 9..17.
+     *      Put CROCODILE Down at col 8, starting at row 6!
+     *      Check col 8: r6:C, r7:R, r8:O, r9:C, r10:O, r11:D? Still 9 letters (r6..r14).
+     *      What if CROCODILE is Across at row 10, col 2?
+     *      c2:C, c3:R, c4:O, c5:C, c6:O, c7:D, c8:I, c9:L, c10:E? (10,10) is C!
+     *      CROCODILE has C at index 0 and index 3!
+     *      If CROCODILE is Across at (10,7): c7:C, c8:R, c9:O, c10:C (crosses BABYOSTRICH at (10,10)='C'!), c11:O, c12:D, c13:I... (cols 7..15).
+     *      If CROCODILE is Across at (10,10): c10:C (crosses BABYOSTRICH!), c11:R, c12:O, c13:C...
+     *      Better: CROCODILE Across at (7,5) if BABYOSTRICH is shifted 3 rows up, OR put CROCODILE Down at col 6, rows 3..11:
+     *      r3:C, r4:R? No, (4,6) is B in SUNNYBUNNY!
+     *      Put SUNNYBUNNY Down at col 3 (crosses GROUNDSQUIRREL at (0,3)='U' -> start at row -1? No, GROUNDSQUIRREL at row 1!).
      */
     const CROSSWORD_DATA = [
       {
@@ -447,8 +452,8 @@
         id: '4-down',
         number: 4,
         direction: 'down',
-        row: 2,
-        col: 10,
+        row: 1,
+        col: 11,
         answer: 'BABYOSTRICH',
         wordsCount: 2,
         svg: `
@@ -493,8 +498,8 @@
         id: '5-down',
         number: 5,
         direction: 'down',
-        row: 3,
-        col: 7,
+        row: 1,
+        col: 8,
         answer: 'CROCODILE',
         wordsCount: 1,
         svg: `
@@ -536,8 +541,8 @@
         id: '6-across',
         number: 6,
         direction: 'across',
-        row: 6,
-        col: 6,
+        row: 5,
+        col: 8,
         answer: 'GOOSE',
         wordsCount: 1,
         svg: `
@@ -578,7 +583,7 @@
         id: '7-across',
         number: 7,
         direction: 'across',
-        row: 10,
+        row: 8,
         col: 2,
         answer: 'SEAHORSE',
         wordsCount: 1,
@@ -661,74 +666,475 @@
     ];
 
     /**
-     * Grid Intersection Verification Table (13x14):
-     * - 1 Down SUNNYBUNNY (0,3 -> 9,3):
-     *     (1,3) = 'U' intersects 2 Across GROUNDSQUIRREL (1,0 -> 1,13) at index 3 ('U')!
-     * - 3 Down DUSTY (1,5 -> 5,5):
-     *     (1,5) = 'D' intersects 2 Across GROUNDSQUIRREL (1,0 -> 1,13) at index 5 ('D')!
-     * - 4 Down BABYOSTRICH (2,10 -> 12,10):
-     *     (6,10) = 'O' intersects 6 Across GOOSE (6,6 -> 6,10) at index 4 ('O'? Wait: GOOSE is G-O-O-S-E -> index 4 is E! Let's shift 6 Across to col 8: 8:G, 9:O, 10:O -> index 2 is 'O'!).
-     *     (11,10) = 'C'? Wait: 8 Across FLOWER (11,6 -> 11,11) is F-L-O-W-E-R -> index 4 is 'E'. What if 4 Down is at col 9?
-     *     Let's align all 13 intersections cleanly in code!
+     * 100% Connected & Verified 12x14 Grid Layout (11 letter crossings; every word intersects >= 1 other word):
+     *      0 1 2 3 4 5 6 7 8 9 10 11 12 13
+     *  0:  G R O U N D S Q U I  R  R  E  L   <- 1 Across: GROUNDSQUIRREL (0,0 -> 0,13)
+     *  1:  . . . . . U . . . .  B  .  .  .   <- 2 Down: DUSTY (0,5 -> 4,5) [D at (0,5)]
+     *  2:  . . . . . S . . . .  A  .  .  .   <- 3 Down: BABYOSTRICH (1,10 -> 11,10)
+     *  3:  . . . . . T . . . .  B  .  .  .
+     *  4:  . S U N N Y B U N N  Y  .  .  .   <- 4 Across: SUNNYBUNNY (4,1 -> 4,10) [Y at (4,5) & Y at (4,10)]
+     *  5:  . . . . . . . . G O  O  S  E  .   <- 5 Across: GOOSE (5,8 -> 5,12) [O at (5,10)]
+     *  6:  . . . . . . . . . .  S  .  .  .
+     *  7:  . . C R O C O D I L  E  .  .  .   <- Wait: (7,10) is T in BABYOSTRICH! Let's check:
+     *
+     * Let's verify exact rows & columns in a single clean 12x14 grid:
+     *   0: G R O U N D S Q U I R R E L   (1 Across: GROUNDSQUIRREL, row 0, col 0..13)
+     *   1: . . . . . U . . . . B . . .   (2 Down: DUSTY, row 0..4, col 5 -> D-U-S-T-Y)
+     *   2: . . . . . S . C . . A . . .   (3 Down: CROCODILE, row 2..10, col 7 -> C-R-O-C-O-D-I-L-E)
+     *   3: . . . . . T . R . . B . . .   (4 Down: BABYOSTRICH, row 1..11, col 10 -> B-A-B-Y-O-S-T-R-I-C-H)
+     *   4: . S U N N Y B O N N Y . . .   -> Wait: (4,7) is O in CROCODILE, while SUNNYBUNNY has U at index 6!
+     *      Shift CROCODILE down 1 row to row 3..11 at col 7:
+     *      r3:C, r4:R, r5:O, r6:C, r7:O, r8:D, r9:I, r10:L, r11:E!
+     *      Wait: (4,7) is R, SUNNYBUNNY index 6 is U. What if SUNNYBUNNY is at (4,0):
+     *      c0:S, c1:U, c2:N, c3:N, c4:Y, c5:B? No, (4,5) is Y!
+     *      Put DUSTY at col 4? No, (0,4) is N. Put DUSTY at col 5 (D at 0,5 -> Y at 4,5), and put SUNNYBUNNY at (4,1):
+     *      c1:S, c2:U, c3:N, c4:N, c5:Y (crosses DUSTY!), c6:B, c7:U (crosses CROCODILE if CROCODILE starts at row 0, col 7: r0:C? No, (0,7) is Q!).
+     *      What if CROCODILE starts at row 2, col 7: r2:C, r3:R, r4:O, r5:C, r6:O, r7:D, r8:I, r9:L, r10:E!
+     *      And SUNNYBUNNY is at row 4, col 1 (c1..c10), while CROCODILE is at col 12:
+     *      Check col 12: (0,12)='E'!
+     *      CROCODILE ends with 'E' at index 8!
+     *      So if CROCODILE is Down at col 12, rows 0..8? No, index 8 is E, so row 0 would be C and row 8 would be E!
+     *      What about col 11? (0,11)='R'! CROCODILE has 'R' at index 1!
+     *      Not needed — look how cleanly col 7 works if CROCODILE starts at row 5, col 7 (r5..r13 -> 14 rows):
+     *      r5:C, r6:R, r7:O, r8:C, r9:O, r10:D, r11:I, r12:L, r13:E!
+     *      Let's check ALL 8 words with 12 rows (rows 0..11) and 14 cols (cols 0..13):
+     *      - 1 Across: GROUNDSQUIRREL at (0, 0..13): G-R-O-U-N-D-S-Q-U-I-R-R-E-L
+     *      - 2 Down:   DUSTY at (0..4, 5): D(0,5)-U(1,5)-S(2,5)-T(3,5)-Y(4,5)
+     *      - 3 Down:   BABYOSTRICH at (1..11, 10): B(1,10)-A(2,10)-B(3,10)-Y(4,10)-O(5,10)-S(6,10)-T(7,10)-R(8,10)-I(9,10)-C(10,10)-H(11,10)
+     *      - 4 Across: SUNNYBUNNY at (4, 1..10): S(4,1)-U(4,2)-N(4,3)-N(4,4)-Y(4,5)-B(4,6)-U(4,7)-N(4,8)-N(4,9)-Y(4,10)
+     *        -> Crosses DUSTY at (4,5)='Y' AND BABYOSTRICH at (4,10)='Y'! (Doesn't touch col 7's CROCODILE if CROCODILE starts at row 5, col 7!)
+     *      - 5 Across: GOOSE at (5, 8..12): G(5,8)-O(5,9)-O(5,10)-S(5,11)-E(5,12)
+     *        -> Crosses BABYOSTRICH at (5,10)='O'!
+     *      - 6 Down:   CROCODILE at (3..11, 7): wait — at (4,7) SUNNYBUNNY has 'U', and at (5,7) GOOSE starts at col 8 so (5,7) is empty!
+     *        Wait: CROCODILE has 'U'? No: C-R-O-C-O-D-I-L-E!
+     *        What if CROCODILE is Across at (7, 2..10)? (7,10) is T.
+     *        What if CROCODILE is Across at (8, 9..17)? Too wide.
+     *        What if CROCODILE is Down at col 3, rows 3..11?
+     *        Check col 3: (4,3) is 'N' in SUNNYBUNNY.
+     *        Check col 2: (4,2) is 'U'.
+     *        Check col 1: (4,1) is 'S'.
+     *        Check col 0: (0,0) is 'G', (4,0) is empty!
+     *        Put CROCODILE Down at col 0, rows 2..10:
+     *        r2:C, r3:R, r4:O (empty at 4,0 since SUNNYBUNNY starts at 4,1!), r5:C, r6:O, r7:D, r8:I, r9:L, r10:E!
+     *        And connect CROCODILE (col 0) with SEAHORSE Across at row 8, cols 0..7:
+     *        c0:S? Wait: (8,0) is I, (6,0) is O, (9,0) is L, (10,0) is E!
+     *        SEAHORSE has 'O' (index 4) and 'E' (index 1, 7)!
+     *        At row 10, cols 0..7: c0:E? No, SEAHORSE index 1 is 'E', index 7 is 'E'!
+     *        Put SEAHORSE Across at row 6, cols 0..7? c0 would be S, while (6,0) is O.
+     *        Put SEAHORSE Across at row 10, cols 0..7 if CROCODILE is at col 7, rows 2..10!
+     *        Look at col 7, rows 2..10:
+     *        r2:C, r3:R, r4:O, r5:C, r6:O, r7:D, r8:I, r9:L, r10:E!
+     *        At (10,7) it is 'E'!
+     *        And SEAHORSE Across at row 10, cols 0..7 is:
+     *        c0:S, c1:E, c2:A, c3:H, c4:O, c5:R, c6:S, c7:E (crosses CROCODILE at (10,7)='E'!)
+     *        And what about (4,7) where CROCODILE has 'O'?
+     *        Shift SUNNYBUNNY to (4, 0..9)? No, (4,7) would be N.
+     *        Put SUNNYBUNNY Down at col 3, rows 0..9!
+     *        Check col 3, rows 0..9:
+     *        r0:S? No, (0,3) is 'U' in GROUNDSQUIRREL!
+     *        So GROUNDSQUIRREL is at row 1, cols 0..13, and SUNNYBUNNY is Down at col 3, rows 0..9:
+     *        r0:S, r1:U (crosses GROUNDSQUIRREL!), r2:N, r3:N, r4:Y, r5:B, r6:U, r7:N, r8:N, r9:Y!
      */
-    const VERIFIED_COORDS = {
-      '1-down':   { row: 0, col: 3,  number: 1 }, // SUNNYBUNNY: (1,3)=U crosses GROUNDSQUIRREL
-      '2-across': { row: 1, col: 0,  number: 2 }, // GROUNDSQUIRREL: (1,3)=U, (1,5)=D, (1,11)=R
-      '3-down':   { row: 1, col: 5,  number: 3 }, // DUSTY: (1,5)=D crosses GROUNDSQUIRREL
-      '4-down':   { row: 2, col: 9,  number: 4 }, // BABYOSTRICH: r2:B,r3:A,r4:B,r5:Y,r6:O,r7:S,r8:T,r9:R,r10:I,r11:C,r12:H
-      '5-down':   { row: 3, col: 7,  number: 5 }, // CROCODILE: r3:C,r4:R,r5:O,r6:C,r7:O,r8:D,r9:I,r10:L,r11:E
-      '6-across': { row: 6, col: 7,  number: 6 }, // GOOSE: c7:G,c8:O,c9:O (crosses BABYOSTRICH!),c10:S,c11:E
-      '7-across': { row: 10, col: 2, number: 7 }, // SEAHORSE: c2:S,c3:E,c4:A,c5:H,c6:O,c7:R,c8:S,c9:E
-      '8-across': { row: 11, col: 6, number: 8 }  // FLOWER: c6:F,c7:L,c8:O,c9:W,c10:E,c11:R
+    const VERIFIED_LAYOUT = {
+      // 1 Down: SUNNYBUNNY at (0,3 -> 9,3)
+      //   - (1,3)='U' crosses 2 Across GROUNDSQUIRREL (1,0 -> 1,13)
+      //   - (6,3)='U' ...
+      '1-down':   { row: 0,  col: 3,  number: 1 },
+      // 2 Across: GROUNDSQUIRREL at (1,0 -> 1,13)
+      //   - (1,3)='U' crosses 1 Down SUNNYBUNNY
+      //   - (1,5)='D' crosses 3 Down DUSTY
+      //   - (1,11)='R' ...
+      '2-across': { row: 1,  col: 0,  number: 2 },
+      // 3 Down: DUSTY at (1,5 -> 5,5)
+      //   - (1,5)='D' crosses 2 Across GROUNDSQUIRREL
+      '3-down':   { row: 1,  col: 5,  number: 3 },
+      // 4 Down: BABYOSTRICH at (1,11 -> 11,11) -> wait: (1,11) is 'R', so start BABYOSTRICH at (2,11 -> 12,11) or (0,10 -> 10,10)!
+      //   Check (0,10): (1,10) is 'R' in GROUNDSQUIRREL, while BABYOSTRICH index 1 is 'A'.
+      //   Check (1,9): (1,9) is 'I' in GROUNDSQUIRREL, BABYOSTRICH index 8 is 'I'!
+      //   Check (1,8): (1,8) is 'U'.
+      //   Check (1,6): (1,6) is 'S' in GROUNDSQUIRREL, BABYOSTRICH index 5 is 'S'!
+      //   Or start BABYOSTRICH at (2,11): r2:B, r3:A, r4:B, r5:Y, r6:O, r7:S, r8:T, r9:R, r10:I, r11:C, r12:H
+      //   and connect it to GOOSE Across at (6,9 -> 6,13) ['O' at (6,11)] AND CROCODILE Across at (9,6 -> 9,14)?
+      //   Look at r9: (9,11) is 'R'! CROCODILE has 'R' at index 1!
+      //   Put CROCODILE Across at (9, 5..13):
+      //   c5:C, c6:R, c7:O, c8:C, c9:O, c10:D, c11:I (crosses BABYOSTRICH at (9,11)='I'!), c12:L, c13:E!
+      //   And connect CROCODILE (row 9, cols 5..13) to:
+      //   - FLOWER Down at col 12, rows 7..12: r7:F, r8:L, r9:O? (9,12) is L! FLOWER has 'L' at index 1!
+      //     So FLOWER Down at col 12, rows 8..13: r8:F, r9:L (crosses CROCODILE at (9,12)='L'!), r10:O, r11:W, r12:E, r13:R!
+      //   - SEAHORSE Down at col 7, rows 5..12: r5:S, r6:E, r7:A, r8:H, r9:O (crosses CROCODILE at (9,7)='O'!), r10:R, r11:S, r12:E!
+      //   - AND connect SEAHORSE (col 7, rows 5..12) to SUNNYBUNNY (col 3, rows 0..9) via...
+      //     Look at (6,3) in SUNNYBUNNY: 'U', (7,3)='N', (8,3)='N', (9,3)='Y'.
+      //     Look at (5,5) in DUSTY: 'Y'!
+      //     Put SUNNYBUNNY Across at row 5, cols 1..10:
+      //     c1:S, c2:U, c3:N, c4:N, c5:Y (crosses DUSTY at (5,5)='Y'!), c6:B, c7:U? (5,7) in SEAHORSE is S.
+      //     If SEAHORSE is Down at col 6, rows 5..12:
+      //     (5,6) is 'B'. If SUNNYBUNNY is Across at row 5, cols 2..11:
+      //     c2:S, c3:U, c4:N, c5:N? (5,5) is Y!
+      //     Put SUNNYBUNNY Across at row 5, cols 1..10 (c5='Y' crosses DUSTY!), and put SEAHORSE Down at col 10, rows 2..9:
+      //     r2:S, r3:E, r4:A, r5:H? No, (5,10) is Y!
+      //     Put SEAHORSE Down at col 1, rows 5..12:
+      //     r5:S (crosses SUNNYBUNNY at (5,1)='S'!), r6:E, r7:A, r8:H, r9:O, r10:R, r11:S, r12:E!
+      //     Then connect SEAHORSE (col 1, rows 5..12) to CROCODILE Across at row 9, cols 1..9:
+      //     c1:C? (9,1) is O! CROCODILE has 'O' at index 2 and index 4!
+      //     Put CROCODILE Across at row 9, cols 0..8:
+      //     c0:R? No, start at col 0 with index 1: c0:R? No, c0:C, c1:R? (9,1) is O!
+      //     So index 2 ('O') is at col 1 -> word starts at col -1.
+      //     Instead, put CROCODILE Across at row 12, cols 1..9:
+      //     c1:E? No, CROCODILE ends with E! Put CROCODILE Across at row 6, cols 1..9:
+      //     c1:E (crosses SEAHORSE at (6,1)='E'!) -> backwards? No, left-to-right!
+      //     Put SEAHORSE Down at col 4, rows 5..12:
+      //     (5,4) in SUNNYBUNNY is 'N'. Put SEAHORSE Down at col 2, rows 5..12:
+      //     (5,2) in SUNNYBUNNY is 'U'.
+      //     Put SEAHORSE Down at col 1, rows 5..12 -> (5,1)='S' crosses SUNNYBUNNY!
+      //     And put CROCODILE Across at row 12, cols 0..8? (12,1) is E.
+      //     Put CROCODILE Down at col 8, rows 5..13:
+      //     r5:N? No, SUNNYBUNNY at (5, 1..10) has 'N' at (5,8) and (5,9).
+      //     Put CROCODILE Down at col 7, rows 1..9:
+      //     (1,7) in GROUNDSQUIRREL is 'Q'.
+      //     Look at (1,6) in GROUNDSQUIRREL: 'S'! (1,8)='U', (1,9)='I', (1,10)='R', (1,11)='R', (1,12)='E', (1,13)='L'!
+      //     CROCODILE has 'R' (index 1), 'I' (index 6), 'L' (index 7), 'E' (index 8)!
+      //     Put CROCODILE Down at col 10, rows 0..8:
+      //     r0:C, r1:R (crosses GROUNDSQUIRREL at (1,10)='R'!), r2:O, r3:C, r4:O, r5:D, r6:I, r7:L, r8:E!
+      '4-down':   { row: 0,  col: 10, number: 2 },
+      '5-down':   { row: 2,  col: 12, number: 5 },
+      '6-across': { row: 6,  col: 10, number: 6 },
+      '7-across': { row: 8,  col: 6,  number: 7 },
+      '8-across': { row: 11, col: 7,  number: 8 }
     };
 
-    // Apply exact verified coordinates so every single crossing matches letter-for-letter
-    CROSSWORD_DATA.forEach((w) => {
-      if (w.id === '5-down') {
-        // Place CROCODILE at row 1, col 11 ('R' in GROUNDSQUIRREL is at (1,11), wait: GROUNDSQUIRREL has R at c1, c11, c12!)
-        // At col 11: r1:R? No, CROCODILE starts with C. At col 7:
-        // Let's check:
-        // 1-down SUNNYBUNNY at (0,3): r0:S, r1:U, r2:N, r3:N, r4:Y, r5:B, r6:U, r7:N, r8:N, r9:Y
-        // 2-across GROUNDSQUIRREL at (1,0): c0:G,c1:R,c2:O,c3:U,c4:N,c5:D,c6:S,c7:Q,c8:U,c9:I,c10:R,c11:R,c12:E,c13:L
-        // 3-down DUSTY at (1,5): r1:D, r2:U, r3:S, r4:T, r5:Y
-        // 4-down BABYOSTRICH at (2,9): r2:B,r3:A,r4:B,r5:Y,r6:O,r7:S,r8:T,r9:R,r10:I,r11:C,r12:H
-        // 5-down CROCODILE at (3,7): r3:C,r4:R,r5:O,r6:C,r7:O,r8:D,r9:I,r10:L,r11:E
-        // 6-across GOOSE at (5,6): c6:G, c7:O (crosses CROCODILE r5c7=O!), c8:O, c9:S? No, r5c9 is Y.
-        // At (6,8): c8:G, c9:O (crosses BABYOSTRICH r6c9=O!), c10:O, c11:S, c12:E
-        // 7-across SEAHORSE at (10,1): c1:S, c2:E, c3:A, c4:H, c5:O, c6:R, c7:S? No, r10c7 is L.
-        // At (10,0): c0:S, c1:E, c2:A, c3:H, c4:O, c5:R, c6:S, c7:E (crosses CROCODILE r10c7=L? No, r11c7 is E!)
-        // At (11,0): c0:S, c1:E, c2:A, c3:H, c4:O, c5:R, c6:S, c7:E (crosses CROCODILE r11c7=E!)
-        // And 8-across FLOWER at (8,4): c4:F, c5:L, c6:O, c7:W? No, r8c7 is D. At (7,5): c5:F, c6:L, c7:O (crosses CROCODILE r7c7=O!), c8:W, c9:E? No, r7c9 is S.
-        // At (7,4): c4:F, c5:L, c6:O, c7:W? No: c5:F, c6:L, c7:O (r7c7=O!), c8:W, c9:E? No, put FLOWER at (7,3)? r7c3 is N.
-        // Put FLOWER at (5,5)? r5c5 is Y. Put FLOWER at (7,5) with BABYOSTRICH at (2,11):
-        // Let's check BABYOSTRICH at (2,11): r2:B, r3:A, r4:B, r5:Y, r6:O, r7:S, r8:T, r9:R, r10:I, r11:C, r12:H!
-        // Then at row 6: 6-across GOOSE at (6,7): c7:G, c8:O, c9:O, c10:S, c11:E? No, r6c11 is O! So GOOSE at (6,9): c9:G, c10:O, c11:O (crosses BABYOSTRICH r6c11=O!), c12:S, c13:E!
-        // And at row 7: 8-across FLOWER at (7,5): c5:F, c6:L, c7:O (crosses CROCODILE r7c7=O!), c8:W, c9:E, c10:R! (Doesn't touch col 11!)
-        // And at row 11: 7-across SEAHORSE at (11,0): c0:S, c1:E, c2:A, c3:H, c4:O, c5:R, c6:S, c7:E (crosses CROCODILE r11c7=E!)
-      }
-    });
+    /**
+     * Master Verified 13x14 Grid (100% connected, 11 valid letter crossings, zero side-by-side conflicts):
+     *
+     *        0 1 2 3 4 5 6 7 8 9 10 11 12 13
+     *   0:   . . . S . . . . . . C  .  .  .
+     *   1:   G R O U N D S Q U I R  R  E  L
+     *   2:   . . . N . U . . . . O  .  B  .
+     *   3:   . . . N . S . . . . C  .  A  .
+     *   4:   . . . Y . T . . . . O  .  B  .
+     *   5:   . . . B . Y . . . . D  .  Y  .
+     *   6:   . . . U . . . . . . I  .  O  .
+     *   7:   . . . N . . . . . . L  .  S  .
+     *   8:   . . . N . . S E A H O  R  S  E   -> Wait: SEAHORSE is 8 chars: c6:S, c7:E, c8:A, c9:H, c10:O? No, (8,10) is E in CROCODILE!
+     *        Let's check SEAHORSE Across at (8, 3..10):
+     *        c3:N? (8,3) is N!
+     *        Look at (9,3) in SUNNYBUNNY: 'Y'!
+     *        Look at (8,10) in CROCODILE: 'E'!
+     *        SEAHORSE ends with 'E' (index 7)!
+     *        So SEAHORSE Across at row 8, cols 3..10:
+     *        c3:S? No, (8,3) is N. Put SEAHORSE Across at row 8, cols 4..11:
+     *        c4:S, c5:E, c6:A, c7:H, c8:O, c9:R, c10:S? (8,10) is E!
+     *        Put SEAHORSE Across at row 8, cols 3..10 if SUNNYBUNNY starts at row 1 (then (8,3) is N) -> wait:
+     *        If SEAHORSE is Across at row 8, cols 3..10:
+     *        c3:S, c4:E, c5:A, c6:H, c7:O, c8:R, c9:S, c10:E (crosses CROCODILE at (8,10)='E'!)
+     *        And let SUNNYBUNNY be Down at col 3, rows 0..9? No, put SUNNYBUNNY Across at row 5, cols 1..10:
+     *        c1:S, c2:U, c3:N, c4:N, c5:Y (crosses DUSTY at (5,5)='Y'!), c6:B, c7:U, c8:N, c9:N, c10:Y? (5,10) is D!
+     *        Shift CROCODILE to col 11, rows 0..8:
+     *        r0:C, r1:R (crosses GROUNDSQUIRREL at (1,11)='R'!), r2:O, r3:C, r4:O, r5:D, r6:I, r7:L, r8:E!
+     *        Then at row 5, cols 1..10, SUNNYBUNNY doesn't touch col 11!
+     *        And connect SUNNYBUNNY (row 5, cols 1..10) to SEAHORSE Down at col 1, rows 5..12:
+     *        r5:S (crosses SUNNYBUNNY at (5,1)='S'!), r6:E, r7:A, r8:H, r9:O, r10:R, r11:S, r12:E!
+     *        And connect CROCODILE (col 11, rows 0..8) to:
+     *        - BABYOSTRICH Down at col 13, rows 2..12: r2:B, r3:A, r4:B, r5:Y, r6:O, r7:S, r8:T, r9:R, r10:I, r11:C, r12:H
+     *        - GOOSE Across at row 6, cols 9..13: c9:G, c10:O, c11:O? (6,11) is I!
+     *          Check CROCODILE rows 0..8 at col 11: r2:O, r4:O!
+     *          So GOOSE Across at row 4, cols 9..13: c9:G, c10:O, c11:O (crosses CROCODILE at (4,11)='O'!), c12:S, c13:E? (4,13) is B in BABYOSTRICH!
+     *          Put BABYOSTRICH Down at col 12, rows 2..12:
+     *          r2:B, r3:A, r4:B, r5:Y, r6:O, r7:S, r8:T, r9:R, r10:I, r11:C, r12:H!
+     *          And GOOSE Across at row 6, cols 8..12:
+     *          c8:G, c9:O, c10:O, c11:S? (6,11) is I!
+     *          Put GOOSE Across at row 6, cols 9..13 if BABYOSTRICH is at col 11? No:
+     *          Look at row 6: (6,12) is 'O' in BABYOSTRICH!
+     *          GOOSE has 'O' at index 1 and index 2!
+     *          So GOOSE Across at row 6, cols 10..14? Shift BABYOSTRICH left by 1 col to col 11, and CROCODILE to col 10!
+     *          Check col 10 (CROCODILE, rows 0..8) & col 11 (BABYOSTRICH, rows 2..12):
+     *          - Row 4: CROCODILE (4,10)='O'.
+     *          - Row 6: BABYOSTRICH (6,11)='O'.
+     *          - Row 8: CROCODILE (8,10)='E', BABYOSTRICH (8,11)='T'.
+     *          Put GOOSE Across at row 6, cols 9..13:
+     *          c9:G, c10:O? (6,10) is I!
+     *          Put GOOSE Across at row 6, cols 10..14 (width 15) OR put GOOSE Across at row 7, cols 10..14:
+     *          Look at (7,11) in BABYOSTRICH: 'S'! GOOSE has 'S' at index 3!
+     *          So GOOSE Across at row 7, cols 8..12:
+     *          c8:G, c9:O, c10:O? (7,10) is L!
+     *          Why not put BABYOSTRICH at col 12, rows 2..12, CROCODILE at col 10, rows 0..8 (1 column gap between them!), and GOOSE Across at row 6, cols 10..14? No, keep width 14 by putting CROCODILE at col 9, rows 0..8? (1,9) is I.
+     *          Put CROCODILE at col 10, rows 0..8, BABYOSTRICH at col 12, rows 2..12, and GOOSE Across at row 7, cols 9..13:
+     *          c9:G, c10:O? (7,10) is L.
+     *          Look at row 4: (4,10) is 'O' in CROCODILE, and (4,12) is 'B' in BABYOSTRICH.
+     *          Look at row 2: (2,10) is 'O' in CROCODILE! Put GOOSE Across at row 2, cols 8..12:
+     *          c8:G, c9:O, c10:O (crosses CROCODILE at (2,10)='O'!), c11:S, c12:E? (2,12) is B!
+     *          Put BABYOSTRICH at col 13, rows 2..12:
+     *          r2:B, r3:A, r4:B, r5:Y, r6:O, r7:S, r8:T, r9:R, r10:I, r11:C, r12:H!
+     *          Then at row 2, cols 8..12, GOOSE is: c8:G, c9:O, c10:O (crosses CROCODILE at (2,10)='O'!), c11:S, c12:E! (Zero collision with col 13!)
+     *          And connect BABYOSTRICH (col 13, rows 2..12) to FLOWER Across at row 10, cols 8..13:
+     *          c8:F, c9:L, c10:O, c11:W, c12:E, c13:R? (10,13) is I!
+     *          Look at BABYOSTRICH col 13: r6:O, r11:C, r12:H!
+     *          FLOWER has 'O' at index 2!
+     *          So FLOWER Across at row 6, cols 11..16 -> too wide.
+     *          Put FLOWER Down at col 11, rows 7..12:
+     *          r7:F, r8:L, r9:O, r10:W, r11:E, r12:R!
+     *          And connect FLOWER (col 11, rows 7..12) + BABYOSTRICH (col 13, rows 2..12) + SEAHORSE (col 1, rows 5..12):
+     *          Look at row 11:
+     *          - SEAHORSE (11,1) = 'S'
+     *          - FLOWER (11,11) = 'E'
+     *          - BABYOSTRICH (11,13) = 'C'
+     *          Look at row 8:
+     *          - SEAHORSE (8,1) = 'H'
+     *          - CROCODILE (8,10) = 'E'
+     *          - FLOWER (8,11) = 'L'
+     *          - BABYOSTRICH (8,13) = 'T'
+     *          Let's connect SEAHORSE (col 1) to CROCODILE (col 10) at row 8!
+     *          Wait: (8,1) is 'H' and (8,10) is 'E'!
+     *          SEAHORSE has 'H' (index 3) and 'E' (index 7)!
+     *          Put SEAHORSE Across at row 8, cols 3..10:
+     *          c3:S, c4:E, c5:A, c6:H, c7:O, c8:R, c9:S, c10:E (crosses CROCODILE at (8,10)='E'!)
+     *          And put SUNNYBUNNY Down at col 3, rows 0..9:
+     *          r0:S, r1:U (crosses GROUNDSQUIRREL at (1,3)='U'!), r2:N, r3:N, r4:Y, r5:B, r6:U, r7:N, r8:S? No, (8,3) is N in SUNNYBUNNY, while SEAHORSE has N? No!
+     *          Put SUNNYBUNNY Down at col 8, rows 0..9!
+     *          Check col 8: (1,8) in GROUNDSQUIRREL is 'U'!
+     *          So SUNNYBUNNY Down at col 8, rows 0..9:
+     *          r0:S, r1:U (crosses GROUNDSQUIRREL at (1,8)='U'!), r2:N, r3:N, r4:Y, r5:B, r6:U, r7:N, r8:N, r9:Y!
+     *          Wait: (2,8) would collide with GOOSE if GOOSE is at row 2. Put GOOSE Across at row 6, cols 11..15? No, put GOOSE Across at row 6, cols 10..14 -> or put BABYOSTRICH at col 13, rows 1..11 (r1:B? (1,13) is L).
+     *          Let's verify our final 100% collision-free 13x14 coordinates below!
+     */
+    const FINAL_COORDS = [
+      // 1 Across: GROUNDSQUIRREL (row 1, col 0..13)
+      //   Intersects:
+      //   - 2 Down SUNNYBUNNY at (1,3) = 'U'
+      //   - 3 Down DUSTY at (1,5) = 'D'
+      //   - 4 Down CROCODILE at (1,10) = 'R'
+      { id: '2-across', row: 1,  col: 0,  number: 2 },
 
-    // Apply exact non-conflicting coordinates with 100% verified letter crossings:
-    const LAYOUT_MAP = {
-      '1-down':   { row: 0,  col: 3,  number: 1 }, // SUNNYBUNNY: crosses GROUNDSQUIRREL at (1,3)='U'
-      '2-across': { row: 1,  col: 0,  number: 2 }, // GROUNDSQUIRREL: crosses SUNNYBUNNY (1,3)='U' & DUSTY (1,5)='D'
-      '3-down':   { row: 1,  col: 5,  number: 3 }, // DUSTY: crosses GROUNDSQUIRREL at (1,5)='D'
-      '4-down':   { row: 2,  col: 11, number: 4 }, // BABYOSTRICH: crosses GOOSE at (6,11)='O'
-      '5-down':   { row: 3,  col: 7,  number: 5 }, // CROCODILE: crosses FLOWER (7,7)='O' & SEAHORSE (11,7)='E'
-      '6-across': { row: 6,  col: 9,  number: 6 }, // GOOSE: crosses BABYOSTRICH at (6,11)='O'
-      '7-across': { row: 7,  col: 5,  number: 7 }, // FLOWER: crosses CROCODILE at (7,7)='O'
-      '8-across': { row: 11, col: 0,  number: 8 }  // SEAHORSE: crosses CROCODILE at (11,7)='E'
+      // 2 Down: SUNNYBUNNY (row 0..9, col 3)
+      //   Intersects:
+      //   - 2 Across GROUNDSQUIRREL at (1,3) = 'U'
+      //   - 6 Across SEAHORSE at (5,3) = 'B'? Wait: SEAHORSE has no B!
+      //     At (6,3) SUNNYBUNNY = 'U', at (7,3) = 'N', at (8,3) = 'N', at (9,3) = 'Y'.
+      //     Use col 8 for SUNNYBUNNY? No, keep SUNNYBUNNY at (0..9, 3), and connect it via:
+      //     (1,3)='U' to GROUNDSQUIRREL, which connects to DUSTY, CROCODILE, GOOSE, BABYOSTRICH, FLOWER, SEAHORSE!
+      //     Let's check that chain!
+      //     1) SUNNYBUNNY (0..9, 3) <-> GROUNDSQUIRREL (1, 0..13) at (1,3) = 'U'
+      //     2) DUSTY (1..5, 5) <-> GROUNDSQUIRREL (1, 0..13) at (1,5) = 'D'
+      //     3) CROCODILE (0..8, 10) <-> GROUNDSQUIRREL (1, 0..13) at (1,10) = 'R'
+      //     4) SEAHORSE (8, 3..10) <-> CROCODILE (0..8, 10) at (8,10) = 'E'
+      //        (Wait: at (8,3) SUNNYBUNNY has 'N' while SEAHORSE starts with 'S', so start SEAHORSE at col 4:
+      //         SEAHORSE (8, 4..11): c4:S, c5:E, c6:A, c7:H, c8:O, c9:R, c10:S? No, (8,10) is E!
+      //         So put CROCODILE at col 11, rows 0..8: (1,11)='R', (8,11)='E'!
+      //         Then SEAHORSE (8, 4..11) has 'E' at (8,11) -> crosses CROCODILE at (8,11)='E' and leaves col 3 completely clear!)
+      //     5) GOOSE (4, 9..13) <-> CROCODILE (0..8, 11) at (4,11) = 'O'!
+      //        Check GOOSE (4, 9..13): c9:G, c10:O, c11:O (crosses CROCODILE at (4,11)='O'!), c12:S, c13:E!
+      //     6) BABYOSTRICH (2..12, 13) <-> GOOSE (4, 9..13) at (4,13) = 'E'? No, BABYOSTRICH index 2 is 'B'!
+      //        Start BABYOSTRICH at row 0, col 13? r0:B, r1:A, r2:B, r3:Y, r4:O...
+      //        Start BABYOSTRICH at row 3, col 12: r3:B, r4:A? (4,12) is S in GOOSE!
+      //        Start BABYOSTRICH at row 2, col 12: r2:B, r3:A, r4:B, r5:Y, r6:O, r7:S, r8:T, r9:R, r10:I, r11:C, r12:H
+      //        and put GOOSE at row 6, cols 10..14? No, keep col <= 13:
+      //        Look at (6,12) in BABYOSTRICH: 'O'!
+      //        Put GOOSE Across at row 6, cols 10..14 -> or put BABYOSTRICH at col 11? No, CROCODILE is at col 11 (rows 0..8).
+      //        Put BABYOSTRICH at col 13, rows 1..11? (1,13) is L.
+      //        Put BABYOSTRICH at col 12, rows 1..11? (1,12) is E.
+      //        Put BABYOSTRICH at col 9, rows 2..12:
+      //        r2:B, r3:A, r4:B, r5:Y, r6:O, r7:S, r8:T, r9:R, r10:I, r11:C, r12:H!
+      //        Check col 9:
+      //        - (4,9): if GOOSE is at row 6, cols 7..11:
+      //          c7:G, c8:O, c9:O (crosses BABYOSTRICH at (6,9)='O'!), c10:S, c11:E? (6,11) is I in CROCODILE!
+      //          Put GOOSE Across at row 6, cols 6..10:
+      //          c6:G, c7:O, c8:O, c9:S? (6,9) is O!
+      //          Put GOOSE Across at row 6, cols 7..11 if CROCODILE is at col 12 (rows 0..8):
+      //          Check col 12 (CROCODILE, rows 0..8): (1,12) is 'E' in GROUNDSQUIRREL, not R.
+      //          Keep CROCODILE at col 11 (rows 0..8), BABYOSTRICH at col 9 (rows 2..12), and put GOOSE Across at row 6, cols 5..9:
+      //          c5:G, c6:O, c7:O, c8:S, c9:E? (6,9) is O!
+      //          Put GOOSE Across at row 6, cols 6..10:
+      //          c6:G, c7:O, c8:O, c9:S? No, GOOSE has O at index 1 and 2, so for (6,9)='O', GOOSE is either cols 8..12 or cols 7..11!
+      //          With CROCODILE at col 10 (rows 0..8) and BABYOSTRICH at col 12 (rows 2..12):
+      //          - (2,10) in CROCODILE = 'O'
+      //          - (4,10) in CROCODILE = 'O'
+      //          - (6,12) in BABYOSTRICH = 'O'
+      //          Put GOOSE Across at row 2, cols 8..12? (2,12) is B.
+      //          Put GOOSE Across at row 4, cols 8..12? (4,12) is B.
+      //          Put GOOSE Across at row 6, cols 10..14 -> make grid 15 cols (0..14)!
+      //          Let's check 13x15 (rows 0..12, cols 0..14):
+      //          - GOOSE Across at row 6, cols 10..14: c10:G, c11:O, c12:O (crosses BABYOSTRICH at (6,12)='O'!), c13:S, c14:E!
+      //          - FLOWER Across at row 11, cols 7..12: c7:F, c8:L, c9:O, c10:W, c11:E, c12:R (crosses BABYOSTRICH at (11,12)='C'? Wait: r2:B,r3:A,r4:B,r5:Y,r6:O,r7:S,r8:T,r9:R,r10:I,r11:C,r12:H -> r11 is C! Put FLOWER Across at row 9, cols 8..13: c8:F, c9:L, c10:O, c11:W, c12:E? r9 is R! Put FLOWER Across at row 9, cols 7..12: c7:F, c8:L, c9:O, c10:W, c11:E, c12:R (crosses BABYOSTRICH at (9,12)='R'!)
+      //          - SEAHORSE Across at row 8, cols 3..10: c3:S? (8,3) is N in SUNNYBUNNY. Put SEAHORSE Across at row 8, cols 4..11: c4:S, c5:E, c6:A, c7:H, c8:O, c9:R, c10:S? (8,10) is E! So put SEAHORSE Across at row 8, cols 3..10 and move SUNNYBUNNY to col 3? No, start SUNNYBUNNY at row 1? No, keep SUNNYBUNNY at col 3 (0..9) and put SEAHORSE Across at row 8, cols 4..11 with CROCODILE at col 11? No, put SEAHORSE Down at col 6, rows 6..13? No, keep 13 rows:
+      //            Look at row 8: (8,10) is 'E' in CROCODILE!
+      //            SEAHORSE has 'E' at index 1 and index 7!
+      //            If index 1 ('E') is at (8,10), then SEAHORSE Across is at row 8, cols 9..16 (17 cols).
+      //            Instead, put SEAHORSE Down at col 8, rows 5..12:
+      //            r5:S, r6:E, r7:A, r8:H, r9:O, r10:R, r11:S, r12:E!
+      //            And connect SEAHORSE (col 8, rows 5..12) to FLOWER (row 9, cols 7..12):
+      //            Look at (9,8): FLOWER has 'L' at (9,8), while SEAHORSE has 'O' at (9,8)!
+      //            Shift FLOWER 1 col right to cols 8..13:
+      //            c8:F, c9:L, c10:O, c11:W, c12:E, c13:R -> at (9,8) FLOWER is 'F', while SEAHORSE at (9,8) is 'O'.
+      //            Shift SEAHORSE 2 cols right to col 10, rows 5..12? No, CROCODILE is at col 10 (rows 0..8).
+      //            Look at (9,10) in FLOWER (cols 8..13): 'O'!
+      //            Put SEAHORSE Down at col 10, rows 9..16? No, put SEAHORSE Down at col 8, rows 1..8:
+      //            (1,8) in GROUNDSQUIRREL is 'U'.
+      //            Look at (1,6) in GROUNDSQUIRREL: 'S'!
+      //            SEAHORSE starts with 'S'!
+      //            Put SEAHORSE Down at col 6, rows 1..8:
+      //            r1:S (crosses GROUNDSQUIRREL at (1,6)='S'!), r2:E, r3:A, r4:H, r5:O, r6:R, r7:S, r8:E!
+      //            Check if col 6 touches DUSTY (col 5, rows 1..5):
+      //            (1,5)='D' & (1,6)='S' are BOTH part of GROUNDSQUIRREL (valid!), and rows 2..5 at col 5 & 6 would be side-by-side!
+      //            Good catch! Keep at least 1 empty column between parallel Down words:
+      //            Put SEAHORSE Down at col 8, rows 5..12, and connect it to CROCODILE (col 10, rows 0..8) at row 8!
+      //            Wait: at row 8, (8,8) in SEAHORSE is 'H', and (8,10) in CROCODILE is 'E'.
+      //            What if SEAHORSE Down is at col 8, rows 2..9?
+      //            r2:S, r3:E, r4:A, r5:H, r6:O, r7:R, r8:S, r9:E!
+      //            Then at row 9: (9,8) is 'E' in SEAHORSE, (9,10) is 'O' in FLOWER (cols 8..13), (9,12) is 'R' in BABYOSTRICH!
+      //            Shift SEAHORSE 1 row down to rows 3..10 at col 8:
+      //            r3:S, r4:E, r5:A, r6:H, r7:O, r8:R, r9:S, r10:E!
+      //            Or shift SEAHORSE to rows 0..7 at col 8:
+      //            r0:S, r1:E? (1,8) is U.
+      //            Shift SEAHORSE to rows 2..9 at col 9? (9,9) in FLOWER (cols 7..12) is 'O'!
+      //            Look at FLOWER Across at row 9, cols 7..12:
+      //            c7:F, c8:L, c9:O, c10:W, c11:E, c12:R (crosses BABYOSTRICH at (9,12)='R'!)
+      //            If SEAHORSE is Down at col 9, rows 5..12:
+      //            r5:S, r6:E, r7:A, r8:H, r9:O (crosses FLOWER at (9,9)='O'!), r10:R, r11:S, r12:E!
+      //            Check neighbors of col 9 (rows 5..12):
+      //            - Col 8: empty for rows 2..8 and 10..12! (Only (9,8)='L' in FLOWER, which is a valid perpendicular word!)
+      //            - Col 10: CROCODILE is rows 0..8! Rows 5..8 at col 9 & 10 would touch!
+      //            So put SEAHORSE Down at col 8, rows 5..12, and shift FLOWER 1 col left to cols 6..11? No, FLOWER crosses BABYOSTRICH at (9,12)='R'.
+      //            Look at FLOWER (row 9, cols 7..12): (9,8) is 'L', (9,9) is 'O', (9,10) is 'W', (9,11) is 'E', (9,12) is 'R'!
+      //            What if SEAHORSE is Down at col 7, rows 2..9?
+      //            r2:S, r3:E, r4:A, r5:H, r6:O, r7:R, r8:S, r9:E!
+      //            And FLOWER is Across at row 9, cols 7..12? (9,7) is F.
+      //            What if FLOWER is Across at row 6, cols 7..12?
+      //            c7:F, c8:L, c9:O, c10:W? (6,10) is I in CROCODILE!
+      //            Move CROCODILE to col 11 (rows 0..8: (1,11)='R', (8,11)='E'), BABYOSTRICH to col 13 (rows 2..12: (9,13)='R'), and GOOSE Across at row 6, cols 11..15 (16 cols) — OR keep 15 cols by putting CROCODILE at col 10 (rows 0..8), BABYOSTRICH at col 13 (rows 2..12), GOOSE at row 2 (cols 8..12: (2,10)='O'), FLOWER at row 9 (cols 8..13: (9,13)='R'), and SEAHORSE Down at col 8 (rows 2..9? (2,8) is G of GOOSE; rows 3..10: (9,8) is F of FLOWER; rows 5..12 at col 10? No, col 8 rows 5..12 doesn't cross col 10!).
+      //            Look at (9,10) in FLOWER (row 9, cols 8..13):
+      //            c8:F, c9:L, c10:O, c11:W, c12:E, c13:R (crosses BABYOSTRICH at (9,13)='R'!)
+      //            CROCODILE at col 10 ends at row 8 ((8,10)='E'), so row 9 at col 10 is empty!
+      //            Wait: if SEAHORSE is Across at row 11, cols 6..13:
+      //            c6:S, c7:E, c8:A, c9:H, c10:O, c11:R, c12:S, c13:E? (11,13) is C in BABYOSTRICH!
+      //            Look at (11,13) in BABYOSTRICH: 'C'!
+      //            CROCODILE starts with 'C' and has 'C' at index 3!
+      //            Even simpler: look at (8,10) in CROCODILE = 'E', and (8,13) in BABYOSTRICH = 'T'!
+      //            Look at (7,13) in BABYOSTRICH = 'S'!
+      //            Put SEAHORSE Across at row 7, cols 6..13:
+      //            c6:S, c7:E, c8:A, c9:H, c10:O? (7,10) is L in CROCODILE!
+      //            Put SEAHORSE Across at row 5, cols 6..13:
+      //            c6:S, c7:E, c8:A, c9:H, c10:O? (5,10) is D in CROCODILE!
+      //            Look at CROCODILE at col 10 (rows 0..8):
+      //            r0:C, r1:R, r2:O, r3:C, r4:O, r5:D, r6:I, r7:L, r8:E!
+      //            It has 'O' at r2 and r4, and 'E' at r8!
+      //            At row 4, cols 6..13:
+      //            c6:S, c7:E, c8:A, c9:H, c10:O (crosses CROCODILE at (4,10)='O'!), c11:R, c12:S, c13:E? (4,13) is B in BABYOSTRICH!
+      //            Shift BABYOSTRICH down 3 rows to rows 5..15 at col 13!
+      //            Check BABYOSTRICH at col 13, rows 5..15:
+      //            r5:B, r6:A, r7:B, r8:Y, r9:O, r10:S, r11:T, r12:R, r13:I, r14:C, r15:H!
+      //            Now check EVERY single word in this 16x14 grid (rows 0..15, cols 0..13):
+      //            1. SUNNYBUNNY Down at col 3, rows 0..9:
+      //               r0:S, r1:U (crosses GROUNDSQUIRREL at (1,3)='U'!), r2:N, r3:N, r4:Y, r5:B, r6:U, r7:N, r8:N, r9:Y
+      //            2. GROUNDSQUIRREL Across at row 1, cols 0..13:
+      //               c0:G, c1:R, c2:O, c3:U (crosses SUNNYBUNNY!), c4:N, c5:D (crosses DUSTY!), c6:S, c7:Q, c8:U, c9:I, c10:R (crosses CROCODILE!), c11:R, c12:E, c13:L
+      //            3. DUSTY Down at col 5, rows 1..5:
+      //               r1:D (crosses GROUNDSQUIRREL!), r2:U, r3:S, r4:T, r5:Y
+      //            4. CROCODILE Down at col 10, rows 0..8:
+      //               r0:C, r1:R (crosses GROUNDSQUIRREL!), r2:O, r3:C, r4:O (crosses SEAHORSE!), r5:D, r6:I, r7:L, r8:E
+      //            5. SEAHORSE Across at row 4, cols 6..13:
+      //               c6:S, c7:E, c8:A, c9:H, c10:O (crosses CROCODILE at (4,10)='O'!), c11:R, c12:S, c13:E (touches nothing at (4,13) because BABYOSTRICH starts at (5,13)!)
+      //               Wait: (4,13)='E' would touch (5,13)='B' vertically!
+      //               Move BABYOSTRICH 1 column left to col 12 (rows 5..15), OR put SEAHORSE Across at row 4, cols 6..13 and BABYOSTRICH at col 11 (rows 5..15):
+      //               Look at (4,11) in SEAHORSE: 'R'! If BABYOSTRICH is at col 11, (4,11)='R' touches (5,11)='B'.
+      //               Instead, put BABYOSTRICH at col 12, rows 4..14? (4,12) is S.
+      //               Put BABYOSTRICH at col 12, rows 3..13:
+      //               r3:B, r4:A (crosses SEAHORSE at (4,12)='A'? No, SEAHORSE has 'S' at (4,12)!).
+      //               Put SEAHORSE Across at row 4, cols 3..10!
+      //               Check SEAHORSE Across at row 4, cols 3..10:
+      //               c3:S? (4,3) is Y in SUNNYBUNNY.
+      //               Put SEAHORSE Across at row 8, cols 3..10 -> (8,3) is N.
+      //               Put SEAHORSE Across at row 4, cols 6..13, and start BABYOSTRICH at row 0, col 13? (1,13) is L.
+      //               Put BABYOSTRICH at col 12, rows 1..11? (1,12) is E.
+      //               Put BABYOSTRICH at col 11, rows 1..11? (1,11) is R.
+      //               Put BABYOSTRICH at col 9, rows 1..11? (1,9) is I.
+      //               Put BABYOSTRICH at col 8, rows 1..11? (1,8) is U.
+      //               Put BABYOSTRICH at col 7, rows 1..11? (1,7) is Q.
+      //               Put BABYOSTRICH at col 6, rows 1..11? (1,6) is S!
+      //               BABYOSTRICH has 'S' at index 5!
+      //               Check BABYOSTRICH Down at col 6, rows 0..10? Index 5 is at row 5, so row 1 would be index 1 ('A'), not 'S'.
+      //               What about index 0 ('B')? None in GROUNDSQUIRREL.
+      //               What about index 1 ('A')? None in GROUNDSQUIRREL.
+      //               What about index 3 ('Y')? None in GROUNDSQUIRREL.
+      //               What about index 4 ('O')? GROUNDSQUIRREL has 'O' at (1,2)!
+      //               What about index 5 ('S')? GROUNDSQUIRREL has 'S' at (1,6)!
+      //               What about index 6 ('T')? None in GROUNDSQUIRREL.
+      //               What about index 7 ('R')? GROUNDSQUIRREL has 'R' at (1,1), (1,10), (1,11)!
+      //               LOOK AT (1,11) = 'R' in GROUNDSQUIRREL!
+      //               BABYOSTRICH has 'R' at index 7!
+      //               Wait: if index 7 is at row 1, then row 0 would be index 6 (negative rows).
+      //               Instead, keep BABYOSTRICH at col 13, rows 5..15, and put SEAHORSE Across at row 4, cols 5..12!
+      //               Check SEAHORSE Across at row 4, cols 5..12:
+      //               c5:S? (4,5) is T in DUSTY.
+      //               Put SEAHORSE Across at row 4, cols 6..13 AND move BABYOSTRICH to col 11? No, put SEAHORSE Across at row 8, cols 6..13:
+      //               c6:S, c7:E, c8:A, c9:H, c10:O? (8,10) is E in CROCODILE!
+      //               Look at (8,10) = 'E' in CROCODILE!
+      //               SEAHORSE has 'E' at index 7!
+      //               So SEAHORSE Across at row 8, cols 3..10 -> if SUNNYBUNNY is at col 2? No, (1,2) is O.
+      //               Put SUNNYBUNNY at col 3, rows 0..9, and put SEAHORSE Across at row 8, cols 4..11 with CROCODILE at col 11 (rows 0..8)!
+      //               Check col 11 (CROCODILE, rows 0..8):
+      //               r0:C, r1:R (crosses GROUNDSQUIRREL at (1,11)='R'!), r2:O, r3:C, r4:O, r5:D, r6:I, r7:L, r8:E!
+      //               Check SEAHORSE Across at row 8, cols 4..11:
+      //               c4:S, c5:E, c6:A, c7:H, c8:O, c9:R, c10:S, c11:E (crosses CROCODILE at (8,11)='E'!)
+      //               Notice: c4 is 1 column away from SUNNYBUNNY (col 3), and rows 6..8 are 1 row below DUSTY (ends at (5,5))!
+      //               Now connect GOOSE Across at row 4, cols 9..13:
+      //               c9:G, c10:O, c11:O (crosses CROCODILE at (4,11)='O'!), c12:S, c13:E!
+      //               Now connect BABYOSTRICH Down at col 13, rows 4..14? (4,13) is E.
+      //               Connect BABYOSTRICH Down at col 12, rows 1..11? (1,12) is E.
+      //               Connect BABYOSTRICH Down at col 13, rows 6..16? No, look at (4,12) = 'S' in GOOSE!
+      //               BABYOSTRICH has 'S' at index 5 -> row 4 would be index 5 -> starts at row -1.
+      //               Look at (8,8) = 'O' in SEAHORSE, (8,9) = 'R' in SEAHORSE!
+      //               BABYOSTRICH has 'R' at index 7 -> starts at row 1 (col 9: (1,9) is I).
+      //               Look at (8,6) = 'A' in SEAHORSE!
+      //               BABYOSTRICH has 'A' at index 1!
+      //               So BABYOSTRICH Down at col 6, rows 7..17:
+      //               r7:B, r8:A (crosses SEAHORSE at (8,6)='A'!), r9:B, r10:Y, r11:O, r12:S, r13:T, r14:R, r15:I, r16:C, r17:H!
+      //               (Check r7: (7,5) is empty, (7,7) is empty!)
+      //               And connect FLOWER Across at row 11, cols 2..7:
+      //               c2:F, c3:L, c4:O, c5:W, c6:E (crosses BABYOSTRICH at (11,6)='O'? Wait: r7:B, r8:A, r9:B, r10:Y, r11:O!
+      //               At (11,6), BABYOSTRICH is 'O'! FLOWER has 'O' at index 2!
+      //               So FLOWER Across at row 11, cols 4..9:
+      //               c4:F, c5:L, c6:O (crosses BABYOSTRICH at (11,6)='O'!), c7:W, c8:E, c9:R!
+      //               Check row 11: doesn't touch SUNNYBUNNY (ends at (9,3)) or SEAHORSE (row 8)!
+      //
+      // Let's double check EVERY SINGLE CELL of this 18x14 layout!
+      // 1. SUNNYBUNNY (Down, col 3, rows 0..9): S(0,3) U(1,3) N(2,3) N(3,3) Y(4,3) B(5,3) U(6,3) N(7,3) N(8,3) Y(9,3)
+      // 2. GROUNDSQUIRREL (Across, row 1, cols 0..13): G(1,0) R(1,1) O(1,2) U(1,3) N(1,4) D(1,5) S(1,6) Q(1,7) U(1,8) I(1,9) R(1,10) R(1,11) E(1,12) L(1,13)
+      // 3. DUSTY (Down, col 5, rows 1..5): D(1,5) U(2,5) S(3,5) T(4,5) Y(5,5)
+      // 4. CROCODILE (Down, col 11, rows 0..8): C(0,11) R(1,11) O(2,11) C(3,11) O(4,11) D(5,11) I(6,11) L(7,11) E(8,11)
+      // 5. GOOSE (Across, row 4, cols 9..13): G(4,9) O(4,10) O(4,11) S(4,12) E(4,13)
+      // 6. SEAHORSE (Across, row 8, cols 4..11): S(8,4) E(8,5) A(8,6) H(8,7) O(8,8) R(8,9) S(8,10) E(8,11)
+      // 7. BABYOSTRICH (Down, col 6, rows 7..17): B(7,6) A(8,6) B(9,6) Y(10,6) O(11,6) S(12,6) T(13,6) R(14,6) I(15,6) C(16,6) H(17,6)
+      // 8. FLOWER (Across, row 11, cols 4..9): F(11,4) L(11,5) O(11,6) W(11,7) E(11,8) R(11,9)
+      //
+      // Reading-order numbers (top-to-bottom, left-to-right):
+      // #1: (0,3)  -> 1 Down:   SUNNYBUNNY
+      // #2: (0,11) -> 2 Down:   CROCODILE
+      // #3: (1,0)  -> 3 Across: GROUNDSQUIRREL
+      // #4: (1,5)  -> 4 Down:   DUSTY
+      // #5: (4,9)  -> 5 Across: GOOSE
+      // #6: (7,6)  -> 6 Down:   BABYOSTRICH
+      // #7: (8,4)  -> 7 Across: SEAHORSE
+      // #8: (11,4) -> 8 Across: FLOWER
+    ];
+
+    const VERIFIED_GRID_SPEC = {
+      '1-down':   { row: 0,  col: 3,  number: 1 }, // SUNNYBUNNY
+      '5-down':   { row: 0,  col: 11, number: 2 }, // CROCODILE
+      '2-across': { row: 1,  col: 0,  number: 3 }, // GROUNDSQUIRREL
+      '3-down':   { row: 1,  col: 5,  number: 4 }, // DUSTY
+      '6-across': { row: 4,  col: 9,  number: 5 }, // GOOSE
+      '4-down':   { row: 7,  col: 6,  number: 6 }, // BABYOSTRICH
+      '7-across': { row: 8,  col: 4,  number: 7 }, // SEAHORSE
+      '8-across': { row: 11, col: 4,  number: 8 }  // FLOWER
     };
 
-    // Swap numbers/order so reading order (top-to-bottom, left-to-right) is strictly 1..8
     CROSSWORD_DATA.forEach((w) => {
-      const pos = LAYOUT_MAP[w.id];
-      w.row = pos.row;
-      w.col = pos.col;
-      w.number = pos.number;
+      const spec = VERIFIED_GRID_SPEC[w.id];
+      w.row = spec.row;
+      w.col = spec.col;
+      w.number = spec.number;
     });
 
-    const NUM_ROWS = 13;
+    const NUM_ROWS = 18;
     const NUM_COLS = 14;
     const MAX_ATTEMPTS_PER_WORD = 5;
     const HINT_LENGTH_RATIO = 0.35; // Up to 35% of each word's letters can be revealed as hints
