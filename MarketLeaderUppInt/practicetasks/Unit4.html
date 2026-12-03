@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIT 4 — Success | Market Leader Upper-Intermediate</title>
+  <style>
+    :root {
+      --bg-page: #f3f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-header: #1e293b;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --border-color: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #15803d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #b91c1c;
+      --example-bg: #fef3c7;
+      --example-border: #d97706;
+      --example-text: #92400e;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+      padding: 12px 20px;
+    }
+
+    .top-bar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .unit-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .unit-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+    }
+
+    .unit-heading {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .unit-subtitle {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    .global-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .score-pill span {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 8px 14px;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #0d625b;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 24px auto 60px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Section Divider Banner */
+    .section-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .section-tag {
+      background: #334155;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    /* Exercise Card */
+    .exercise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+    }
+
+    .exercise-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .exercise-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .exercise-letter {
+      background: var(--bg-header);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .exercise-instruction {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .exercise-subinstruction {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .ex-score-badge {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .exercise-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .exercise-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .exercise-status {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Reference Boxes */
+    .word-bank {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bank-chip {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .bank-chip.used-example {
+      text-decoration: line-through;
+      color: var(--text-light);
+      background: #f1f5f9;
+    }
+
+    /* Two-column Collocation Box */
+    .collocation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 480px;
+      margin: 0 auto 20px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .collocation-col {
+      padding: 10px 16px;
+    }
+
+    .collocation-col:first-child {
+      border-right: 1px solid var(--border-color);
+    }
+
+    .collocation-col h4 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 6px;
+    }
+
+    .collocation-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.94rem;
+    }
+
+    .collocation-col li.example-word {
+      color: var(--example-text);
+      font-weight: 600;
+      text-decoration: line-through;
+    }
+
+    /* Question Lists & Inline Inputs */
+    .question-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.98rem;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 22px;
+      flex-shrink: 0;
+    }
+
+    .q-body {
+      flex: 1;
+    }
+
+    .example-tag {
+      display: inline-block;
+      background: var(--example-bg);
+      color: var(--example-text);
+      border: 1px solid #fcd34d;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .example-answer {
+      font-weight: 700;
+      color: var(--example-text);
+      border-bottom: 2px solid var(--example-border);
+      padding: 0 4px;
+    }
+
+    input[type="text"].inline-input {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-bottom: 2px solid #94a3b8;
+      border-radius: 4px;
+      padding: 4px 8px;
+      margin: 0 3px;
+      transition: all 0.15s ease;
+    }
+
+    input[type="text"].inline-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    input[type="text"].inline-input.prefix-input {
+      width: 68px;
+      text-align: right;
+      margin-right: 1px;
+    }
+
+    input[type="text"].inline-input.colloc-input {
+      width: 175px;
+    }
+
+    input[type="text"].inline-input.verb-input {
+      width: 155px;
+    }
+
+    input[type="text"].inline-input.short-input {
+      width: 85px;
+    }
+
+    /* Validation States */
+    .is-correct {
+      background-color: var(--success-bg) !important;
+      border-color: var(--success-border) !important;
+      color: var(--success-text) !important;
+    }
+
+    .is-incorrect {
+      background-color: var(--error-bg) !important;
+      border-color: var(--error-border) !important;
+      color: var(--error-text) !important;
+    }
+
+    .answer-hint {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--success-text);
+      background: var(--success-bg);
+      border: 1px solid #86efac;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+
+    .answer-hint.visible {
+      display: inline-block;
+    }
+
+    /* Vocab C: Matching + Idiom Clicking */
+    .match-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .match-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-left-list, .match-right-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.94rem;
+    }
+
+    select.match-select {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .ending-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.94rem;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .ending-letter {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 20px;
+    }
+
+    .idiom-chunk {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .idiom-chunk:hover {
+      background: #e2e8f0;
+    }
+
+    .idiom-chunk.selected {
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 3px;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      font-weight: 600;
+    }
+
+    .idiom-chunk.is-correct {
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 3px;
+    }
+
+    .idiom-chunk.is-incorrect {
+      text-decoration: line-through;
+    }
+
+    .sub-task-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      font-size: 0.94rem;
+    }
+
+    /* Language Review A: Multiple Choice Radio Cards */
+    .mc-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .mc-stem {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .mc-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-left: 16px;
+    }
+
+    .mc-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .mc-option:hover {
+      background: #e2e8f0;
+    }
+
+    .mc-option input[type="radio"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Language Review B: News Digest Inline Choice Groups */
+    .news-digest-header {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-top: 2px solid var(--text-main);
+      border-bottom: 2px solid var(--text-main);
+      padding: 6px 0;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .news-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .news-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .news-article h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      text-decoration: underline;
+    }
+
+    .news-article p {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      line-height: 1.85;
+    }
+
+    .choice-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1px 4px;
+      margin: 0 2px;
+      vertical-align: baseline;
+    }
+
+    .choice-pill {
+      font-style: italic;
+      padding: 1px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      user-select: none;
+    }
+
+    .choice-pill:hover {
+      background: #e2e8f0;
+    }
+
+    .choice-pill.selected {
+      background: var(--primary);
+      color: #ffffff;
+      font-style: normal;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .choice-pill.example-selected {
+      background: var(--example-bg);
+      color: var(--example-text);
+      border: 1px solid var(--example-border);
+      font-style: normal;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: default;
+    }
+
+    .choice-sep {
+      color: var(--text-light);
+      padding: 0 2px;
+      user-select: none;
+    }
+
+    .sup-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      vertical-align: super;
+      margin-left: 2px;
+    }
+
+    /* Language Review D: Zara Online Article */
+    .article-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .article-box h4 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .article-box p {
+      margin: 0 0 12px;
+      line-height: 1.95;
+      font-size: 0.96rem;
+    }
+
+    .gap-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-header);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+
+    .verb-cue {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    /* Writing A: Line-by-line Editing */
+    .editing-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .editing-row {
+      display: grid;
+      grid-template-columns: 32px 1fr 220px;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+    }
+
+    @media (max-width: 768px) {
+      .editing-row {
+        grid-template-columns: 28px 1fr;
+      }
+      .editing-correction-cell {
+        grid-column: 2;
+      }
+    }
+
+    .edit-line-num {
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .edit-line-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .edit-word {
+      cursor: pointer;
+      padding: 2px 3px;
+      border-radius: 3px;
+      transition: background 0.12s ease;
+    }
+
+    .edit-word:hover {
+      background: #e2e8f0;
+    }
+
+    .edit-word.selected-wrong {
+      background: #fef08a;
+      text-decoration: underline wavy #dc2626 2px;
+      font-weight: 700;
+    }
+
+    .edit-word.example-wrong {
+      background: var(--example-bg);
+      color: var(--example-text);
+      text-decoration: underline;
+      font-weight: 700;
+      cursor: default;
+    }
+
+    .editing-correction-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .editing-correction-cell input {
+      width: 100%;
+    }
+
+    /* Writing B: Negotiating Letter */
+    .prompt-bullets {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin-bottom: 18px;
+    }
+
+    .prompt-bullets ul {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.94rem;
+    }
+
+    .source-letter {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .source-letter table {
+      width: 100%;
+      max-width: 520px;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+
+    .source-letter th, .source-letter td {
+      text-align: left;
+      padding: 4px 8px;
+      border-bottom: 1px solid #fde68a;
+    }
+
+    .writing-workspace label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .writing-workspace textarea {
+      width: 100%;
+      min-height: 210px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      resize: vertical;
+    }
+
+    .writing-workspace textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .word-count-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .sample-answer-panel {
+      display: none;
+      margin-top: 18px;
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .sample-answer-panel.visible {
+      display: block;
+    }
+
+    .letter-header-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .sender-address {
+      text-align: right;
+      margin-left: auto;
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-header);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .top-bar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .exercise-card {
+        padding: 16px;
+      }
+      input[type="text"].inline-input.colloc-input {
+        width: 145px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Global Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="unit-title-group">
+        <span class="unit-badge">Unit 4</span>
+        <div>
+          <h1 class="unit-heading">UNIT 4 — Success</h1>
+          <span class="unit-subtitle">Market Leader Upper-Intermediate &bull; Practice Tasks</span>
+        </div>
+      </div>
+
+      <div class="global-controls">
+        <div class="score-pill" id="global-score-pill">
+          Score: <span id="global-score-val">0</span> / <span id="global-score-max">0</span>
+        </div>
+        <button type="button" class="btn-primary" onclick="checkAllExercises()">Check All</button>
+        <button type="button" class="btn-secondary" onclick="showAllAnswers()">Show Answers</button>
+        <button type="button" class="btn-secondary" onclick="resetAllExercises()">Reset All</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== SECTION 1: VOCABULARY ==================== -->
+    <div class="section-banner">
+      <span class="section-tag">Vocabulary</span>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- VOCABULARY A -->
+    <section class="exercise-card" id="ex-vocab-a">
+      <div class="exercise-header">
+        <div class="exercise-title-wrap">
+          <span class="exercise-letter">A</span>
+          <div>
+            <h2 class="exercise-instruction">Match a word from box A with a word from box B to make the collocations needed to complete the sentences below.</h2>
+            <p class="exercise-subinstruction">Type the two-word collocation into each gap (Item 1 is done as an example).</p>
+          </div>
+        </div>
+        <span class="ex-score-badge" id="score-vocab-a">0 / 6</span>
+      </div>
+
+      <div class="collocation-grid" aria-label="Collocation Word Boxes">
+        <div class="collocation-col">
+          <h4>Box A</h4>
+          <ul>
+            <li class="example-word">global</li>
+            <li>annual</li>
+            <li>business</li>
+            <li>buying</li>
+            <li>economic</li>
+            <li>retail</li>
+            <li>turning</li>
+          </ul>
+        </div>
+        <div class="collocation-col">
+          <h4>Box B</h4>
+          <ul>
+            <li>spree</li>
+            <li class="example-word">crisis</li>
+            <li>recession</li>
+            <li>point</li>
+            <li>outlets</li>
+            <li>sales</li>
+            <li>acumen</li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="question-list">
+        <li class="question-item">
+          <span class="q-num">1</span>
+          <div class="q-body">
+            Turkey is enjoying one of the region's strongest recoveries from the
+            <span class="example-answer">global crisis</span> after suffering one of its sharpest recessions.
+            <span class="example-tag">Example</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">2</span>
+          <div class="q-body">
+            In recent years the airlines industry has suffered from terrorism,
+            <input type="text" class="inline-input colloc-input" data-group="vocab-a" data-answers="economic recession" aria-label="Sentence 2 collocation" />
+            and rocketing oil prices.
+            <span class="answer-hint">economic recession</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">3</span>
+          <div class="q-body">
+            Our company has combined
+            <input type="text" class="inline-input colloc-input" data-group="vocab-a" data-answers="annual sales" aria-label="Sentence 3 collocation" />
+            of about $2.5bn with about $600m coming from Brazil.
+            <span class="answer-hint">annual sales</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">4</span>
+          <div class="q-body">
+            Peak Sport Products, a family-run company that now ranks among China's best-known sportswear brands, now has more than 6,000
+            <input type="text" class="inline-input colloc-input" data-group="vocab-a" data-answers="retail outlets" aria-label="Sentence 4 collocation" />
+            and is opening another three every day.
+            <span class="answer-hint">retail outlets</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">5</span>
+          <div class="q-body">
+            The acquisition of Rex Electronics marked a
+            <input type="text" class="inline-input colloc-input" data-group="vocab-a" data-answers="turning point" aria-label="Sentence 5 collocation" />
+            in our company's history.
+            <span class="answer-hint">turning point</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">6</span>
+          <div class="q-body">
+            The consumer electronics industry was leading the world out of recession by tempting consumers into a
+            <input type="text" class="inline-input colloc-input" data-group="vocab-a" data-answers="buying spree" aria-label="Sentence 6 collocation" />.
+            <span class="answer-hint">buying spree</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">7</span>
+          <div class="q-body">
+            While some fashion brands such as Burberry and Louis Vuitton have married vision with
+            <input type="text" class="inline-input colloc-input" data-group="vocab-a" data-answers="business acumen" aria-label="Sentence 7 collocation" />,
+            all too often there is a tension between creativity and corporate finance.
+            <span class="answer-hint">business acumen</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="exercise-footer">
+        <div class="exercise-actions">
+          <button type="button" class="btn-primary" onclick="checkGroup('vocab-a')">Check</button>
+          <button type="button" class="btn-outline" onclick="showGroup('vocab-a')">Show Answers</button>
+          <button type="button" class="btn-outline" onclick="resetGroup('vocab-a')">Reset</button>
+        </div>
+        <span class="exercise-status" id="status-vocab-a"></span>
+      </div>
+    </section>
+
+    <!-- VOCABULARY B -->
+    <section class="exercise-card" id="ex-vocab-b">
+      <div class="exercise-header">
+        <div class="exercise-title-wrap">
+          <span class="exercise-letter">B</span>
+          <div>
+            <h2 class="exercise-instruction">Add the correct prefix from the box to the words in <em>italics</em> in the sentences below.</h2>
+            <p class="exercise-subinstruction">Type the prefix (e.g. <strong>de</strong>) right before the italicized word.</p>
+          </div>
+        </div>
+        <span class="ex-score-badge" id="score-vocab-b">0 / 9</span>
+      </div>
+
+      <div class="word-bank" aria-label="Prefix Word Bank">
+        <span class="bank-chip used-example">over</span>
+        <span class="bank-chip">co</span>
+        <span class="bank-chip">de</span>
+        <span class="bank-chip">ex</span>
+        <span class="bank-chip">mis</span>
+        <span class="bank-chip">out</span>
+        <span class="bank-chip">down</span>
+        <span class="bank-chip">re</span>
+        <span class="bank-chip">ultra</span>
+        <span class="bank-chip">under</span>
+      </div>
+
+      <ul class="question-list">
+        <li class="question-item">
+          <span class="q-num">1</span>
+          <div class="q-body">
+            The manager admitted he had <span class="example-answer">over</span><em>spent</em> massively on an IT suite the business did not in fact need.
+            <span class="example-tag">Example</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">2</span>
+          <div class="q-body">
+            Whether or not to
+            <input type="text" class="inline-input prefix-input" data-group="vocab-b" data-answers="de|deregulate" data-display="de" aria-label="Prefix 2" /><em>regulate</em>
+            health care is a divisive issue in many countries.
+            <span class="answer-hint">de(regulate)</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">3</span>
+          <div class="q-body">
+            When two of our
+            <input type="text" class="inline-input prefix-input" data-group="vocab-b" data-answers="co|co-workers|coworkers" data-display="co" aria-label="Prefix 3" /><em>-workers</em>
+            disappeared, all the boss had to say was that 'they'd left to pursue other opportunities'.
+            <span class="answer-hint">co(-workers)</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">4</span>
+          <div class="q-body">
+            We design and manufacture
+            <input type="text" class="inline-input prefix-input" data-group="vocab-b" data-answers="ultra|ultra-efficient" data-display="ultra" aria-label="Prefix 4" /><em>-efficient</em>
+            air conditioners for industrial use.
+            <span class="answer-hint">ultra(-efficient)</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">5</span>
+          <div class="q-body">
+            The profit figures are excellent. Once again, we've
+            <input type="text" class="inline-input prefix-input" data-group="vocab-b" data-answers="out|outperformed" data-display="out" aria-label="Prefix 5" /><em>performed</em>
+            all our rivals.
+            <span class="answer-hint">out(performed)</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">6</span>
+          <div class="q-body">
+            The
+            <input type="text" class="inline-input prefix-input" data-group="vocab-b" data-answers="ex|ex-president" data-display="ex" aria-label="Prefix 6" /><em>-president</em>
+            of Lexton Steel Corporation is suing for $1.5 million he says the company owes him as a retirement payment.
+            <span class="answer-hint">ex(-president)</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">7</span>
+          <div class="q-body">
+            Staff who never get any praise for their achievements may end up
+            <input type="text" class="inline-input prefix-input" data-group="vocab-b" data-answers="under|underrating" data-display="under" aria-label="Prefix 7" /><em>rating</em>
+            their own abilities.
+            <span class="answer-hint">under(rating)</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">8</span>
+          <div class="q-body">
+            In the late 1990s, many countries experienced a severe economic
+            <input type="text" class="inline-input prefix-input" data-group="vocab-b" data-answers="down|downturn" data-display="down" aria-label="Prefix 8" /><em>turn</em>.
+            <span class="answer-hint">down(turn)</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">9</span>
+          <div class="q-body">
+            Our company is thinking of
+            <input type="text" class="inline-input prefix-input" data-group="vocab-b" data-answers="re|relocating" data-display="re" aria-label="Prefix 9" /><em>locating</em>
+            its headquarters from Antwerp to Bratislava.
+            <span class="answer-hint">re(locating)</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">10</span>
+          <div class="q-body">
+            Of course I can see now that Brian is an asset to our company, and I'm sorry I so badly
+            <input type="text" class="inline-input prefix-input" data-group="vocab-b" data-answers="mis|misjudged" data-display="mis" aria-label="Prefix 10" /><em>judged</em>
+            him when he started working for us.
+            <span class="answer-hint">mis(judged)</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="exercise-footer">
+        <div class="exercise-actions">
+          <button type="button" class="btn-primary" onclick="checkGroup('vocab-b')">Check</button>
+          <button type="button" class="btn-outline" onclick="showGroup('vocab-b')">Show Answers</button>
+          <button type="button" class="btn-outline" onclick="resetGroup('vocab-b')">Reset</button>
+        </div>
+        <span class="exercise-status" id="status-vocab-b"></span>
+      </div>
+    </section>
+
+    <!-- VOCABULARY C -->
+    <section class="exercise-card" id="ex-vocab-c">
+      <div class="exercise-header">
+        <div class="exercise-title-wrap">
+          <span class="exercise-letter">C</span>
+          <div>
+            <h2 class="exercise-instruction">Match these sentence halves (1–8 with a–h), then underline the eight idioms which express the idea of 'success'.</h2>
+            <p class="exercise-subinstruction">Step 1: Choose matching letters (a–h). Step 2: Click the exact idiom phrase in each ending (a–h) to underline it.</p>
+          </div>
+        </div>
+        <span class="ex-score-badge" id="score-vocab-c">0 / 15</span>
+      </div>
+
+      <div class="match-layout">
+        <!-- Left column: 1-8 -->
+        <ul class="match-left-list">
+          <li class="match-row">
+            <span><strong>1</strong> It's been a lot of hard work, but she</span>
+            <select class="match-select" data-group="vocab-c" data-answer="e" aria-label="Match 1">
+              <option value="">—</option>
+              <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+              <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option>
+            </select>
+          </li>
+          <li class="match-row">
+            <span><strong>2</strong> New employees are often anxious</span>
+            <select class="match-select" data-group="vocab-c" data-answer="h" aria-label="Match 2">
+              <option value="">—</option>
+              <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+              <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option>
+            </select>
+          </li>
+          <li class="match-row">
+            <span><strong>3</strong> At long last, their hard work and investment</span>
+            <span><span class="example-answer">f</span> <span class="example-tag">Example</span></span>
+          </li>
+          <li class="match-row">
+            <span><strong>4</strong> What we are looking for is a candidate who can</span>
+            <select class="match-select" data-group="vocab-c" data-answer="g" aria-label="Match 4">
+              <option value="">—</option>
+              <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+              <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option>
+            </select>
+          </li>
+          <li class="match-row">
+            <span><strong>5</strong> It is partly by knowing what to delegate, and to whom,</span>
+            <select class="match-select" data-group="vocab-c" data-answer="b" aria-label="Match 5">
+              <option value="">—</option>
+              <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+              <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option>
+            </select>
+          </li>
+          <li class="match-row">
+            <span><strong>6</strong> The reorganisation of our business is not finished yet, but we</span>
+            <select class="match-select" data-group="vocab-c" data-answer="a" aria-label="Match 6">
+              <option value="">—</option>
+              <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+              <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option>
+            </select>
+          </li>
+          <li class="match-row">
+            <span><strong>7</strong> From farm boy to business tycoon –</span>
+            <select class="match-select" data-group="vocab-c" data-answer="d" aria-label="Match 7">
+              <option value="">—</option>
+              <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+              <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option>
+            </select>
+          </li>
+          <li class="match-row">
+            <span><strong>8</strong> Both retailer and manufacturer benefit</span>
+            <select class="match-select" data-group="vocab-c" data-answer="c" aria-label="Match 8">
+              <option value="">—</option>
+              <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+              <option value="e">e</option><option value="f">f</option><option value="g">g</option><option value="h">h</option>
+            </select>
+          </li>
+        </ul>
+
+        <!-- Right column: a-h with clickable idiom phrases -->
+        <ul class="match-right-list" id="idiom-endings-list">
+          <li class="ending-card" data-ending="a">
+            <span class="ending-letter">a)</span>
+            <div>
+              <span class="idiom-chunk" data-idiom="true">are getting there</span>.
+            </div>
+          </li>
+          <li class="ending-card" data-ending="b">
+            <span class="ending-letter">b)</span>
+            <div>
+              <span class="idiom-chunk" data-idiom="false">that chief executives</span>
+              <span class="idiom-chunk" data-idiom="true">rise to the top</span>.
+            </div>
+          </li>
+          <li class="ending-card" data-ending="c">
+            <span class="ending-letter">c)</span>
+            <div>
+              <span class="idiom-chunk" data-idiom="false">when a new product</span>
+              <span class="idiom-chunk" data-idiom="true">does well</span>.
+            </div>
+          </li>
+          <li class="ending-card" data-ending="d">
+            <span class="ending-letter">d)</span>
+            <div>
+              <span class="idiom-chunk" data-idiom="false">his life was</span>
+              <span class="idiom-chunk" data-idiom="true">a success story</span>.
+            </div>
+          </li>
+          <li class="ending-card" data-ending="e">
+            <span class="ending-letter">e)</span>
+            <div>
+              <span class="idiom-chunk" data-idiom="false">seems to be really</span>
+              <span class="idiom-chunk" data-idiom="true">making a go of</span>
+              <span class="idiom-chunk" data-idiom="false">her dry-cleaning business.</span>
+            </div>
+          </li>
+          <li class="ending-card" data-ending="f">
+            <span class="ending-letter">f)</span>
+            <div>
+              <span class="idiom-chunk" data-idiom="false">is beginning to</span>
+              <span class="idiom-chunk" data-idiom="true">bear fruit</span>.
+            </div>
+          </li>
+          <li class="ending-card" data-ending="g">
+            <span class="ending-letter">g)</span>
+            <div>
+              <span class="idiom-chunk" data-idiom="true">get results</span>
+              <span class="idiom-chunk" data-idiom="false">and work well under pressure.</span>
+            </div>
+          </li>
+          <li class="ending-card" data-ending="h">
+            <span class="ending-letter">h)</span>
+            <div>
+              <span class="idiom-chunk" data-idiom="false">to</span>
+              <span class="idiom-chunk" data-idiom="true">make their mark</span>
+              <span class="idiom-chunk" data-idiom="false">and impress their bosses.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sub-task-box">
+        <strong>Tip for Part 2:</strong> Click one phrase in each ending (<strong>a–h</strong>) above to underline the 8 idioms expressing 'success' (<span id="idiom-selected-count">0</span> / 8 selected).
+      </div>
+
+      <div class="exercise-footer">
+        <div class="exercise-actions">
+          <button type="button" class="btn-primary" onclick="checkGroup('vocab-c')">Check</button>
+          <button type="button" class="btn-outline" onclick="showGroup('vocab-c')">Show Answers</button>
+          <button type="button" class="btn-outline" onclick="resetGroup('vocab-c')">Reset</button>
+        </div>
+        <span class="exercise-status" id="status-vocab-c"></span>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: LANGUAGE REVIEW ==================== -->
+    <div class="section-banner">
+      <span class="section-tag">Language Review</span>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- LANGUAGE REVIEW A -->
+    <section class="exercise-card" id="ex-lang-a">
+      <div class="exercise-header">
+        <div class="exercise-title-wrap">
+          <span class="exercise-letter">A</span>
+          <div>
+            <h2 class="exercise-instruction">Past simple or present perfect? For each of the sentences below, choose the correct ending.</h2>
+            <p class="exercise-subinstruction">Select option <strong>a)</strong> or <strong>b)</strong> for items 2–6.</p>
+          </div>
+        </div>
+        <span class="ex-score-badge" id="score-lang-a">0 / 5</span>
+      </div>
+
+      <ul class="question-list">
+        <li class="mc-item">
+          <div class="mc-stem">1. Rebecca has been with our organisation for five years <span class="example-tag">Example</span></div>
+          <div class="mc-options">
+            <label class="mc-option" style="opacity: 0.65; cursor: default;">
+              <input type="radio" disabled /> <span><strong>a)</strong> and she did a great job.</span>
+            </label>
+            <label class="mc-option is-correct" style="cursor: default;">
+              <input type="radio" checked disabled /> <span><strong>b)</strong> and she is doing a great job.</span>
+            </label>
+          </div>
+        </li>
+
+        <li class="mc-item" data-group="lang-a" data-answer="a">
+          <div class="mc-stem">2. His hard work really paid off –</div>
+          <div class="mc-options">
+            <label class="mc-option">
+              <input type="radio" name="lang-a-2" value="a" />
+              <span><strong>a)</strong> he was promoted to Chief Adviser a year later.</span>
+            </label>
+            <label class="mc-option">
+              <input type="radio" name="lang-a-2" value="b" />
+              <span><strong>b)</strong> he has been promoted to Chief Adviser.</span>
+            </label>
+          </div>
+        </li>
+
+        <li class="mc-item" data-group="lang-a" data-answer="b">
+          <div class="mc-stem">3. There have been serious problems with the merger,</div>
+          <div class="mc-options">
+            <label class="mc-option">
+              <input type="radio" name="lang-a-3" value="a" />
+              <span><strong>a)</strong> but we proceeded with it anyway.</span>
+            </label>
+            <label class="mc-option">
+              <input type="radio" name="lang-a-3" value="b" />
+              <span><strong>b)</strong> but we have proceeded with it anyway.</span>
+            </label>
+          </div>
+        </li>
+
+        <li class="mc-item" data-group="lang-a" data-answer="b">
+          <div class="mc-stem">4. The motor trade has been in the doldrums</div>
+          <div class="mc-options">
+            <label class="mc-option">
+              <input type="radio" name="lang-a-4" value="a" />
+              <span><strong>a)</strong> last year.</span>
+            </label>
+            <label class="mc-option">
+              <input type="radio" name="lang-a-4" value="b" />
+              <span><strong>b)</strong> all year.</span>
+            </label>
+          </div>
+        </li>
+
+        <li class="mc-item" data-group="lang-a" data-answer="a">
+          <div class="mc-stem">5. She's been promoted</div>
+          <div class="mc-options">
+            <label class="mc-option">
+              <input type="radio" name="lang-a-5" value="a" />
+              <span><strong>a)</strong> because she's brought off that deal.</span>
+            </label>
+            <label class="mc-option">
+              <input type="radio" name="lang-a-5" value="b" />
+              <span><strong>b)</strong> while she was working as Head of R&amp;D.</span>
+            </label>
+          </div>
+        </li>
+
+        <li class="mc-item" data-group="lang-a" data-answer="a">
+          <div class="mc-stem">6. How long have you worked as Financial Adviser</div>
+          <div class="mc-options">
+            <label class="mc-option">
+              <input type="radio" name="lang-a-6" value="a" />
+              <span><strong>a)</strong> for your current employer?</span>
+            </label>
+            <label class="mc-option">
+              <input type="radio" name="lang-a-6" value="b" />
+              <span><strong>b)</strong> before you became Financial Director?</span>
+            </label>
+          </div>
+        </li>
+      </ul>
+
+      <div class="exercise-footer">
+        <div class="exercise-actions">
+          <button type="button" class="btn-primary" onclick="checkGroup('lang-a')">Check</button>
+          <button type="button" class="btn-outline" onclick="showGroup('lang-a')">Show Answers</button>
+          <button type="button" class="btn-outline" onclick="resetGroup('lang-a')">Reset</button>
+        </div>
+        <span class="exercise-status" id="status-lang-a"></span>
+      </div>
+    </section>
+
+    <!-- LANGUAGE REVIEW B -->
+    <section class="exercise-card" id="ex-lang-b">
+      <div class="exercise-header">
+        <div class="exercise-title-wrap">
+          <span class="exercise-letter">B</span>
+          <div>
+            <h2 class="exercise-instruction">Underline the correct verb form(s) in these two texts.</h2>
+            <p class="exercise-subinstruction">Click the correct verb form inside each highlighted choice box.</p>
+          </div>
+        </div>
+        <span class="ex-score-badge" id="score-lang-b">0 / 10</span>
+      </div>
+
+      <div class="news-digest-header">NEWS DIGEST</div>
+
+      <div class="news-columns">
+        <!-- Text 1 -->
+        <article class="news-article">
+          <h4>1 Four exchanges censured for anti-competitiveness</h4>
+          <p>
+            The Securities and Exchange Commission
+            <span class="choice-group" aria-label="Example choice 1">
+              <span class="choice-pill example-selected">said</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" style="cursor: default; opacity: 0.65;">has said</span><span class="sup-num">1</span>
+            </span>
+            yesterday it
+            <span class="choice-group" data-group="lang-b" data-answer="had censured">
+              <span class="choice-pill" data-val="censured">censured</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="had censured">had censured</span><span class="sup-num">2</span>
+            </span>
+            four US options exchanges for allegedly engaging in anti-competitive practices and
+            <span class="choice-group" data-group="lang-b" data-answer="ordered">
+              <span class="choice-pill" data-val="ordered">ordered</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="was ordering">was ordering</span><span class="sup-num">3</span>
+            </span>
+            them collectively to spend $77m on surveillance and enforcement. Without admitting or denying the charges, the American Stock Exchange, Chicago Board Options Exchange, Pacific Exchange and Philadelphia Stock Exchange
+            <span class="choice-group" data-group="lang-b" data-answer="agreed">
+              <span class="choice-pill" data-val="agreed">agreed</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="had agreed">had agreed</span><span class="sup-num">4</span>
+            </span>
+            to settle with the SEC and the Justice Department, which
+            <span class="choice-group" data-group="lang-b" data-answer="have been probing">
+              <span class="choice-pill" data-val="were probing">were probing</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="have been probing">have been probing</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="had been probing">had been probing</span><span class="sup-num">5</span>
+            </span>
+            options listing practices at the exchanges since last year.
+          </p>
+        </article>
+
+        <!-- Text 2 -->
+        <article class="news-article">
+          <h4>2 Karsen names Liebfke successor</h4>
+          <p>
+            Karsen, the Austrian derivatives exchange,
+            <span class="choice-group" data-group="lang-b" data-answer="has appointed">
+              <span class="choice-pill" data-val="appointed">appointed</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="has appointed">has appointed</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="had appointed">had appointed</span><span class="sup-num">1</span>
+            </span>
+            Dieter Lahm to take over from Hans Liebfke as chief executive. The appointment
+            <span class="choice-group" data-group="lang-b" data-answer="was announced">
+              <span class="choice-pill" data-val="was announced">was announced</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="had been announced">had been announced</span><span class="sup-num">2</span>
+            </span>
+            yesterday by Deutsche Börse, which
+            <span class="choice-group" data-group="lang-b" data-answer="owns">
+              <span class="choice-pill" data-val="owns">owns</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="owned">owned</span><span class="sup-num">3</span>
+            </span>
+            50 per cent of Karsen, and
+            <span class="choice-group" data-group="lang-b" data-answer="is seen">
+              <span class="choice-pill" data-val="is seen">is seen</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="was seen">was seen</span><span class="sup-num">4</span>
+            </span>
+            as a move by the exchange to develop a stronger international presence.
+          </p>
+          <p>
+            Mr Liebfke, who
+            <span class="choice-group" data-group="lang-b" data-answer="had announced">
+              <span class="choice-pill" data-val="has announced">has announced</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="had announced">had announced</span><span class="sup-num">5</span>
+            </span>
+            his resignation from Karsen the week before,
+            <span class="choice-group" data-group="lang-b" data-answer="was appointed">
+              <span class="choice-pill" data-val="was appointed">was appointed</span>
+              <span class="choice-sep">/</span>
+              <span class="choice-pill" data-val="had been appointed">had been appointed</span><span class="sup-num">6</span>
+            </span>
+            to the Deutsche Börse board a few days ago.
+          </p>
+        </article>
+      </div>
+
+      <div class="exercise-footer">
+        <div class="exercise-actions">
+          <button type="button" class="btn-primary" onclick="checkGroup('lang-b')">Check</button>
+          <button type="button" class="btn-outline" onclick="showGroup('lang-b')">Show Answers</button>
+          <button type="button" class="btn-outline" onclick="resetGroup('lang-b')">Reset</button>
+        </div>
+        <span class="exercise-status" id="status-lang-b"></span>
+      </div>
+    </section>
+
+    <!-- LANGUAGE REVIEW C -->
+    <section class="exercise-card" id="ex-lang-c">
+      <div class="exercise-header">
+        <div class="exercise-title-wrap">
+          <span class="exercise-letter">C</span>
+          <div>
+            <h2 class="exercise-instruction">Present perfect or past perfect? Complete the sentences with the correct form of the verb in brackets.</h2>
+            <p class="exercise-subinstruction">Full and contracted forms (e.g. <em>have left</em> / <em>'ve left</em>) are both accepted.</p>
+          </div>
+        </div>
+        <span class="ex-score-badge" id="score-lang-c">0 / 7</span>
+      </div>
+
+      <ul class="question-list">
+        <li class="question-item">
+          <span class="q-num">1</span>
+          <div class="q-body">
+            They <span class="example-answer">had hoped</span> to organise a reception for their visitors, but it didn't come off. <span class="verb-cue">(hope)</span>
+            <span class="example-tag">Example</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">2</span>
+          <div class="q-body">
+            They say they
+            <input type="text" class="inline-input verb-input" data-group="lang-c" data-answers="have left|'ve left|’ve left" data-display="have left" aria-label="Sentence 2 gap 1" />
+            a message, but there's definitely nothing on my answering machine. I
+            <input type="text" class="inline-input verb-input" data-group="lang-c" data-answers="have checked|'ve checked|’ve checked" data-display="have checked" aria-label="Sentence 2 gap 2" />
+            several times already. <span class="verb-cue">(leave) (check)</span>
+            <span class="answer-hint">'ve/have left; 've/have checked</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">3</span>
+          <div class="q-body">
+            The manager is very upset as he
+            <input type="text" class="inline-input verb-input" data-group="lang-c" data-answers="has been|'s been|’s been" data-display="has been" aria-label="Sentence 3 gap" />
+            outvoted at the AGM. <span class="verb-cue">(be)</span>
+            <span class="answer-hint">has been</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">4</span>
+          <div class="q-body">
+            We
+            <input type="text" class="inline-input short-input" data-group="lang-c" data-answers="had|'d|’d" data-display="had" aria-label="Sentence 4 gap 1" />
+            always
+            <input type="text" class="inline-input short-input" data-group="lang-c" data-answers="been" data-display="been" aria-label="Sentence 4 gap 2" />
+            ahead of our rivals until 2003 when they outstripped us for the first time. <span class="verb-cue">(be)</span>
+            <span class="answer-hint">had ... been</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">5</span>
+          <div class="q-body">
+            The new XY3 tyre series
+            <input type="text" class="inline-input short-input" data-group="lang-c" data-answers="had|'d|’d" data-display="had" aria-label="Sentence 5 gap 1" />
+            really
+            <input type="text" class="inline-input verb-input" data-group="lang-c" data-answers="taken off" data-display="taken off" aria-label="Sentence 5 gap 2" />,
+            but then they were all recalled after a spate of complaints. <span class="verb-cue">(take off)</span>
+            <span class="answer-hint">had ... taken off</span>
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-num">6</span>
+          <div class="q-body">
+            She
+            <input type="text" class="inline-input verb-input" data-group="lang-c" data-answers="has given|'s given|’s given" data-display="has given" aria-label="Sentence 6 gap" />
+            me the low-down on the merger, so I feel well prepared for the meeting. <span class="verb-cue">(give)</span>
+            <span class="answer-hint">has given</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="exercise-footer">
+        <div class="exercise-actions">
+          <button type="button" class="btn-primary" onclick="checkGroup('lang-c')">Check</button>
+          <button type="button" class="btn-outline" onclick="showGroup('lang-c')">Show Answers</button>
+          <button type="button" class="btn-outline" onclick="resetGroup('lang-c')">Reset</button>
+        </div>
+        <span class="exercise-status" id="status-lang-c"></span>
+      </div>
+    </section>
+
+    <!-- LANGUAGE REVIEW D -->
+    <section class="exercise-card" id="ex-lang-d">
+      <div class="exercise-header">
+        <div class="exercise-title-wrap">
+          <span class="exercise-letter">D</span>
+          <div>
+            <h2 class="exercise-instruction">Complete the article with the verbs in brackets, using an appropriate past or present tense.</h2>
+            <p class="exercise-subinstruction">Gap 1 is completed as an example.</p>
+          </div>
+        </div>
+        <span class="ex-score-badge" id="score-lang-d">0 / 10</span>
+      </div>
+
+      <div class="article-box">
+        <h4>ZARA ONLINE</h4>
+        <p>
+          Spanish retailer Inditex has only relatively recently given Zara customers the opportunity to buy garments online.
+        </p>
+        <p>
+          The roll-out of Zara's transactional website <span class="gap-num">1</span><span class="example-answer">began</span> <span class="verb-cue">(begin)</span> <span class="example-tag">Example</span> in 2010 in Spain, the UK, Portugal, Italy, Germany and France – six countries that are among the most important of the company's 76 markets.
+        </p>
+        <p>
+          Of Inditex's eight store brands only one – housewares retailer Zara Home –
+          <span class="gap-num">2</span><input type="text" class="inline-input verb-input" data-group="lang-d" data-answers="has sold|had sold" data-display="has sold" aria-label="Zara gap 2" />
+          <span class="verb-cue">(sell)</span> directly to internet users until then.
+          <span class="answer-hint">has sold</span>
+        </p>
+        <p>
+          Asked about the company's late arrival to internet retailing, Pablo Isla, chief executive,
+          <span class="gap-num">3</span><input type="text" class="inline-input short-input" data-group="lang-d" data-answers="said" data-display="said" aria-label="Zara gap 3" />
+          <span class="verb-cue">(say)</span>: “For us, 2010 was the right time to go online.”
+          <span class="answer-hint">said</span>
+        </p>
+        <p>
+          Some analysts venture that Mr Isla, who
+          <span class="gap-num">4</span><input type="text" class="inline-input verb-input" data-group="lang-d" data-answers="has made" data-display="has made" aria-label="Zara gap 4" />
+          <span class="verb-cue">(make)</span> Inditex the world's largest apparel retailer by sales since taking the helm in 2005,
+          <span class="gap-num">5</span><input type="text" class="inline-input short-input" data-group="lang-d" data-answers="wanted" data-display="wanted" aria-label="Zara gap 5" />
+          <span class="verb-cue">(want)</span> to concentrate on Asian expansion and cost controls before turning to new sales formats.
+          <span class="answer-hint">4: has made &bull; 5: wanted</span>
+        </p>
+        <p>
+          With its focus on fashion-conscious teenagers and young people, Inditex
+          <span class="gap-num">6</span><input type="text" class="inline-input verb-input" data-group="lang-d" data-answers="has long used|has used" data-display="has long used" aria-label="Zara gap 6" />
+          <span class="verb-cue">(use)</span> the internet for many years to promote its various lines and is also popular on Facebook, where it has over 4.5m fans.
+          <span class="answer-hint">has long used</span>
+        </p>
+        <p>
+          Its smartphone application, which
+          <span class="gap-num">7</span><input type="text" class="inline-input verb-input" data-group="lang-d" data-answers="was launched" data-display="was launched" aria-label="Zara gap 7" />
+          <span class="verb-cue">(launch)</span> at the beginning of 2009,
+          <span class="gap-num">8</span><input type="text" class="inline-input verb-input" style="width: 185px;" data-group="lang-d" data-answers="has been downloaded" data-display="has been downloaded" aria-label="Zara gap 8" />
+          <span class="verb-cue">(download)</span> by over 2m people.
+          <span class="answer-hint">7: was launched &bull; 8: has been downloaded</span>
+        </p>
+        <p>
+          “The internet and the world of social networking are extraordinary channels of communication which fit perfectly with our group's philosophy,” said Mr Isla.
+        </p>
+        <p>
+          Inditex, whose brands also
+          <span class="gap-num">9</span><input type="text" class="inline-input short-input" data-group="lang-d" data-answers="include" data-display="include" aria-label="Zara gap 9" />
+          <span class="verb-cue">(include)</span> Massimo Dutti and Pull and Bear, is at the vanguard of computerised ordering and dispatching systems: in each of its 4,700 stores, managers
+          <span class="gap-num">10</span><input type="text" class="inline-input short-input" data-group="lang-d" data-answers="provide" data-display="provide" aria-label="Zara gap 10" />
+          <span class="verb-cue">(provide)</span> daily updates on sales and taste trends.
+          <span class="answer-hint">9: include &bull; 10: provide</span>
+        </p>
+        <p>
+          However, Mr Isla said Zara, its flagship brand,
+          <span class="gap-num">11</span><input type="text" class="inline-input verb-input" style="width: 175px;" data-group="lang-d" data-answers="had been waiting" data-display="had been waiting" aria-label="Zara gap 11" />
+          <span class="verb-cue">(wait)</span> for online demand to build before launching into cyberspace.
+          <span class="answer-hint">had been waiting</span>
+        </p>
+      </div>
+
+      <div class="exercise-footer">
+        <div class="exercise-actions">
+          <button type="button" class="btn-primary" onclick="checkGroup('lang-d')">Check</button>
+          <button type="button" class="btn-outline" onclick="showGroup('lang-d')">Show Answers</button>
+          <button type="button" class="btn-outline" onclick="resetGroup('lang-d')">Reset</button>
+        </div>
+        <span class="exercise-status" id="status-lang-d"></span>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: WRITING ==================== -->
+    <div class="section-banner">
+      <span class="section-tag">Writing &bull; Editing &amp; Negotiating</span>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- WRITING A: EDITING -->
+    <section class="exercise-card" id="ex-writing-a">
+      <div class="exercise-header">
+        <div class="exercise-title-wrap">
+          <span class="exercise-letter">A</span>
+          <div>
+            <h2 class="exercise-instruction">Read the excerpt below about the chances of success of executives sent abroad to work. In each line 1–9 there is <strong>one wrong word</strong>.</h2>
+            <p class="exercise-subinstruction">For each line (2–9), <strong>click the wrong word</strong> in the text to underline it AND <strong>type the correct word</strong> in the box on the right.</p>
+          </div>
+        </div>
+        <span class="ex-score-badge" id="score-writing-a">0 / 16</span>
+      </div>
+
+      <div class="editing-table" id="editing-lines">
+        <!-- Line 1 (Example) -->
+        <div class="editing-row">
+          <span class="edit-line-num">1</span>
+          <div class="edit-line-text">
+            UK companies have failed in the past to prepare their staff in key areas before sending them abroad. What's new is <span class="edit-word example-wrong">what</span> they are
+          </div>
+          <div class="editing-correction-cell">
+            <span class="example-answer">that</span>
+            <span class="example-tag">Example</span>
+          </div>
+        </div>
+
+        <!-- Line 2 -->
+        <div class="editing-row" data-line="2" data-pairs="paying:pay">
+          <span class="edit-line-num">2</span>
+          <div class="edit-line-text"></div>
+          <div class="editing-correction-cell">
+            <input type="text" class="inline-input" placeholder="Correct word..." aria-label="Line 2 correction" />
+            <span class="answer-hint">pay (not paying)</span>
+          </div>
+        </div>
+
+        <!-- Line 3 -->
+        <div class="editing-row" data-line="3" data-pairs="assignments:assignment">
+          <span class="edit-line-num">3</span>
+          <div class="edit-line-text"></div>
+          <div class="editing-correction-cell">
+            <input type="text" class="inline-input" placeholder="Correct word..." aria-label="Line 3 correction" />
+            <span class="answer-hint">assignment (not assignments)</span>
+          </div>
+        </div>
+
+        <!-- Line 4 -->
+        <div class="editing-row" data-line="4" data-pairs="on:to">
+          <span class="edit-line-num">4</span>
+          <div class="edit-line-text"></div>
+          <div class="editing-correction-cell">
+            <input type="text" class="inline-input" placeholder="Correct word..." aria-label="Line 4 correction" />
+            <span class="answer-hint">to (not on)</span>
+          </div>
+        </div>
+
+        <!-- Line 5 (Supports both Answer Key variants: succeed->successful OR are->do) -->
+        <div class="editing-row" data-line="5" data-pairs="succeed:successful|are:do">
+          <span class="edit-line-num">5</span>
+          <div class="edit-line-text"></div>
+          <div class="editing-correction-cell">
+            <input type="text" class="inline-input" placeholder="Correct word..." aria-label="Line 5 correction" />
+            <span class="answer-hint">successful (not succeed)</span>
+          </div>
+        </div>
+
+        <!-- Line 6 -->
+        <div class="editing-row" data-line="6" data-pairs="cents:cent">
+          <span class="edit-line-num">6</span>
+          <div class="edit-line-text"></div>
+          <div class="editing-correction-cell">
+            <input type="text" class="inline-input" placeholder="Correct word..." aria-label="Line 6 correction" />
+            <span class="answer-hint">cent (not cents)</span>
+          </div>
+        </div>
+
+        <!-- Line 7 -->
+        <div class="editing-row" data-line="7" data-pairs="assessment:assess">
+          <span class="edit-line-num">7</span>
+          <div class="edit-line-text"></div>
+          <div class="editing-correction-cell">
+            <input type="text" class="inline-input" placeholder="Correct word..." aria-label="Line 7 correction" />
+            <span class="answer-hint">assess (not assessment)</span>
+          </div>
+        </div>
+
+        <!-- Line 8 -->
+        <div class="editing-row" data-line="8" data-pairs="then:than">
+          <span class="edit-line-num">8</span>
+          <div class="edit-line-text"></div>
+          <div class="editing-correction-cell">
+            <input type="text" class="inline-input" placeholder="Correct word..." aria-label="Line 8 correction" />
+            <span class="answer-hint">than (not then)</span>
+          </div>
+        </div>
+
+        <!-- Line 9 -->
+        <div class="editing-row" data-line="9" data-pairs="few:fewer">
+          <span class="edit-line-num">9</span>
+          <div class="edit-line-text"></div>
+          <div class="editing-correction-cell">
+            <input type="text" class="inline-input" placeholder="Correct word..." aria-label="Line 9 correction" />
+            <span class="answer-hint">fewer (not few)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-footer">
+        <div class="exercise-actions">
+          <button type="button" class="btn-primary" onclick="checkGroup('writing-a')">Check</button>
+          <button type="button" class="btn-outline" onclick="showGroup('writing-a')">Show Answers</button>
+          <button type="button" class="btn-outline" onclick="resetGroup('writing-a')">Reset</button>
+        </div>
+        <span class="exercise-status" id="status-writing-a"></span>
+      </div>
+    </section>
+
+    <!-- WRITING B: NEGOTIATING -->
+    <section class="exercise-card" id="ex-writing-b">
+      <div class="exercise-header">
+        <div class="exercise-title-wrap">
+          <span class="exercise-letter">B</span>
+          <div>
+            <h2 class="exercise-instruction">Negotiating: Read the follow-up letter to a negotiation. Write Norman Furey's reply to Grand Computers.</h2>
+            <p class="exercise-subinstruction">Open writing task — draft your business letter below, then compare it with the model answer.</p>
+          </div>
+        </div>
+        <span class="ex-score-badge">Writing Task</span>
+      </div>
+
+      <div class="prompt-bullets">
+        <ul>
+          <li>reply before 5 April</li>
+          <li>express thanks for letter and brochure</li>
+          <li>confirm details, but highlight misunderstanding regarding discounts: you had agreed on 3% on both the PC and the LJP</li>
+        </ul>
+      </div>
+
+      <div class="source-letter">
+        <p>Dear Mr Furey,</p>
+        <p>
+          Further to our discussion of 15 March concerning your order for 12 of our Nexus 2K PCs and 8 Orion Plus laser-jet printers, I wish to summarise the details and confirm the terms of our agreement.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>List price</th>
+              <th>Price</th>
+              <th>Discounts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nexus 2K PC</td>
+              <td>&pound;650 inc VAT</td>
+              <td>10+ &nbsp;&nbsp; 3%</td>
+            </tr>
+            <tr>
+              <td>Orion Plus LJP</td>
+              <td>&pound;250 inc VAT</td>
+              <td>&Oslash;</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Delivery: Within a week for orders placed before 5 April.<br />
+          Payment: Banker's draft
+        </p>
+        <p>
+          May I remind you that our offer of an 8% discount on our Nexus 2K PC is still standing, should you decide to order in excess of 20 items.
+        </p>
+        <p>
+          In addition, we are now in a position to allow a 10% discount on our new Orion Super Plus LJP/Scanner, about which a detailed brochure is enclosed.
+        </p>
+        <p>We look forward to your order and to doing business with you again in future.</p>
+        <p style="margin-bottom: 0;">
+          Best wishes,<br />
+          <strong>Ben Jacobson</strong>, Sales Manager<br />
+          Grand Computers
+        </p>
+      </div>
+
+      <div class="writing-workspace">
+        <label for="reply-letter-input">Your Reply (Norman Furey, Deputy Manager, Futuro Office):</label>
+        <textarea id="reply-letter-input" placeholder="Write Norman Furey's formal business reply here..."></textarea>
+        <div class="word-count-bar">
+          <span id="letter-word-count">Words: 0</span>
+          <span>Tip: Include date, salutation, thanks, order confirmation, and polite correction of the 3% discount.</span>
+        </div>
+      </div>
+
+      <div class="sample-answer-panel" id="sample-letter-panel">
+        <h4 style="margin: 0 0 12px; color: var(--accent);">Sample Answer (Model Reply)</h4>
+        <div class="letter-header-grid">
+          <div>
+            <strong>GRAND COMPUTERS</strong><br />
+            73 Gloucester Road<br />
+            Leeds LS2 6EQ<br />
+            Tel 013 223 1314 / Fax 013 223 1415
+          </div>
+          <div class="sender-address">
+            Futuro Office<br />
+            98 Artillery Lane<br />
+            Harefield, Uxbridge<br />
+            Middlesex UB7 5LS
+          </div>
+        </div>
+        <p>30 March</p>
+        <p>Dear Mr Jacobson,</p>
+        <p>
+          Thank you for your letter of 20 March, as well as for the attached details of your new range of LJP/scanners.
+        </p>
+        <p>
+          I wish to confirm our order for 12 Nexus 2K PCs and 8 Orion Plus laser-jet printers. However, it seems that a slight error has occurred regarding discounts. As a matter of fact, you had agreed to give us a 3% discount on both the Nexus 2K PC and the Orion Plus LJP, and not just on the former as stated in your letter.
+        </p>
+        <p>
+          We would be grateful if you could contact us as soon as possible to confirm this formally.
+        </p>
+        <p>Looking forward to hearing from you soon.</p>
+        <p style="margin-bottom: 0;">
+          Yours sincerely,<br />
+          <strong>Norman Furey</strong><br />
+          Deputy Manager
+        </p>
+      </div>
+
+      <div class="exercise-footer">
+        <div class="exercise-actions">
+          <button type="button" class="btn-accent" id="toggle-sample-btn" onclick="toggleSampleLetter()">Show Model Answer</button>
+          <button type="button" class="btn-outline" onclick="clearLetterWorkspace()">Clear Draft</button>
+        </div>
+        <span class="exercise-status" id="status-writing-b">Self-assessment task</span>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast-msg" id="toast-msg" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       DATA & INITIALIZATION
+       ========================================================================= */
+    const EDITING_LINES_DATA = {
+      2: "starting to paying attention to it. Previously, the definition of a",
+      3: "successful assignments was that the jobholder didn't quit early,",
+      4: "but now companies are waking up on the fact that assignments",
+      5: "are not necessarily succeed just because the person stays abroad",
+      6: "for the allotted period. While 89 per cents of companies formally",
+      7: "assessment a candidate's job skills prior to a foreign posting,",
+      8: "less then half go through the same process for cultural suitability.",
+      9: "Even few gauge whether the family will cope."
+    };
+
+    const GROUP_MAX_SCORES = {
+      "vocab-a": 6,
+      "vocab-b": 9,
+      "vocab-c": 15, // 7 matching dropdowns + 8 underlined idioms
+      "lang-a": 5,
+      "lang-b": 10,
+      "lang-c": 7,
+      "lang-d": 10,
+      "writing-a": 16 // 8 underlined wrong words + 8 typed corrections
+    };
+
+    const groupScores = {
+      "vocab-a": 0,
+      "vocab-b": 0,
+      "vocab-c": 0,
+      "lang-a": 0,
+      "lang-b": 0,
+      "lang-c": 0,
+      "lang-d": 0,
+      "writing-a": 0
+    };
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast-msg");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function updateGlobalScore() {
+      let totalEarned = 0;
+      let totalMax = 0;
+      for (const key of Object.keys(GROUP_MAX_SCORES)) {
+        totalEarned += groupScores[key] || 0;
+        totalMax += GROUP_MAX_SCORES[key];
+      }
+      document.getElementById("global-score-val").textContent = totalEarned;
+      document.getElementById("global-score-max").textContent = totalMax;
+    }
+
+    function updateGroupBadge(group, earned) {
+      groupScores[group] = earned;
+      const max = GROUP_MAX_SCORES[group];
+      const badge = document.getElementById(`score-${group}`);
+      const status = document.getElementById(`status-${group}`);
+      if (badge) badge.textContent = `${earned} / ${max}`;
+      if (status) {
+        status.textContent = earned === max
+          ? "Perfect! All answers correct."
+          : `You scored ${earned} out of ${max}.`;
+        status.style.color = earned === max ? "var(--success-text)" : "var(--text-muted)";
+      }
+      updateGlobalScore();
+    }
+
+    /* =========================================================================
+       BUILD INTERACTIVE TOKENS ON LOAD
+       ========================================================================= */
+    function initVocabC() {
+      const cards = document.querySelectorAll("#idiom-endings-list .ending-card");
+      cards.forEach(card => {
+        const chunks = card.querySelectorAll(".idiom-chunk");
+        chunks.forEach(chunk => {
+          chunk.addEventListener("click", () => {
+            const wasSelected = chunk.classList.contains("selected");
+            chunks.forEach(c => c.classList.remove("selected", "is-correct", "is-incorrect"));
+            if (!wasSelected) {
+              chunk.classList.add("selected");
+            }
+            const count = document.querySelectorAll("#idiom-endings-list .idiom-chunk.selected").length;
+            document.getElementById("idiom-selected-count").textContent = count;
+          });
+        });
+      });
+    }
+
+    function initLangB() {
+      const groups = document.querySelectorAll('.choice-group[data-group="lang-b"]');
+      groups.forEach(group => {
+        const pills = group.querySelectorAll(".choice-pill[data-val]");
+        pills.forEach(pill => {
+          pill.addEventListener("click", () => {
+            pills.forEach(p => p.classList.remove("selected", "is-correct", "is-incorrect"));
+            pill.classList.add("selected");
+          });
+        });
+      });
+    }
+
+    function initWritingA() {
+      const rows = document.querySelectorAll('#editing-lines .editing-row[data-line]');
+      rows.forEach(row => {
+        const lineNum = row.getAttribute("data-line");
+        const rawText = EDITING_LINES_DATA[lineNum];
+        const textContainer = row.querySelector(".edit-line-text");
+        const tokens = rawText.split(" ");
+
+        tokens.forEach((tok, idx) => {
+          const match = tok.match(/^([A-Za-z0-9'-]+)([.,;:!?]*)$/);
+          const wordCore = match ? match[1] : tok;
+          const punct = match ? match[2] : "";
+
+          const span = document.createElement("span");
+          span.className = "edit-word";
+          span.textContent = wordCore;
+          span.dataset.word = wordCore.toLowerCase();
+
+          span.addEventListener("click", () => {
+            const already = span.classList.contains("selected-wrong");
+            textContainer.querySelectorAll(".edit-word").forEach(w => {
+              w.classList.remove("selected-wrong", "is-correct", "is-incorrect");
+            });
+            if (!already) {
+              span.classList.add("selected-wrong");
+            }
+          });
+
+          textContainer.appendChild(span);
+          if (punct) {
+            textContainer.appendChild(document.createTextNode(punct));
+          }
+          if (idx < tokens.length - 1) {
+            textContainer.appendChild(document.createTextNode(" "));
+          }
+        });
+      });
+    }
+
+    function initWritingB() {
+      const textarea = document.getElementById("reply-letter-input");
+      const counter = document.getElementById("letter-word-count");
+      textarea.addEventListener("input", () => {
+        const words = textarea.value.trim().split(/\s+/).filter(Boolean);
+        counter.textContent = `Words: ${words.length}`;
+      });
+    }
+
+    /* =========================================================================
+       CHECK / SHOW / RESET LOGIC PER EXERCISE GROUP
+       ========================================================================= */
+    function checkTextInputsGroup(group) {
+      const inputs = document.querySelectorAll(`input.inline-input[data-group="${group}"]`);
+      let earned = 0;
+      inputs.forEach(input => {
+        const accepted = input.dataset.answers.split("|").map(normalizeText);
+        const userVal = normalizeText(input.value);
+        input.classList.remove("is-correct", "is-incorrect");
+        if (userVal && accepted.includes(userVal)) {
+          input.classList.add("is-correct");
+          earned++;
+        } else {
+          input.classList.add("is-incorrect");
+        }
+      });
+      return earned;
+    }
+
+    function showTextInputsGroup(group) {
+      const inputs = document.querySelectorAll(`input.inline-input[data-group="${group}"]`);
+      inputs.forEach(input => {
+        const displayVal = input.dataset.display || input.dataset.answers.split("|")[0];
+        input.value = displayVal;
+        input.classList.remove("is-incorrect");
+        input.classList.add("is-correct");
+      });
+      document.querySelectorAll(`#ex-${group} .answer-hint`).forEach(h => h.classList.add("visible"));
+    }
+
+    function resetTextInputsGroup(group) {
+      const inputs = document.querySelectorAll(`input.inline-input[data-group="${group}"]`);
+      inputs.forEach(input => {
+        input.value = "";
+        input.classList.remove("is-correct", "is-incorrect");
+      });
+      document.querySelectorAll(`#ex-${group} .answer-hint`).forEach(h => h.classList.remove("visible"));
+    }
+
+    function checkGroup(group) {
+      if (["vocab-a", "vocab-b", "lang-c", "lang-d"].includes(group)) {
+        const earned = checkTextInputsGroup(group);
+        updateGroupBadge(group, earned);
+        return;
+      }
+
+      if (group === "vocab-c") {
+        let earned = 0;
+        const selects = document.querySelectorAll('select.match-select[data-group="vocab-c"]');
+        selects.forEach(sel => {
+          sel.classList.remove("is-correct", "is-incorrect");
+          if (sel.value && sel.value === sel.dataset.answer) {
+            sel.classList.add("is-correct");
+            earned++;
+          } else {
+            sel.classList.add("is-incorrect");
+          }
+        });
+
+        const cards = document.querySelectorAll("#idiom-endings-list .ending-card");
+        cards.forEach(card => {
+          const selectedChunk = card.querySelector(".idiom-chunk.selected");
+          card.querySelectorAll(".idiom-chunk").forEach(c => c.classList.remove("is-correct", "is-incorrect"));
+          if (selectedChunk) {
+            if (selectedChunk.dataset.idiom === "true") {
+              selectedChunk.classList.add("is-correct");
+              earned++;
+            } else {
+              selectedChunk.classList.add("is-incorrect");
+            }
+          }
+        });
+
+        updateGroupBadge("vocab-c", earned);
+        return;
+      }
+
+      if (group === "lang-a") {
+        let earned = 0;
+        const items = document.querySelectorAll('.mc-item[data-group="lang-a"]');
+        items.forEach(item => {
+          const correctVal = item.dataset.answer;
+          const options = item.querySelectorAll(".mc-option");
+          options.forEach(opt => opt.classList.remove("is-correct", "is-incorrect"));
+          const checkedRadio = item.querySelector('input[type="radio"]:checked');
+          if (checkedRadio) {
+            const parentLabel = checkedRadio.closest(".mc-option");
+            if (checkedRadio.value === correctVal) {
+              parentLabel.classList.add("is-correct");
+              earned++;
+            } else {
+              parentLabel.classList.add("is-incorrect");
+            }
+          }
+        });
+        updateGroupBadge("lang-a", earned);
+        return;
+      }
+
+      if (group === "lang-b") {
+        let earned = 0;
+        const groups = document.querySelectorAll('.choice-group[data-group="lang-b"]');
+        groups.forEach(cg => {
+          const correctVal = cg.dataset.answer;
+          const selectedPill = cg.querySelector(".choice-pill.selected");
+          cg.querySelectorAll(".choice-pill").forEach(p => p.classList.remove("is-correct", "is-incorrect"));
+          if (selectedPill) {
+            if (selectedPill.dataset.val === correctVal) {
+              selectedPill.classList.add("is-correct");
+              earned++;
+            } else {
+              selectedPill.classList.add("is-incorrect");
+            }
+          }
+        });
+        updateGroupBadge("lang-b", earned);
+        return;
+      }
+
+      if (group === "writing-a") {
+        let earned = 0;
+        const rows = document.querySelectorAll('#editing-lines .editing-row[data-line]');
+        rows.forEach(row => {
+          const pairs = row.dataset.pairs.split("|").map(p => {
+            const [wrong, right] = p.split(":");
+            return { wrong: normalizeText(wrong), right: normalizeText(right) };
+          });
+
+          const selectedWordEl = row.querySelector(".edit-word.selected-wrong");
+          row.querySelectorAll(".edit-word").forEach(w => w.classList.remove("is-correct", "is-incorrect"));
+          const inputEl = row.querySelector("input.inline-input");
+          inputEl.classList.remove("is-correct", "is-incorrect");
+
+          const userWrong = selectedWordEl ? normalizeText(selectedWordEl.dataset.word) : "";
+          const userRight = normalizeText(inputEl.value);
+
+          let matchedPair = pairs.find(p => p.wrong === userWrong);
+          if (selectedWordEl) {
+            if (matchedPair) {
+              selectedWordEl.classList.add("is-correct");
+              earned++;
+            } else {
+              selectedWordEl.classList.add("is-incorrect");
+            }
+          }
+
+          if (userRight) {
+            const validRight = matchedPair
+              ? matchedPair.right === userRight
+              : pairs.some(p => p.right === userRight);
+            if (validRight) {
+              inputEl.classList.add("is-correct");
+              earned++;
+            } else {
+              inputEl.classList.add("is-incorrect");
+            }
+          } else {
+            inputEl.classList.add("is-incorrect");
+          }
+        });
+        updateGroupBadge("writing-a", earned);
+      }
+    }
+
+    function showGroup(group) {
+      if (["vocab-a", "vocab-b", "lang-c", "lang-d"].includes(group)) {
+        showTextInputsGroup(group);
+        updateGroupBadge(group, GROUP_MAX_SCORES[group]);
+        return;
+      }
+
+      if (group === "vocab-c") {
+        document.querySelectorAll('select.match-select[data-group="vocab-c"]').forEach(sel => {
+          sel.value = sel.dataset.answer;
+          sel.classList.remove("is-incorrect");
+          sel.classList.add("is-correct");
+        });
+        document.querySelectorAll("#idiom-endings-list .ending-card").forEach(card => {
+          card.querySelectorAll(".idiom-chunk").forEach(c => {
+            c.classList.remove("selected", "is-correct", "is-incorrect");
+            if (c.dataset.idiom === "true") {
+              c.classList.add("selected", "is-correct");
+            }
+          });
+        });
+        document.getElementById("idiom-selected-count").textContent = "8";
+        updateGroupBadge("vocab-c", GROUP_MAX_SCORES["vocab-c"]);
+        return;
+      }
+
+      if (group === "lang-a") {
+        document.querySelectorAll('.mc-item[data-group="lang-a"]').forEach(item => {
+          const correctVal = item.dataset.answer;
+          item.querySelectorAll(".mc-option").forEach(opt => {
+            opt.classList.remove("is-correct", "is-incorrect");
+            const radio = opt.querySelector('input[type="radio"]');
+            if (radio.value === correctVal) {
+              radio.checked = true;
+              opt.classList.add("is-correct");
+            }
+          });
+        });
+        updateGroupBadge("lang-a", GROUP_MAX_SCORES["lang-a"]);
+        return;
+      }
+
+      if (group === "lang-b") {
+        document.querySelectorAll('.choice-group[data-group="lang-b"]').forEach(cg => {
+          const correctVal = cg.dataset.answer;
+          cg.querySelectorAll(".choice-pill").forEach(p => {
+            p.classList.remove("selected", "is-correct", "is-incorrect");
+            if (p.dataset.val === correctVal) {
+              p.classList.add("selected", "is-correct");
+            }
+          });
+        });
+        updateGroupBadge("lang-b", GROUP_MAX_SCORES["lang-b"]);
+        return;
+      }
+
+      if (group === "writing-a") {
+        document.querySelectorAll('#editing-lines .editing-row[data-line]').forEach(row => {
+          const [primaryWrong, primaryRight] = row.dataset.pairs.split("|")[0].split(":");
+          row.querySelectorAll(".edit-word").forEach(w => {
+            w.classList.remove("selected-wrong", "is-correct", "is-incorrect");
+            if (normalizeText(w.dataset.word) === normalizeText(primaryWrong)) {
+              w.classList.add("selected-wrong", "is-correct");
+            }
+          });
+          const inputEl = row.querySelector("input.inline-input");
+          inputEl.value = primaryRight;
+          inputEl.classList.remove("is-incorrect");
+          inputEl.classList.add("is-correct");
+          row.querySelector(".answer-hint").classList.add("visible");
+        });
+        updateGroupBadge("writing-a", GROUP_MAX_SCORES["writing-a"]);
+      }
+    }
+
+    function resetGroup(group) {
+      if (["vocab-a", "vocab-b", "lang-c", "lang-d"].includes(group)) {
+        resetTextInputsGroup(group);
+      } else if (group === "vocab-c") {
+        document.querySelectorAll('select.match-select[data-group="vocab-c"]').forEach(sel => {
+          sel.value = "";
+          sel.classList.remove("is-correct", "is-incorrect");
+        });
+        document.querySelectorAll("#idiom-endings-list .idiom-chunk").forEach(c => {
+          c.classList.remove("selected", "is-correct", "is-incorrect");
+        });
+        document.getElementById("idiom-selected-count").textContent = "0";
+      } else if (group === "lang-a") {
+        document.querySelectorAll('.mc-item[data-group="lang-a"]').forEach(item => {
+          item.querySelectorAll(".mc-option").forEach(opt => {
+            opt.classList.remove("is-correct", "is-incorrect");
+            opt.querySelector('input[type="radio"]').checked = false;
+          });
+        });
+      } else if (group === "lang-b") {
+        document.querySelectorAll('.choice-group[data-group="lang-b"]').forEach(cg => {
+          cg.querySelectorAll(".choice-pill").forEach(p => {
+            p.classList.remove("selected", "is-correct", "is-incorrect");
+          });
+        });
+      } else if (group === "writing-a") {
+        document.querySelectorAll('#editing-lines .editing-row[data-line]').forEach(row => {
+          row.querySelectorAll(".edit-word").forEach(w => {
+            w.classList.remove("selected-wrong", "is-correct", "is-incorrect");
+          });
+          const inputEl = row.querySelector("input.inline-input");
+          inputEl.value = "";
+          inputEl.classList.remove("is-correct", "is-incorrect");
+          row.querySelector(".answer-hint").classList.remove("visible");
+        });
+      }
+
+      groupScores[group] = 0;
+      const badge = document.getElementById(`score-${group}`);
+      const status = document.getElementById(`status-${group}`);
+      if (badge) badge.textContent = `0 / ${GROUP_MAX_SCORES[group]}`;
+      if (status) status.textContent = "";
+      updateGlobalScore();
+    }
+
+    function checkAllExercises() {
+      for (const group of Object.keys(GROUP_MAX_SCORES)) {
+        checkGroup(group);
+      }
+      const earned = document.getElementById("global-score-val").textContent;
+      const max = document.getElementById("global-score-max").textContent;
+      showToast(`Checked all exercises: ${earned} / ${max}`);
+    }
+
+    function showAllAnswers() {
+      for (const group of Object.keys(GROUP_MAX_SCORES)) {
+        showGroup(group);
+      }
+      document.getElementById("sample-letter-panel").classList.add("visible");
+      document.getElementById("toggle-sample-btn").textContent = "Hide Model Answer";
+      showToast("All answers revealed.");
+    }
+
+    function resetAllExercises() {
+      for (const group of Object.keys(GROUP_MAX_SCORES)) {
+        resetGroup(group);
+      }
+      clearLetterWorkspace();
+      document.getElementById("sample-letter-panel").classList.remove("visible");
+      document.getElementById("toggle-sample-btn").textContent = "Show Model Answer";
+      showToast("All exercises reset.");
+    }
+
+    /* =========================================================================
+       WRITING B CONTROLS
+       ========================================================================= */
+    function toggleSampleLetter() {
+      const panel = document.getElementById("sample-letter-panel");
+      const btn = document.getElementById("toggle-sample-btn");
+      const isVisible = panel.classList.toggle("visible");
+      btn.textContent = isVisible ? "Hide Model Answer" : "Show Model Answer";
+    }
+
+    function clearLetterWorkspace() {
+      const textarea = document.getElementById("reply-letter-input");
+      textarea.value = "";
+      document.getElementById("letter-word-count").textContent = "Words: 0";
+    }
+
+    /* Boot */
+    window.addEventListener("DOMContentLoaded", () => {
+      initVocabC();
+      initLangB();
+      initWritingA();
+      initWritingB();
+      updateGlobalScore();
+    });
+  </script>
+</body>
+</html>
