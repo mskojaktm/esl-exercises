@@ -1,4 +1,206 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passive Voice Masterclass (B1–B2): Present & Past Simple</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .tab-btn.active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+        .passive-highlight {
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 1px 5px;
+            border-radius: 6px;
+            font-weight: 600;
+            border-bottom: 2px solid #eab308;
+        }
+        .passive-highlight-past {
+            background-color: #e0e7ff;
+            color: #3730a3;
+            padding: 1px 5px;
+            border-radius: 6px;
+            font-weight: 600;
+            border-bottom: 2px solid #6366f1;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- STICKY HEADER & PROGRESS BAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+                        PV
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">Passive Voice Masterclass</h1>
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Level B1–B2</span>
+                            <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">90+ Min Practice</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Present Simple Passive &amp; Past Simple Passive • Grammar, Reading, Listening &amp; Writing</p>
+                    </div>
+                </div>
+
+                <!-- Score & Timer Widget -->
+                <div class="flex items-center justify-between md:justify-end gap-4 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200/80">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-medium text-slate-500">Баллы:</span>
+                        <span id="global-score" class="text-sm font-bold text-indigo-600 mono">0 / 0</span>
+                    </div>
+                    <div class="h-4 w-px bg-slate-300"></div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-medium text-slate-500">Таймер:</span>
+                        <span id="study-timer" class="text-sm font-bold text-slate-700 mono">00:00</span>
+                    </div>
+                    <button onclick="toggleReferenceModal()" class="text-xs font-semibold bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition shadow-xs">
+                        Шпаргалка
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="mt-2.5 w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                <div id="global-progress-bar" class="bg-indigo-600 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Sections">
+                <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn active whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+                    <span>1. Grammar &amp; Mechanics</span>
+                    <span class="text-[11px] opacity-75">(~35 мин)</span>
+                </button>
+                <button onclick="switchTab('reading')" id="tab-reading" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+                    <span>2. Reading Lab</span>
+                    <span class="text-[11px] opacity-75">(~25 мин)</span>
+                </button>
+                <button onclick="switchTab('listening')" id="tab-listening" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+                    <span>3. Listening &amp; Video Lab</span>
+                    <span class="text-[11px] opacity-75">(~25 мин)</span>
+                </button>
+                <button onclick="switchTab('writing')" id="tab-writing" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+                    <span>4. Production &amp; Translation</span>
+                    <span class="text-[11px] opacity-75">(~15 мин)</span>
+                </button>
+                <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+                    <span>5. Итоги и разбор</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+        <!-- COLLAPSIBLE GRAMMAR BRIEFING CARD -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <button onclick="toggleAccordion('grammar-guide-body')" class="w-full px-5 py-4 flex items-center justify-between text-left bg-gradient-to-r from-indigo-50/80 via-white to-slate-50 hover:from-indigo-50 transition">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">?</span>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-slate-900">Краткий справочник B1–B2: Present Simple Passive vs. Past Simple Passive</h2>
+                        <p class="text-xs text-slate-500">Формулы, предлоги <code class="mono text-indigo-600">by / with</code>, глаголы с двумя дополнениями и типичные ловушки</p>
+                    </div>
+                </div>
+                <span id="grammar-guide-icon" class="text-slate-400 font-bold text-lg transition-transform duration-200">+</span>
+            </button>
+
+            <div id="grammar-guide-body" class="hidden border-t border-slate-200 p-5 sm:p-6 bg-white space-y-5 text-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Present Simple Passive -->
+                    <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-amber-900">Present Simple Passive</span>
+                            <span class="mono text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md font-semibold">am / is / are + V3 (ed)</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">Используется для регулярных процессов, инструкций, общеизвестных фактов, правил и описания производственных циклов.</p>
+                        <ul class="text-xs space-y-1 text-slate-700">
+                            <li><strong>(+):</strong> Quality checks <span class="underline decoration-amber-500 font-semibold">are conducted</span> every morning.</li>
+                            <li><strong>(-):</strong> This software <span class="underline decoration-amber-500 font-semibold">isn't supported</span> on older devices.</li>
+                            <li><strong>(?):</strong> How often <span class="underline decoration-amber-500 font-semibold">are</span> the servers <span class="underline decoration-amber-500 font-semibold">backed up</span>?</li>
+                        </ul>
+                    </div>
+
+                    <!-- Past Simple Passive -->
+                    <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200/80 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-indigo-900">Past Simple Passive</span>
+                            <span class="mono text-xs bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-md font-semibold">was / were + V3 (ed)</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">Используется для завершённых действий в прошлом, исторических событий, открытий, новостей и отчётов о произошедшем.</p>
+                        <ul class="text-xs space-y-1 text-slate-700">
+                            <li><strong>(+):</strong> The manuscript <span class="underline decoration-indigo-500 font-semibold">was discovered</span> in 1922.</li>
+                            <li><strong>(-):</strong> The local residents <span class="underline decoration-indigo-500 font-semibold">weren't informed</span> about the delay.</li>
+                            <li><strong>(?):</strong> When <span class="underline decoration-indigo-500 font-semibold">was</span> the bridge <span class="underline decoration-indigo-500 font-semibold">constructed</span>?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- B1-B2 Nuances -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-bold text-xs uppercase tracking-wider text-slate-700 mb-1">1. BY vs. WITH</h4>
+                        <p class="text-xs text-slate-600"><strong>by</strong> — исполнитель/агент (<em>written by Orwell</em>).<br><strong>with</strong> — инструмент, материал или ингредиент (<em>filled with water, cut with a laser</em>).</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-bold text-xs uppercase tracking-wider text-slate-700 mb-1">2. Глаголы с 2 дополнениями</h4>
+                        <p class="text-xs text-slate-600"><em>give, offer, send, show, award</em>: чаще подлежащим становится человек.<br><em>They offered <strong>him</strong> a grant &rarr; <strong>He</strong> was offered a grant.</em></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-bold text-xs uppercase tracking-wider text-slate-700 mb-1">3. Фразовые глаголы и предлоги</h4>
+                        <p class="text-xs text-slate-600">Предлог остаётся при глаголе в конце конструкции:<br><em>The issue <strong>was looked into</strong>. The meeting <strong>was called off</strong>.</em></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 1: GRAMMAR & MECHANICS                             -->
+        <!-- ========================================================= -->
+        <div id="section-grammar" class="module-section space-y-8">
+
+            <!-- TASK 1.1: MULTIPLE CHOICE (12 ITEMS) -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Задание 1.1 • Выбор из вариантов</span>
+                        <h3 class="text-lg font-bold text-slate-900">Active vs. Passive &amp; Выбора времени (B1–B2)</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Определите, совершает ли подлежащее действие само или испытывает его на себе, и выберите нужную форму (Present или Past Simple).</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="score-1-1" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 mono">0/12</span>
                     </div>
                 </div>
                 <div id="mc-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -13,7 +215,15 @@
             </section>
 
             <!-- TASK 1.2: GAP-FILL (10 ITEMS) -->
-<!-- ... existing code ... -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Задание 1.2 • Вставить недостающее</span>
+                        <h3 class="text-lg font-bold text-slate-900">Раскройте скобки в Present Simple Passive или Past Simple Passive</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Обращайте внимание на маркеры времени, согласование числа (ед./мн. ч.) и отрицательные/вопросительные формы.</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="score-1-2" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 mono">0/10</span>
                     </div>
                 </div>
                 <div id="gapfill-container" class="space-y-3"></div>
@@ -28,7 +238,15 @@
             </section>
 
             <!-- TASK 1.3: ACTIVE -> PASSIVE TRANSFORMATION (8 ITEMS) -->
-<!-- ... existing code ... -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Задание 1.3 • Дописать самому (Трансформация)</span>
+                        <h3 class="text-lg font-bold text-slate-900">Перестройте предложения из Active Voice в Passive Voice</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Сохраните исходное время (Present Simple или Past Simple). Используйте <code class="mono">by</code> только тогда, когда агент важен.</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="score-1-3" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 mono">0/8</span>
                     </div>
                 </div>
                 <div id="transform-container" class="space-y-4"></div>
@@ -43,7 +261,15 @@
             </section>
 
             <!-- TASK 1.4: ERROR CORRECTION (8 ITEMS) -->
-<!-- ... existing code ... -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Задание 1.4 • Редактура и поиск ошибок (B2 Focus)</span>
+                        <h3 class="text-lg font-bold text-slate-900">Найдите и исправьте грамматическую ошибку в каждом предложении</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Запишите исправленное предложение целиком (ошибки могут касаться формы глагола, предлогов <code class="mono">by/with</code>, непереходных глаголов или порядка слов).</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="score-1-4" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 mono">0/8</span>
                     </div>
                 </div>
                 <div id="grammar-error-container" class="space-y-4"></div>
@@ -58,7 +284,15 @@
             </section>
 
             <!-- TASK 1.5: RUSSIAN -> ENGLISH TRANSLATION (8 ITEMS) -->
-<!-- ... existing code ... -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Задание 1.5 • Перевод с русского на английский</span>
+                        <h3 class="text-lg font-bold text-slate-900">Переведите предложения, используя Passive Voice</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Используйте ключевые слова в скобках. Система проверяет наличие корректной пассивной конструкции и лексического ядра.</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="score-1-5" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 mono">0/8</span>
                     </div>
                 </div>
                 <div id="grammar-trans-container" class="space-y-4"></div>
@@ -73,7 +307,53 @@
             </section>
 
         </div>
-<!-- ... existing code ... -->
+
+        <!-- ========================================================= -->
+        <!-- MODULE 2: READING LAB                                     -->
+        <!-- ========================================================= -->
+        <div id="section-reading" class="module-section hidden space-y-8">
+
+            <!-- READING PASSAGE 1 -->
+            <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Reading Text 1 • Science &amp; Industrial Engineering (B1–B2)</span>
+                        <h3 class="text-xl font-bold text-slate-900">From Volcanic Rock to Clean Energy: Inside Iceland’s Geothermal Plants</h3>
+                    </div>
+                    <button onclick="toggleReadingHighlights('r1-text', this)" class="self-start sm:self-auto text-xs font-semibold px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+                        Подсветить Passive в тексте
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Text Column -->
+                    <div id="r1-text" class="lg:col-span-7 space-y-3.5 text-sm sm:text-[15px] leading-relaxed text-slate-700 bg-slate-50/70 p-5 rounded-2xl border border-slate-200/80">
+                        <p>
+                            Iceland sits directly on top of the Mid-Atlantic Ridge, a geological boundary where tectonic plates slowly pull apart. Because of this unique location, vast amounts of natural heat <span data-pv="present">are trapped</span> beneath the island’s surface. Today, nearly 90% of all homes in the country <span data-pv="present">are heated</span> by geothermal water, and roughly a quarter of the nation’s electricity <span data-pv="present">is generated</span> through geothermal power stations.
+                        </p>
+                        <p>
+                            However, this green infrastructure did not appear overnight. During the early twentieth century, Reykjavik <span data-pv="past">was plagued</span> by thick coal smoke that damaged public health. In 1930, the first experimental pipelines <span data-pv="past">were laid</span> to transport hot spring water to a local school and a hospital. When the global oil crisis hit in the 1970s, ambitious state-funded drilling projects <span data-pv="past">were launched</span> across the volcanic zones. Deep boreholes <span data-pv="past">were drilled</span> up to two kilometers into the basalt rock, and entire districts <span data-pv="past">were connected</span> to district heating networks within a single decade.
+                        </p>
+                        <p>
+                            At modern facilities such as the Hellisheiði Power Station, the production cycle <span data-pv="present">is monitored</span> around the clock from a central control room. Superheated water and steam <span data-pv="present">are brought</span> to the surface through steel wells. Once the steam reaches the turbines, mechanical energy <span data-pv="present">is converted</span> into electricity. Afterward, the remaining hot water <span data-pv="present">is pumped</span> through heat exchangers so that cold freshwater <span data-pv="present">is warmed</span> up for domestic use before it <span data-pv="present">is distributed</span> to towns thirty kilometers away.
+                        </p>
+                        <p>
+                            Recently, an innovative carbon-capture method <span data-pv="past">was introduced</span> at the plant. Volcanic gases that <span data-pv="past">were previously released</span> into the atmosphere <span data-pv="present">are now dissolved</span> in water and injected back underground, where they <span data-pv="present">are transformed</span> into solid carbonate minerals within two years.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3 text-xs text-slate-500 border-t border-slate-200">
+                            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-yellow-200 border border-yellow-500 inline-block"></span> Present Simple Passive</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-100 border border-indigo-500 inline-block"></span> Past Simple Passive</span>
+                        </div>
+                    </div>
+
+                    <!-- Comprehension & Grammar-in-Reading Tasks -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Task 2.1A: Comprehension -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-bold text-sm text-slate-900">Задание 2.1A • Понимание текста</h4>
+                                <span id="score-2-1a" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 mono">0/5</span>
+                            </div>
                             <div id="r1-mc-container" class="space-y-3"></div>
                             <div class="mt-3 pt-3 border-t border-slate-100 flex justify-end gap-1.5">
                                 <button onclick="checkReading1MC()" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-3.5 py-2 rounded-xl transition">Check answers</button>
@@ -81,8 +361,13 @@
                             </div>
                         </div>
 
+                        <!-- Task 2.1B: Extract & Complete -->
                         <div class="border-t border-slate-200 pt-5">
-<!-- ... existing code ... -->
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold text-sm text-slate-900">Задание 2.1B • Дополните сводку по тексту</h4>
+                                <span id="score-2-1b" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 mono">0/5</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-3">Впишите глагол в нужной пассивной форме (Present или Past Simple Passive) по смыслу статьи.</p>
                             <div id="r1-gap-container" class="space-y-3"></div>
                             <div class="mt-3 pt-3 border-t border-slate-100 flex justify-end gap-1.5">
                                 <button onclick="checkReading1Gap()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 rounded-xl transition">Check answers</button>
@@ -92,7 +377,39 @@
                     </div>
                 </div>
             </article>
-<!-- ... existing code ... -->
+
+            <!-- READING PASSAGE 2 -->
+            <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Reading Text 2 • Cultural Heritage &amp; Archival Preservation (B1–B2)</span>
+                        <h3 class="text-xl font-bold text-slate-900">How Fragile Medieval Manuscripts Are Saved for Future Generations</h3>
+                    </div>
+                    <button onclick="toggleReadingHighlights('r2-text', this)" class="self-start sm:self-auto text-xs font-semibold px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+                        Подсветить Passive в тексте
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div id="r2-text" class="lg:col-span-7 space-y-3.5 text-sm sm:text-[15px] leading-relaxed text-slate-700 bg-slate-50/70 p-5 rounded-2xl border border-slate-200/80">
+                        <p>
+                            Long before the printing press <span data-pv="past">was invented</span> in Europe, books <span data-pv="past">were copied</span> entirely by hand onto parchment—a durable writing material that <span data-pv="past">was made</span> from treated animal skins. In monastic workshops, natural pigments <span data-pv="past">were crushed</span> and mixed with egg white so that vibrant illustrations could survive for centuries.
+                        </p>
+                        <p>
+                            In 2018, a forgotten collection of fourteenth-century medical treatises <span data-pv="past">was uncovered</span> inside a damp cellar during the renovation of an old university library in northern Italy. Many pages <span data-pv="past">were severely damaged</span> by mold, and several leather bindings <span data-pv="past">were torn</span> apart. Immediately, the manuscripts <span data-pv="past">were transferred</span> to a specialized conservation laboratory in Florence.
+                        </p>
+                        <p>
+                            Whenever ancient documents arrive at the lab, strict protocols <span data-pv="present">are followed</span>. First, every single page <span data-pv="present">is photographed</span> under multispectral light so that faded ink <span data-pv="present">is revealed</span> without touching the fragile surface. Next, dust and fungal spores <span data-pv="present">are gently removed</span> with soft brushes and micro-vacuums. Torn corners <span data-pv="present">are repaired</span> with ultra-thin Japanese tissue paper, which <span data-pv="present">is attached</span> using reversible wheat-starch paste. Finally, the restored volumes <span data-pv="present">are stored</span> in climate-controlled vaults where humidity and temperature <span data-pv="present">are kept</span> constant throughout the year, while high-resolution digital copies <span data-pv="present">are uploaded</span> online for scholars worldwide.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Task 2.2A: True / False / Not Given -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-bold text-sm text-slate-900">Задание 2.2A • True / False / Not Given</h4>
+                                <span id="score-2-2a" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 mono">0/5</span>
+                            </div>
                             <div id="r2-tf-container" class="space-y-3"></div>
                             <div class="mt-3 pt-3 border-t border-slate-100 flex justify-end gap-1.5">
                                 <button onclick="checkReading2TF()" class="text-xs bg-teal-600 hover:bg-teal-700 text-white font-semibold px-3.5 py-2 rounded-xl transition">Check answers</button>
@@ -100,8 +417,13 @@
                             </div>
                         </div>
 
+                        <!-- Task 2.2B: Active to Passive Reconstruction based on Text 2 -->
                         <div class="border-t border-slate-200 pt-5">
-<!-- ... existing code ... -->
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold text-sm text-slate-900">Задание 2.2B • Перефразируйте по тексту</h4>
+                                <span id="score-2-2b" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 mono">0/4</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-3">Впишите недостающую пассивную часть (2–4 слова), опираясь на факты из текста.</p>
                             <div id="r2-gap-container" class="space-y-3"></div>
                             <div class="mt-3 pt-3 border-t border-slate-100 flex justify-end gap-1.5">
                                 <button onclick="checkReading2Gap()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 rounded-xl transition">Check answers</button>
@@ -111,45 +433,159 @@
                     </div>
                 </div>
             </article>
-<!-- ... existing code ... -->
-                            <div id="brick-vocab-disc-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-                            <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
-                                <button onclick="checkBrickVocabDiscovery()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
-                                    Check answers
-                                </button>
-                                <button onclick="resetBrickVocabDiscovery()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl transition">
-                                    Сбросить
-                                </button>
+
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 3: LISTENING & VIDEO LAB                           -->
+        <!-- ========================================================= -->
+        <div id="section-listening" class="module-section hidden space-y-8">
+
+            <!-- VIDEO 1: HOW RED BRICKS ARE MADE (WITH PRE-LISTENING VOCABULARY + YOUTUBE VIDEO) -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Video &amp; Listening 1 • Industrial Process &amp; History (B1–B2)</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">How Red Bricks Are Made</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Сначала отработайте сложную лексику из ролика (задания 3.0A–3.0C), затем посмотрите видео и выполните задания 3.1 и 3.2.</p>
+                    </div>
+                    <span class="self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                        YouTube • 3:39
+                    </span>
+                </div>
+
+                <!-- PRE-LISTENING VOCABULARY LAB (3.0A, 3.0B, 3.0C) -->
+                <div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 sm:p-5 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200/80 pb-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Pre-Listening Vocabulary Lab • 8 ключевых слов и выражений из видео</span>
+                            <h4 class="text-base font-bold text-slate-900">Подготовка к просмотру: промышленная и строительная лексика (B1 &rarr; B2)</h4>
+                        </div>
+                        <span class="text-xs text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg font-medium self-start sm:self-auto">
+                            shale • leave to the elements • pug mill • malleable • extruder • kiln • mortar • soak
+                        </span>
+                    </div>
+
+                    <!-- TASK 3.0A: GUESS THE MEANING FROM CONTEXT -->
+                    <div class="bg-white p-4 sm:p-5 rounded-xl border border-amber-200/80 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Задание 3.0A • Знакомство и догадка по контексту</span>
+                                <h5 class="text-sm sm:text-base font-bold text-slate-900">Угадайте значение выделенного слова или выражения по контексту</h5>
+                                <p class="text-xs text-slate-500 mt-0.5">Прочитайте микроконтекст и выберите наиболее точное определение или перевод.</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span id="score-3-0a" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 mono">0/8</span>
                             </div>
                         </div>
-
-                        <!-- TASK 3.0B: VOCABULARY IN CONTEXT (GAP-FILL) -->
-<!-- ... existing code ... -->
-                            <div id="brick-vocab-ctx-container" class="space-y-3 text-xs sm:text-sm"></div>
-                            <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
-                                <button onclick="checkBrickVocabContext()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
-                                    Check answers
-                                </button>
-                                <button onclick="resetBrickVocabContext()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl transition">
-                                    Сбросить
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- TASK 3.0C: REVERSE TRANSLATION (RUSSIAN -> ENGLISH) -->
-<!-- ... existing code ... -->
-                            <div id="brick-vocab-trans-container" class="space-y-4 text-xs sm:text-sm"></div>
-                            <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
-                                <button onclick="checkBrickVocabTrans()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
-                                    Check answers
-                                </button>
-                                <button onclick="resetBrickVocabTrans()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl transition">
-                                    Сбросить
-                                </button>
-                            </div>
+                        <div id="brick-vocab-disc-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                            <button onclick="checkBrickVocabDiscovery()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+                                Check answers
+                            </button>
+                            <button onclick="resetBrickVocabDiscovery()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl transition">
+                                Сбросить
+                            </button>
                         </div>
                     </div>
-<!-- ... existing code ... -->
+
+                    <!-- TASK 3.0B: VOCABULARY IN CONTEXT (GAP-FILL) -->
+                    <div class="bg-white p-4 sm:p-5 rounded-xl border border-amber-200/80 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Задание 3.0B • Закрепление в новых предложениях</span>
+                                <h5 class="text-sm sm:text-base font-bold text-slate-900">Вставьте изученные слова и выражения в предложения на английском</h5>
+                                <p class="text-xs text-slate-500 mt-0.5">Используйте банк слов ниже. При необходимости поставьте глагол в нужную форму.</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span id="score-3-0b" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 mono">0/8</span>
+                            </div>
+                        </div>
+
+                        <!-- Word Bank -->
+                        <div class="flex flex-wrap gap-1.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <span class="font-semibold text-slate-500 mr-1">Word bank:</span>
+                            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-medium text-slate-700">shale</span>
+                            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-medium text-slate-700">left to the elements</span>
+                            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-medium text-slate-700">pug mill</span>
+                            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-medium text-slate-700">malleable</span>
+                            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-medium text-slate-700">extruder</span>
+                            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-medium text-slate-700">kiln</span>
+                            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-medium text-slate-700">mortar</span>
+                            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-medium text-slate-700">soak</span>
+                        </div>
+
+                        <div id="brick-vocab-ctx-container" class="space-y-3 text-xs sm:text-sm"></div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                            <button onclick="checkBrickVocabContext()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+                                Check answers
+                            </button>
+                            <button onclick="resetBrickVocabContext()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl transition">
+                                Сбросить
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TASK 3.0C: REVERSE TRANSLATION (RUSSIAN -> ENGLISH) -->
+                    <div class="bg-white p-4 sm:p-5 rounded-xl border border-amber-200/80 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Задание 3.0C • Обратный перевод (Русский &rarr; Английский)</span>
+                                <h5 class="text-sm sm:text-base font-bold text-slate-900">Переведите предложения с русского на английский, используя новую лексику и Passive Voice</h5>
+                                <p class="text-xs text-slate-500 mt-0.5">В каждом предложении используйте указанное в скобках слово/выражение и форму <strong>Present Simple Passive</strong> или <strong>Past Simple Passive</strong>.</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span id="score-3-0c" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 mono">0/6</span>
+                            </div>
+                        </div>
+                        <div id="brick-vocab-trans-container" class="space-y-4 text-xs sm:text-sm"></div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                            <button onclick="checkBrickVocabTrans()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+                                Check answers
+                            </button>
+                            <button onclick="resetBrickVocabTrans()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl transition">
+                                Сбросить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMBEDDED YOUTUBE PLAYER -->
+                <div class="space-y-3">
+                    <div class="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 shadow-md" style="padding-top: 56.25%;">
+                        <iframe
+                            id="brick-youtube-iframe"
+                            class="absolute inset-0 w-full h-full"
+                            src="https://www.youtube-nocookie.com/embed/kKjxyXDxT_w?rel=0"
+                            title="How Red Bricks Are Made"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200/80">
+                        <span>Совет: включайте видео на паузу после каждого этапа производства, чтобы точно записать форму глагола <code class="mono text-indigo-600">to be + V3</code>.</span>
+                        <a href="https://www.youtube.com/watch?v=kKjxyXDxT_w" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">
+                            Открыть на YouTube в новой вкладке &nearr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- VIDEO EXERCISES (3.1 DICTATION GAP-FILL & 3.2 COMPREHENSION) -->
+                <div class="space-y-6 pt-2">
+                    <!-- TASK 3.1: LISTEN & TYPE PASSIVE CONSTRUCTIONS -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Задание 3.1 • Аудирование и грамматический диктант</span>
+                                <h4 class="text-base font-bold text-slate-900">Впишите услышанные пассивные конструкции в предложения из видео</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Прослушайте ролик, определите пропущенную форму <strong>Past Simple Passive</strong> или <strong>Present Simple Passive</strong> и впечатайте пропущенные слова (2 слова на каждый пропуск).</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span id="score-3-1" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 mono">0/8</span>
+                            </div>
+                        </div>
                         <div id="brick-dictation-container" class="space-y-3 text-xs sm:text-sm"></div>
                         <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
                             <button onclick="checkBrickDictation()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition shadow-sm">
@@ -162,7 +598,17 @@
                     </div>
 
                     <!-- TASK 3.2: LISTENING COMPREHENSION (NO TIMECODES) -->
-<!-- ... existing code ... -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Задание 3.2 • Понимание содержания видео</span>
+                                <h4 class="text-base font-bold text-slate-900">Выберите правильный ответ на основе услышанного</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Внимательно прослушайте этапы производства кирпича и ответьте на вопросы.</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span id="score-3-2" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 mono">0/5</span>
+                            </div>
+                        </div>
                         <div id="brick-mc-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                         <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
                             <button onclick="checkBrickComp()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition shadow-sm">
@@ -175,7 +621,54 @@
                     </div>
                 </div>
             </section>
-<!-- ... existing code ... -->
+
+            <!-- AUDIO 2: INDUSTRIAL COFFEE ROASTING PROCESS -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Audio 2 • Process Description &amp; Quality Control (B1–B2)</span>
+                        <h3 class="text-lg font-bold text-slate-900">Inside a Specialty Coffee Roastery</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Прослушайте аудиогид о производстве кофе (обратите внимание на сочетание Past Simple Passive и Present Simple Passive).</p>
+                    </div>
+                </div>
+
+                <!-- Audio Player Bar -->
+                <div class="bg-slate-900 text-white p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="playAudio('audio2', 1.0)" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+                            <span>&#9654; Слушать (1.0x)</span>
+                        </button>
+                        <button onclick="playAudio('audio2', 0.8)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs px-3 py-2.5 rounded-xl border border-slate-700 transition">
+                            0.8x (Медленнее)
+                        </button>
+                        <button onclick="stopAudio()" class="bg-slate-800 hover:bg-rose-900/60 text-slate-300 text-xs px-3 py-2.5 rounded-xl border border-slate-700 transition">
+                            &#9632; Стоп
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="status-audio2" class="text-xs text-slate-400 mono">Готово к воспроизведению</span>
+                        <button onclick="toggleAccordion('transcript-audio2')" class="text-xs text-amber-300 hover:underline font-medium">
+                            Показать / скрыть скрипт
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hidden Transcript -->
+                <div id="transcript-audio2" class="hidden p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p class="font-bold text-amber-900 text-xs uppercase tracking-wider">Аудиоскрипт (для самопроверки после выполнения заданий):</p>
+                    <p>
+                        “Our roastery was founded in Bristol in 2014 after two former engineers were inspired by small-scale farms in Colombia. Back then, our very first batch of beans was roasted on a second-hand drum machine that was imported from Germany. Today, over four tons of specialty coffee are processed here every week. When green coffee beans arrive at the warehouse, they are weighed and tested for moisture levels. Any defective beans are removed by an optical sorting machine. Next, the beans are roasted at temperatures around 200 degrees Celsius for twelve minutes. Immediately afterward, they are cooled with cold air so that the roasting process is stopped at the exact second. Finally, the coffee is packed into valve-sealed bags and shipped to independent cafés across the country.”
+                    </p>
+                </div>
+
+                <!-- Audio 2 Tasks -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+                    <!-- Task 3.3A: True / False -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-sm text-slate-900">Задание 3.3A • True or False?</h4>
+                            <span id="score-3-3a" class="text-xs font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600 mono">0/5</span>
+                        </div>
                         <div id="a2-tf-container" class="space-y-3 text-xs"></div>
                         <div class="pt-2.5 border-t border-slate-200 flex justify-end gap-1.5">
                             <button onclick="checkAudio2TF()" class="text-xs bg-teal-600 hover:bg-teal-700 text-white font-semibold px-3.5 py-2 rounded-xl transition">Check answers</button>
@@ -183,8 +676,13 @@
                         </div>
                     </div>
 
-                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
-<!-- ... existing code ... -->
+                    <!-- Task 3.3B: Process Flow Completion -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-sm text-slate-900">Задание 3.3B • Заполните схему процесса на слух</h4>
+                            <span id="score-3-3b" class="text-xs font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600 mono">0/6</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Впишите глагол в пассивном залоге (Present или Past Simple Passive), как прозвучало в записи.</p>
                         <div id="a2-notes-container" class="space-y-3 text-xs"></div>
                         <div class="pt-2.5 border-t border-slate-200 flex justify-end gap-1.5">
                             <button onclick="checkAudio2Notes()" class="text-xs bg-teal-600 hover:bg-teal-700 text-white font-semibold px-3.5 py-2 rounded-xl transition">Check answers</button>
@@ -195,7 +693,31 @@
             </section>
 
         </div>
-<!-- ... existing code ... -->
+
+        <!-- ========================================================= -->
+        <!-- MODULE 4: PRODUCTION & WRITING STUDIO                     -->
+        <!-- ========================================================= -->
+        <div id="section-writing" class="module-section hidden space-y-8">
+
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-6">
+                <div class="pb-4 border-b border-slate-100">
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Module 4 • Guided Writing &amp; Self-Check (B1–B2)</span>
+                    <h3 class="text-xl font-bold text-slate-900">Свободное письмо с автоматическим анализатором Passive Voice</h3>
+                    <p class="text-xs text-slate-500 mt-1">Напишите два связных абзаца по заданным планам. Встроенный анализатор подсчитает количество слов и выделит использованные вами пассивные конструкции.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Prompt 1: Present Simple Passive -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">Задание 4A • Present Simple Passive</span>
+                            <span id="wc-prod1" class="text-xs mono text-slate-500">0 слов</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900">Опишите, как устроен процесс или сервис (70–100 слов)</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Выберите одну тему: <strong>(a)</strong> Как обрабатывается и доставляется онлайн-заказ; <strong>(b)</strong> Как перерабатывается пластик/бумага в вашем городе; <strong>(c)</strong> Как проводятся экзамены или собеседования в вашей компании/вузе. Используйте минимум <strong>5 форм Present Simple Passive</strong>.
+                        </p>
+                        <textarea id="textarea-prod1" oninput="updateWordCount('prod1')" rows="6" placeholder="Например: First, customer orders are received by the automated system..." class="w-full p-3.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white"></textarea>
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                             <button onclick="analyzeWriting('prod1')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
                                 Check answers
@@ -204,7 +726,24 @@
                                 Показать / скрыть образец
                             </button>
                         </div>
-<!-- ... existing code ... -->
+                        <div id="feedback-prod1" class="hidden p-3.5 rounded-xl bg-white border border-slate-200 text-xs space-y-1.5"></div>
+                        <div id="model-prod1" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700 leading-relaxed">
+                            <strong class="text-amber-900 block mb-1">Образец ответа (B2):</strong>
+                            When an online order <strong>is placed</strong>, the payment <strong>is verified</strong> automatically within seconds. Next, the items <strong>are located</strong> in the warehouse and <strong>packed</strong> into recyclable boxes. Before the parcel leaves the hub, a barcode label <strong>is attached</strong> to it. Finally, the package <strong>is handed</strong> over to a local courier, and a tracking link <strong>is sent</strong> to the customer by email.
+                        </div>
+                    </div>
+
+                    <!-- Prompt 2: Past Simple Passive -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">Задание 4B • Past Simple Passive</span>
+                            <span id="wc-prod2" class="text-xs mono text-slate-500">0 слов</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900">Новостной репортаж о событии в прошлом (70–100 слов)</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Напишите короткую новостную заметку о важном открытии, реконструкции исторического здания или ликвидации последствий шторма. Используйте минимум <strong>5 форм Past Simple Passive</strong>.
+                        </p>
+                        <textarea id="textarea-prod2" oninput="updateWordCount('prod2')" rows="6" placeholder="Например: Last month, a major restoration project was completed in the city center..." class="w-full p-3.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white"></textarea>
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                             <button onclick="analyzeWriting('prod2')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
                                 Check answers
@@ -213,4 +752,1685 @@
                                 Показать / скрыть образец
                             </button>
                         </div>
-<!-- ... existing code ... -->
+                        <div id="feedback-prod2" class="hidden p-3.5 rounded-xl bg-white border border-slate-200 text-xs space-y-1.5"></div>
+                        <div id="model-prod2" class="hidden p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-slate-700 leading-relaxed">
+                            <strong class="text-indigo-900 block mb-1">Образец ответа (B2):</strong>
+                            Last autumn, the historic central station <strong>was closed</strong> for major renovation. During the work, original nineteenth-century frescoes <strong>were discovered</strong> beneath layers of old paint. Leading art experts <strong>were invited</strong> to restore the damaged walls, while modern lighting systems <strong>were installed</strong> across the main hall. The building <strong>was officially reopened</strong> to passengers last week.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 5: SUMMARY & EXPORT REPORT                         -->
+        <!-- ========================================================= -->
+        <div id="section-summary" class="module-section hidden space-y-6">
+            <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Итоговая статистика выполнения</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Сводка по всем грамматическим, лексическим, текстовым и аудиоблокам курса (B1–B2)</p>
+                    </div>
+                    <button onclick="resetAllProgress()" class="self-start sm:self-auto text-xs font-semibold px-4 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                        Сбросить весь прогресс
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
+                        <span class="text-xs font-semibold text-indigo-700">Общий балл</span>
+                        <div id="summary-total-score" class="text-2xl font-extrabold text-indigo-950 mono mt-1">0 / 0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+                        <span class="text-xs font-semibold text-emerald-700">Точность выполнения</span>
+                        <div id="summary-accuracy" class="text-2xl font-extrabold text-emerald-950 mono mt-1">0%</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+                        <span class="text-xs font-semibold text-slate-600">Время практики</span>
+                        <div id="summary-time" class="text-2xl font-extrabold text-slate-900 mono mt-1">00:00</div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-slate-500">
+                                <th class="py-2.5 px-3 font-semibold">Модуль / Задание</th>
+                                <th class="py-2.5 px-3 font-semibold">Фокус навыка</th>
+                                <th class="py-2.5 px-3 font-semibold text-right">Результат</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summary-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- REFERENCE MODAL (IRREGULAR VERBS & PASSIVE TABLE) -->
+    <div id="reference-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">Шпаргалка: Неправильные глаголы (V3) для уровня B1–B2</h3>
+                <button onclick="toggleReferenceModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">&times;</button>
+            </div>
+            <p class="text-xs text-slate-500">Частые глаголы, в третьей форме которых допускают ошибки при построении Passive Voice:</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs mono" id="irregular-verbs-grid"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC & EXERCISE DATA                          -->
+    <!-- ========================================================= -->
+    <script>
+        // --- 1. DATA REPOSITORY ---
+        const IRREGULAR_VERBS = [
+            ["build", "built", "built"], ["buy", "bought", "bought"], ["catch", "caught", "caught"],
+            ["choose", "chose", "chosen"], ["deal", "dealt", "dealt"], ["draw", "drew", "drawn"],
+            ["drive", "drove", "driven"], ["find", "found", "found"], ["forbid", "forbade", "forbidden"],
+            ["freeze", "froze", "frozen"], ["grow", "grew", "grown"], ["hide", "hid", "hidden"],
+            ["hold", "held", "held"], ["keep", "kept", "kept"], ["lay", "laid", "laid"],
+            ["lead", "led", "led"], ["leave", "left", "left"], ["lend", "lent", "lent"],
+            ["make", "made", "made"], ["pay", "paid", "paid"], ["seek", "sought", "sought"],
+            ["sell", "sold", "sold"], ["send", "sent", "sent"], ["set", "set", "set"],
+            ["show", "showed", "shown"], ["speak", "spoke", "spoken"], ["steal", "stole", "stolen"],
+            ["strike", "struck", "struck"], ["take", "took", "taken"], ["teach", "taught", "taught"],
+            ["tear", "tore", "torn"], ["throw", "threw", "thrown"], ["write", "wrote", "written"]
+        ];
+
+        // Task 1.1: Multiple Choice (12 items)
+        const MC_QUESTIONS = [
+            {
+                q: "1. Every year, thousands of rare books _____ to the university archive by private collectors.",
+                options: ["donate", "are donated", "were donated", "donated"],
+                answer: 1,
+                explanation: "Регулярное действие в настоящем (Every year) + книги не дарят сами себя -> Present Simple Passive (are donated)."
+            },
+            {
+                q: "2. The new underground metro line _____ officially _____ last November after five years of construction.",
+                options: ["was / opened", "is / opened", "opened / -", "were / opened"],
+                answer: 0,
+                explanation: "Конкретный момент в прошлом (last November) + линия в ед. числе -> Past Simple Passive (was opened)."
+            },
+            {
+                q: "3. A sudden power outage _____ while the final test results were being uploaded.",
+                options: ["was occurred", "occurred", "is occurred", "were occurred"],
+                answer: 1,
+                explanation: "Ловушка B2! Глагол 'occur' (происходить) — непереходный (intransitive) и НИКОГДА не используется в пассиве. Нужен Active: occurred."
+            },
+            {
+                q: "4. In this laboratory, all surgical instruments _____ with high-pressure steam before each operation.",
+                options: ["sterilize", "were sterilized", "are sterilized", "is sterilized"],
+                answer: 2,
+                explanation: "Регулярный протокол в настоящем + мн. число (instruments) -> Present Simple Passive (are sterilized)."
+            },
+            {
+                q: "5. During yesterday's press conference, the minister _____ several uncomfortable questions about the budget.",
+                options: ["asked", "is asked", "was asked", "were asked"],
+                answer: 2,
+                explanation: "Министру задали вопросы в прошлом (yesterday) -> Past Simple Passive (was asked)."
+            },
+            {
+                q: "6. Coffee _____ in more than 70 countries around the equator, where the climate is warm and humid.",
+                options: ["grows", "is grown", "was grown", "are grown"],
+                answer: 1,
+                explanation: "Общеизвестный факт в настоящем + неисчисляемое существительное 'coffee' -> Present Simple Passive (is grown)."
+            },
+            {
+                q: "7. The ancient mosaic floor _____ completely _____ with protective sand before winter arrived.",
+                options: ["is / covered", "covered / -", "was / covered", "were / covered"],
+                answer: 2,
+                explanation: "Завершённое действие в прошлом (before winter arrived) + ед. число (floor) -> Past Simple Passive (was covered)."
+            },
+            {
+                q: "8. Why _____ plastic bottles _____ from organic waste at this recycling facility?",
+                options: ["do / separate", "are / separated", "is / separated", "were / separate"],
+                answer: 1,
+                explanation: "Вопрос о регулярном процессе в настоящем + мн. число (bottles) -> are + separated."
+            },
+            {
+                q: "9. Two suspicious packages _____ at the airport terminal yesterday afternoon, causing a two-hour delay.",
+                options: ["found", "are found", "were found", "was found"],
+                answer: 2,
+                explanation: "Прошлое время (yesterday afternoon) + мн. число (two packages) -> were found."
+            },
+            {
+                q: "10. The sculpture _____ carved _____ a single block of white marble using traditional hand tools.",
+                options: ["was / from", "was / by", "is / by", "were / with"],
+                answer: 0,
+                explanation: "Материал, из которого высечена скульптура, вводится предлогом from/out of (was carved from)."
+            },
+            {
+                q: "11. Nowadays, sensitive customer data _____ automatically so that hackers cannot read it.",
+                options: ["encrypts", "was encrypted", "is encrypted", "are encrypted"],
+                answer: 2,
+                explanation: "Современный стандарт (Nowadays) + 'data' здесь согласуется в ед. числе (или как неисчисляемое) -> is encrypted."
+            },
+            {
+                q: "12. Nobody _____ about the schedule change until the train had already departed.",
+                options: ["informed", "was informed", "were informed", "is informed"],
+                answer: 1,
+                explanation: "Местоимение 'Nobody' требует глагола в единственном числе + прошлое время -> was informed."
+            }
+        ];
+
+        // Task 1.2: Gap-Fill (10 items)
+        const GAPFILL_DATA = [
+            {
+                before: "1. English and French",
+                verb: "speak",
+                after: "in many international organizations as official working languages.",
+                answers: ["are spoken"],
+                hint: "Present Simple Passive, мн. ч."
+            },
+            {
+                before: "2. The first commercial transatlantic flight",
+                verb: "operate",
+                after: "in 1939.",
+                answers: ["was operated"],
+                hint: "Past Simple Passive, ед. ч."
+            },
+            {
+                before: "3. Unfortunately, the candidates",
+                verb: "not / give",
+                after: "enough time to finish the essay during yesterday's exam.",
+                answers: ["were not given", "weren't given"],
+                hint: "Past Simple Passive, отрицание, мн. ч."
+            },
+            {
+                before: "4. How often",
+                verb: "the fire alarms / test",
+                after: "in this office building?",
+                answers: ["are the fire alarms tested"],
+                hint: "Present Simple Passive, вопрос"
+            },
+            {
+                before: "5. Millions of tons of electronic waste",
+                verb: "throw",
+                after: "away globally every single year.",
+                answers: ["are thrown"],
+                hint: "Present Simple Passive, V3 от throw"
+            },
+            {
+                before: "6. When",
+                verb: "this medieval fortress / build",
+                after: "?",
+                answers: ["was this medieval fortress built"],
+                hint: "Past Simple Passive, вопрос, V3 от build"
+            },
+            {
+                before: "7. Personal information",
+                verb: "not / share",
+                after: "with third-party advertisers under our privacy policy.",
+                answers: ["is not shared", "isn't shared"],
+                hint: "Present Simple Passive, information — неисчисляемое"
+            },
+            {
+                before: "8. Several rare coins",
+                verb: "find",
+                after: "by amateur divers off the coast of Spain last summer.",
+                answers: ["were found"],
+                hint: "Past Simple Passive, V3 от find"
+            },
+            {
+                before: "9. All incoming parcels",
+                verb: "scan",
+                after: "at the central warehouse before delivery.",
+                answers: ["are scanned"],
+                hint: "Present Simple Passive, удвоение согласной n"
+            },
+            {
+                before: "10. The injured climber",
+                verb: "take",
+                after: "to the nearest mountain hospital by helicopter two hours ago.",
+                answers: ["was taken"],
+                hint: "Past Simple Passive, V3 от take"
+            }
+        ];
+
+        // Task 1.3: Active -> Passive Transformation (8 items)
+        const TRANSFORM_DATA = [
+            {
+                active: "1. Tech companies collect vast amounts of user data every day.",
+                answers: [
+                    "vast amounts of user data are collected by tech companies every day",
+                    "vast amounts of user data are collected every day by tech companies"
+                ],
+                model: "Vast amounts of user data are collected by tech companies every day."
+            },
+            {
+                active: "2. Someone stole three valuable paintings from the gallery last night.",
+                answers: [
+                    "three valuable paintings were stolen from the gallery last night",
+                    "last night three valuable paintings were stolen from the gallery"
+                ],
+                model: "Three valuable paintings were stolen from the gallery last night. (Агент 'someone' опускается)"
+            },
+            {
+                active: "3. They offered Sarah a senior position in the London branch.",
+                answers: [
+                    "sarah was offered a senior position in the london branch",
+                    "a senior position in the london branch was offered to sarah"
+                ],
+                model: "Sarah was offered a senior position in the London branch."
+            },
+            {
+                active: "4. Do local farmers grow organic vegetables in this valley?",
+                answers: [
+                    "are organic vegetables grown by local farmers in this valley",
+                    "are organic vegetables grown in this valley by local farmers",
+                    "are organic vegetables grown in this valley"
+                ],
+                model: "Are organic vegetables grown by local farmers in this valley?"
+            },
+            {
+                active: "5. The committee didn't approve the new urban plan.",
+                answers: [
+                    "the new urban plan was not approved by the committee",
+                    "the new urban plan wasn't approved by the committee"
+                ],
+                model: "The new urban plan wasn't approved by the committee."
+            },
+            {
+                active: "6. Heavy snow blocked all mountain roads yesterday morning.",
+                answers: [
+                    "all mountain roads were blocked by heavy snow yesterday morning",
+                    "all mountain roads were blocked with heavy snow yesterday morning",
+                    "yesterday morning all mountain roads were blocked by heavy snow"
+                ],
+                model: "All mountain roads were blocked by heavy snow yesterday morning."
+            },
+            {
+                active: "7. Technicians check the aircraft engines before every flight.",
+                answers: [
+                    "the aircraft engines are checked by technicians before every flight",
+                    "the aircraft engines are checked before every flight by technicians",
+                    "the aircraft engines are checked before every flight"
+                ],
+                model: "The aircraft engines are checked by technicians before every flight."
+            },
+            {
+                active: "8. Did Alexander Fleming discover penicillin in 1928?",
+                answers: [
+                    "was penicillin discovered by alexander fleming in 1928",
+                    "was penicillin discovered in 1928 by alexander fleming"
+                ],
+                model: "Was penicillin discovered by Alexander Fleming in 1928?"
+            }
+        ];
+
+        // Task 1.4: Error Correction (8 items)
+        const GRAMMAR_ERROR_DATA = [
+            {
+                wrong: "1. The ancient temple was builded more than two thousand years ago.",
+                answers: ["the ancient temple was built more than two thousand years ago"],
+                model: "The ancient temple was built more than two thousand years ago.",
+                note: "Неправильный глагол build -> built (не builded)."
+            },
+            {
+                wrong: "2. The letter was written with a famous journalist.",
+                answers: ["the letter was written by a famous journalist"],
+                model: "The letter was written by a famous journalist.",
+                note: "Для одушевлённого исполнителя действия используется 'by', а не 'with'."
+            },
+            {
+                wrong: "3. A terrible accident was happened near the bridge last night.",
+                answers: [
+                    "a terrible accident happened near the bridge last night",
+                    "last night a terrible accident happened near the bridge"
+                ],
+                model: "A terrible accident happened near the bridge last night.",
+                note: "Глагол 'happen' непереходный и не образует Passive Voice."
+            },
+            {
+                wrong: "4. Are these smartphones make in South Korea?",
+                answers: ["are these smartphones made in south korea"],
+                model: "Are these smartphones made in South Korea?",
+                note: "После вспомогательного глагола 'are' нужна третья форма (made), а не инфинитив."
+            },
+            {
+                wrong: "5. The police was called immediately after the alarm went off.",
+                answers: ["the police were called immediately after the alarm went off"],
+                model: "The police were called immediately after the alarm went off.",
+                note: "Существительное 'police' в английском всегда множественного числа -> were called."
+            },
+            {
+                wrong: "6. Every guest at the conference were given a welcome pack.",
+                answers: ["every guest at the conference was given a welcome pack"],
+                model: "Every guest at the conference was given a welcome pack.",
+                note: "'Every guest' — единственное число -> was given."
+            },
+            {
+                wrong: "7. The important documents weren't send to the client on time.",
+                answers: [
+                    "the important documents were not sent to the client on time",
+                    "the important documents weren't sent to the client on time"
+                ],
+                model: "The important documents weren't sent to the client on time.",
+                note: "Третья форма от send — sent."
+            },
+            {
+                wrong: "8. The broken window was fixed by a hammer and nails.",
+                answers: ["the broken window was fixed with a hammer and nails"],
+                model: "The broken window was fixed with a hammer and nails.",
+                note: "Инструмент действия вводится предлогом 'with'."
+            }
+        ];
+
+        // Task 1.5: Russian -> English Translation (8 items)
+        const GRAMMAR_TRANS_DATA = [
+            {
+                ru: "1. Эти электрические автомобили производятся в Германии. (produce)",
+                answers: [
+                    "these electric cars are produced in germany",
+                    "these electric vehicles are produced in germany"
+                ],
+                model: "These electric cars are produced in Germany."
+            },
+            {
+                ru: "2. Этот роман был переведён на тридцать языков в прошлом году. (translate / last year)",
+                answers: [
+                    "this novel was translated into thirty languages last year",
+                    "this novel was translated into 30 languages last year"
+                ],
+                model: "This novel was translated into thirty languages last year."
+            },
+            {
+                ru: "3. Нам не сообщили об изменениях в расписании. (inform / schedule changes)",
+                answers: [
+                    "we were not informed about the schedule changes",
+                    "we weren't informed about the schedule changes",
+                    "we were not informed of the schedule changes",
+                    "we weren't informed of the schedule changes",
+                    "we were not informed about changes in the schedule",
+                    "we weren't informed about changes in the schedule"
+                ],
+                model: "We weren't informed about the schedule changes."
+            },
+            {
+                ru: "4. Когда был построен этот мост? (build)",
+                answers: ["when was this bridge built"],
+                model: "When was this bridge built?"
+            },
+            {
+                ru: "5. Музей охраняется круглосуточно. (guard / around the clock)",
+                answers: [
+                    "the museum is guarded around the clock",
+                    "the museum is guarded round the clock",
+                    "the museum is guarded 24 hours a day"
+                ],
+                model: "The museum is guarded around the clock."
+            },
+            {
+                ru: "6. Письмо было отправлено по ошибке. (send / by mistake)",
+                answers: [
+                    "the letter was sent by mistake",
+                    "the email was sent by mistake"
+                ],
+                model: "The letter was sent by mistake."
+            },
+            {
+                ru: "7. Где выращивают лучший чай? (grow)",
+                answers: ["where is the best tea grown"],
+                model: "Where is the best tea grown?"
+            },
+            {
+                ru: "8. Все билеты были распроданы за два часа. (sell out / in two hours)",
+                answers: [
+                    "all tickets were sold out in two hours",
+                    "all the tickets were sold out in two hours",
+                    "all tickets were sold out within two hours"
+                ],
+                model: "All the tickets were sold out in two hours."
+            }
+        ];
+
+        // Module 2: Reading 1 Data
+        const READING1_MC = [
+            {
+                q: "1. What proportion of Icelandic homes are heated using geothermal water?",
+                options: ["About a quarter", "Nearly 90%", "Roughly half"],
+                answer: 1
+            },
+            {
+                q: "2. Why were major geothermal drilling projects started in the 1970s?",
+                options: ["Because of a global oil crisis", "To replace nuclear plants", "To attract tourists"],
+                answer: 0
+            },
+            {
+                q: "3. How deep were the boreholes drilled into the basalt rock?",
+                options: ["Up to 30 kilometers", "Up to 2 kilometers", "Up to 200 meters"],
+                answer: 1
+            },
+            {
+                q: "4. At Hellisheiði Power Station, what happens to the remaining hot water after electricity is generated?",
+                options: ["It is released directly into the sea", "It is used to warm freshwater for towns", "It is stored in underground tanks"],
+                answer: 1
+            },
+            {
+                q: "5. How long does it take for dissolved volcanic gases to turn into solid minerals underground?",
+                options: ["Within two years", "Ten years", "Within a single decade"],
+                answer: 0
+            }
+        ];
+
+        const READING1_GAP = [
+            { before: "1. In 1930, the first experimental pipelines", after: "to supply a school and a hospital. (lay)", answers: ["were laid"] },
+            { before: "2. During the 1970s, entire districts", after: "to heating networks. (connect)", answers: ["were connected"] },
+            { before: "3. Today, the production cycle", after: "from a central control room. (monitor)", answers: ["is monitored"] },
+            { before: "4. Inside the turbines, mechanical energy", after: "into electricity. (convert)", answers: ["is converted"] },
+            { before: "5. Volcanic gases", after: "into solid carbonate minerals underground. (transform)", answers: ["are transformed"] }
+        ];
+
+        // Module 2: Reading 2 Data
+        const READING2_TF = [
+            { q: "1. Medieval parchment was produced from treated plant fibers.", answer: "False" },
+            { q: "2. The fourteenth-century manuscripts were found in an Italian university cellar in 2018.", answer: "True" },
+            { q: "3. Every manuscript in the collection was completely destroyed by fire.", answer: "False" },
+            { q: "4. Multispectral photography allows experts to read faded ink without touching the pages.", answer: "True" },
+            { q: "5. Only researchers living in Florence are allowed to view the digital copies.", answer: "False" }
+        ];
+
+        const READING2_GAP = [
+            { before: "1. Before the printing press", after: ", books were copied by hand.", answers: ["was invented"] },
+            { before: "2. In 2018, the manuscripts", after: "to a conservation lab in Florence.", answers: ["were transferred"] },
+            { before: "3. In the lab, torn corners", after: "with thin Japanese tissue paper.", answers: ["are repaired"] },
+            { before: "4. Restored volumes", after: "in climate-controlled vaults.", answers: ["are stored"] }
+        ];
+
+        // Module 3: Pre-Listening Vocabulary & Video 1 ("How Red Bricks Are Made")
+        const BRICK_VOCAB_DISCOVERY = [
+            {
+                word: "1. shale",
+                context: "“Quarry machines dig deep into the Earth, revealing layers of dark, flaky shale used to make bricks.”",
+                options: [
+                    "A fine-grained sedimentary rock that splits easily into thin layers (сланец / сланцевая глина)",
+                    "A type of volcanic glass used for making mirrors",
+                    "Liquid cement mixed with gravel",
+                    "A metal tool used for cutting stone"
+                ],
+                answer: 0,
+                explanation: "Shale — сланцевая глина / глинистый сланец; осадочная горная порода, служащая основным сырьём для кирпича."
+            },
+            {
+                word: "2. leave (something) to the elements",
+                context: "“The exposed rock is left to the elements for several years so that rain, wind, and frost naturally soften it.”",
+                options: [
+                    "To store materials inside a heated warehouse",
+                    "To leave something outside unprotected from the weather (оставить под воздействием погодных условий / стихии)",
+                    "To sort raw materials by chemical composition",
+                    "To cover a building with waterproof paint"
+                ],
+                answer: 1,
+                explanation: "Leave to the elements — оставить на открытом воздухе под воздействием дождя, ветра, солнца и мороза."
+            },
+            {
+                word: "3. pug mill",
+                context: "“In the factory, the ground powder is mixed with water inside a pug mill to create a thick, smooth clay paste.”",
+                options: [
+                    "A conveyor belt that packs finished boxes",
+                    "A laboratory microscope for testing cracks",
+                    "An industrial machine that mixes and kneads clay with water (глиномешалка)",
+                    "A high-temperature furnace for melting steel"
+                ],
+                answer: 2,
+                explanation: "Pug mill — глиномешалка, промышленный смеситель, в котором измельчённая порода смешивается с водой."
+            },
+            {
+                word: "4. malleable",
+                context: "“Adding water turns the dry powder into a malleable paste that can easily be pressed into different shapes without cracking.”",
+                options: [
+                    "Extremely brittle and easy to shatter",
+                    "Completely waterproof and rigid",
+                    "Toxic and unsafe to touch without gloves",
+                    "Soft and pliable; easily shaped or molded without breaking (пластичный, податливый)"
+                ],
+                answer: 3,
+                explanation: "Malleable — пластичный, податливый, легко принимающий нужную форму при давлении."
+            },
+            {
+                word: "5. extruder",
+                context: "“The clay paste is forced through an extruder, emerging as a long rectangular strip of uniform width.”",
+                options: [
+                    "A machine that pushes material through a shaped opening to form a continuous profile (экструдер / ленточный пресс)",
+                    "A crane that lifts heavy pallets onto trucks",
+                    "A chemical additive that makes bricks red",
+                    "A ventilation fan inside a drying room"
+                ],
+                answer: 0,
+                explanation: "Extruder — экструдер (формовочный пресс), продавливающий глиняную массу через прямоугольное отверстие."
+            },
+            {
+                word: "6. kiln",
+                context: "“After drying, the raw bricks are loaded into a massive kiln and baked at over 1,000 degrees Celsius.”",
+                options: [
+                    "An underground water reservoir",
+                    "A specialized high-temperature oven used for firing bricks, pottery, or lime (печь для обжига)",
+                    "A wooden frame used to measure brick sizes",
+                    "A quarry where clay is dug out"
+                ],
+                answer: 1,
+                explanation: "Kiln — печь для обжига керамики, кирпича или извести (в отличие от бытовой духовки oven)."
+            },
+            {
+                word: "7. mortar",
+                context: "“Bricklayers spread a layer of wet mortar between bricks so that they bond firmly together into a solid wall.”",
+                options: [
+                    "A protective varnish applied to roofs",
+                    "Crushed brick dust used for garden paths",
+                    "A workable paste of cement, sand, and water used to bind bricks or stones together (строительный раствор)",
+                    "A steel rod inserted inside concrete"
+                ],
+                answer: 2,
+                explanation: "Mortar — строительный (кладочный) раствор, скрепляющий кирпичи друг с другом."
+            },
+            {
+                word: "8. soak",
+                context: "“To check water absorption, a technician weighs a half-brick before and after a 24-hour soak in a tank of water.”",
+                options: [
+                    "Rapid heating with hot air",
+                    "Polishing a rough surface with sandpaper",
+                    "Freezing a sample at sub-zero temperatures",
+                    "Leaving something completely immersed in liquid for a period of time (вымачивание / пропитывание)"
+                ],
+                answer: 3,
+                explanation: "Soak (сущ. и гл.) — замачивание, вымачивание в жидкости."
+            }
+        ];
+
+        const BRICK_VOCAB_CONTEXT = [
+            {
+                before: "1. Ancient potters baked their clay bowls in a wood-fired",
+                after: "to make them hard and durable.",
+                answers: ["kiln"]
+            },
+            {
+                before: "2. Because warm beeswax is soft and",
+                after: ", artists can easily sculpt intricate details by hand.",
+                answers: ["malleable"]
+            },
+            {
+                before: "3. Old wooden boats that are",
+                after: "all winter often suffer from rot and peeling paint.",
+                answers: ["left to the elements"]
+            },
+            {
+                before: "4. Before cooking dried beans, it is best to",
+                after: "them in cold water overnight.",
+                answers: ["soak"]
+            },
+            {
+                before: "5. Over time, rain and frost eroded the",
+                after: "between the old garden bricks, so the wall had to be repaired.",
+                answers: ["mortar"]
+            },
+            {
+                before: "6. Geologists discovered thick deposits of dark",
+                after: "beneath the valley floor.",
+                answers: ["shale"]
+            },
+            {
+                before: "7. At the pasta factory, dough is pushed through a bronze",
+                after: "to create long tubes of rigatoni.",
+                answers: ["extruder"]
+            },
+            {
+                before: "8. Raw clay and water are thoroughly blended inside a",
+                after: "before shaping begins.",
+                answers: ["pug mill"]
+            }
+        ];
+
+        const BRICK_VOCAB_TRANS = [
+            {
+                ru: "1. Глинистый сланец оставляют под воздействием погодных условий на несколько лет. (shale / leave to the elements)",
+                answers: [
+                    "shale is left to the elements for several years",
+                    "the shale is left to the elements for several years"
+                ],
+                model: "Shale is left to the elements for several years."
+            },
+            {
+                ru: "2. Измельчённая порода смешивается с водой в глиномешалке. (pug mill / mix)",
+                answers: [
+                    "the ground rock is mixed with water in a pug mill",
+                    "ground rock is mixed with water in a pug mill",
+                    "crushed shale is mixed with water in a pug mill",
+                    "the crushed shale is mixed with water in a pug mill"
+                ],
+                model: "The ground rock is mixed with water in a pug mill."
+            },
+            {
+                ru: "3. Пластичная масса продавливается через экструдер. (malleable paste / extruder / push)",
+                answers: [
+                    "the malleable paste is pushed through an extruder",
+                    "malleable paste is pushed through an extruder",
+                    "the malleable paste is forced through an extruder"
+                ],
+                model: "The malleable paste is pushed through an extruder."
+            },
+            {
+                ru: "4. Вчера кирпичи были обожжены в огромной печи для обжига. (kiln / bake or fire)",
+                answers: [
+                    "yesterday the bricks were baked in a huge kiln",
+                    "the bricks were baked in a huge kiln yesterday",
+                    "the bricks were baked in a massive kiln yesterday",
+                    "the bricks were fired in a huge kiln yesterday",
+                    "the bricks were fired in a massive kiln yesterday"
+                ],
+                model: "The bricks were baked in a huge kiln yesterday."
+            },
+            {
+                ru: "5. Кирпичи скрепляются вместе при помощи строительного раствора. (mortar / hold or bind)",
+                answers: [
+                    "bricks are held together with mortar",
+                    "the bricks are held together with mortar",
+                    "bricks are bound together with mortar",
+                    "the bricks are bound together with mortar",
+                    "bricks are held together by mortar"
+                ],
+                model: "Bricks are held together with mortar."
+            },
+            {
+                ru: "6. Образец был замочен в воде на 24 часа для проверки. (sample / soak)",
+                answers: [
+                    "the sample was soaked in water for 24 hours for testing",
+                    "the sample was soaked in water for 24 hours",
+                    "a sample was soaked in water for 24 hours"
+                ],
+                model: "The sample was soaked in water for 24 hours."
+            }
+        ];
+
+        // Task 3.1: Dictation Gap-Fill from Video ("How Red Bricks Are Made")
+        const BRICK_DICTATION = [
+            {
+                before: "1. In Mesopotamia, the first sun-dried mud bricks",
+                after: "around 4,000 BCE.",
+                answers: ["were created"]
+            },
+            {
+                before: "2. After quarry machines dig deep into the Earth, this exposed shale",
+                after: "to the elements for several years.",
+                answers: ["is left"]
+            },
+            {
+                before: "3. At the factory, larger fragments",
+                after: "and sent for further grinding.",
+                answers: ["are separated"]
+            },
+            {
+                before: "4. The finely ground shale",
+                after: "with water in a pug mill, forming a thick malleable paste.",
+                answers: ["is mixed"]
+            },
+            {
+                before: "5. The paste",
+                after: "then pushed through an extruder, shaping it into a long continuous form.",
+                answers: ["is"]
+            },
+            {
+                before: "6. To speed up this drying phase, the bricks",
+                after: "in a dryer for 48 hours.",
+                answers: ["are placed"]
+            },
+            {
+                before: "7. Bricks",
+                after: "to absorb a controlled amount of water to work effectively with mortar.",
+                answers: ["are designed"]
+            },
+            {
+                before: "8. Once the batch",
+                after: ", the bricks are neatly stacked and prepared for market.",
+                answers: ["is approved"]
+            }
+        ];
+
+        // Task 3.2: Listening Comprehension (5 items, shuffled correct answers, no timecodes)
+        const BRICK_COMP_MC = [
+            {
+                q: "1. Why is the exposed shale left outside for several years before factory processing?",
+                options: [
+                    "To dry it out completely before crushing",
+                    "So that nature can soften it for easier processing",
+                    "To change its color from gray to bright red",
+                    "To wash away heavy metals naturally"
+                ],
+                answer: 1
+            },
+            {
+                q: "2. What happens while the clay slug moves through the extruder?",
+                options: [
+                    "It is baked at 1,100 degrees Celsius",
+                    "It is soaked in water for 24 hours",
+                    "Pins create holes to lighten the brick, and the rough outer layer is trimmed away",
+                    "Workers weigh each brick individually by hand"
+                ],
+                answer: 2
+            },
+            {
+                q: "3. How long do the bricks remain inside the dryer and the kiln respectively?",
+                options: [
+                    "24 hours in the dryer and 48 hours in the kiln",
+                    "12 hours in the dryer and 24 hours in the kiln",
+                    "36 hours in the dryer and 48 hours in the kiln",
+                    "48 hours in the dryer and 36 hours in the kiln"
+                ],
+                answer: 3
+            },
+            {
+                q: "4. How does a worker test a brick's water absorption rate?",
+                options: [
+                    "By breaking a brick in half and weighing it before and after a 24-hour soak",
+                    "By spraying water onto a finished wall for an hour",
+                    "By measuring the thickness of the mortar layer",
+                    "By heating the brick again in a small laboratory oven"
+                ],
+                answer: 0
+            },
+            {
+                q: "5. According to the video, how do bricks improve a building's energy efficiency?",
+                options: [
+                    "They reflect all sunlight away from the walls",
+                    "They absorb heat to keep homes cool in summer and retain warmth in winter",
+                    "They generate electricity when exposed to heat",
+                    "They eliminate the need for glass windows"
+                ],
+                answer: 1
+            }
+        ];
+
+        // Audio 2 Data
+        const AUDIO2_SCRIPT = "Our roastery was founded in Bristol in 2014 after two former engineers were inspired by small-scale farms in Colombia. Back then, our very first batch of beans was roasted on a second-hand drum machine that was imported from Germany. Today, over four tons of specialty coffee are processed here every week. When green coffee beans arrive at the warehouse, they are weighed and tested for moisture levels. Any defective beans are removed by an optical sorting machine. Next, the beans are roasted at temperatures around 200 degrees Celsius for twelve minutes. Immediately afterward, they are cooled with cold air so that the roasting process is stopped at the exact second. Finally, the coffee is packed into valve-sealed bags and shipped to independent cafés across the country.";
+
+        const AUDIO2_TF = [
+            { q: "1. The roastery was established in 2014 by two former engineers.", answer: "True" },
+            { q: "2. Their first roasting machine was manufactured locally in Bristol.", answer: "False" },
+            { q: "3. Defective green beans are sorted out manually by factory workers.", answer: "False" },
+            { q: "4. Cold air is used right after roasting to stop the beans from overcooking.", answer: "True" },
+            { q: "5. The packaged coffee is delivered to independent cafés nationwide.", answer: "True" }
+        ];
+
+        const AUDIO2_NOTES = [
+            { before: "1. Founded in 2014 after two engineers", after: "by Colombian farms.", answers: ["were inspired"] },
+            { before: "2. First batch", after: "on a machine imported from Germany.", answers: ["was roasted"] },
+            { before: "3. Today, over four tons of coffee", after: "weekly.", answers: ["are processed"] },
+            { before: "4. Green beans", after: "and tested for moisture.", answers: ["are weighed"] },
+            { before: "5. Defective beans", after: "by an optical machine.", answers: ["are removed"] },
+            { before: "6. Coffee", after: "into valve-sealed bags.", answers: ["is packed"] }
+        ];
+
+        // --- 2. STATE & SCORE TRACKING ---
+        const SCORES = {
+            "1.1": { name: "Задание 1.1: Multiple Choice", skill: "Grammar (Active/Passive)", earned: 0, max: MC_QUESTIONS.length },
+            "1.2": { name: "Задание 1.2: Gap-Fill", skill: "Grammar (Forms & Tense)", earned: 0, max: GAPFILL_DATA.length },
+            "1.3": { name: "Задание 1.3: Active -> Passive", skill: "Grammar (Transformation)", earned: 0, max: TRANSFORM_DATA.length },
+            "1.4": { name: "Задание 1.4: Error Correction", skill: "Grammar (B2 Proofreading)", earned: 0, max: GRAMMAR_ERROR_DATA.length },
+            "1.5": { name: "Задание 1.5: Ru -> En Translation", skill: "Grammar & Translation", earned: 0, max: GRAMMAR_TRANS_DATA.length },
+            "2.1A": { name: "Задание 2.1A: Reading 1 MC", skill: "Reading Comprehension", earned: 0, max: READING1_MC.length },
+            "2.1B": { name: "Задание 2.1B: Reading 1 Summary", skill: "Reading + Passive", earned: 0, max: READING1_GAP.length },
+            "2.2A": { name: "Задание 2.2A: Reading 2 T/F/NG", skill: "Reading Comprehension", earned: 0, max: READING2_TF.length },
+            "2.2B": { name: "Задание 2.2B: Reading 2 Paraphrase", skill: "Reading + Passive", earned: 0, max: READING2_GAP.length },
+            "3.0A": { name: "Задание 3.0A: Vocabulary Discovery", skill: "Pre-Listening Vocab", earned: 0, max: BRICK_VOCAB_DISCOVERY.length },
+            "3.0B": { name: "Задание 3.0B: Vocabulary in Context", skill: "Pre-Listening Vocab", earned: 0, max: BRICK_VOCAB_CONTEXT.length },
+            "3.0C": { name: "Задание 3.0C: Vocab Ru -> En", skill: "Vocab & Passive Translation", earned: 0, max: BRICK_VOCAB_TRANS.length },
+            "3.1": { name: "Задание 3.1: Video Dictation", skill: "Listening + Passive Forms", earned: 0, max: BRICK_DICTATION.length },
+            "3.2": { name: "Задание 3.2: Video Comprehension", skill: "Listening Comprehension", earned: 0, max: BRICK_COMP_MC.length },
+            "3.3A": { name: "Задание 3.3A: Audio 2 True/False", skill: "Listening Comprehension", earned: 0, max: AUDIO2_TF.length },
+            "3.3B": { name: "Задание 3.3B: Audio 2 Process Flow", skill: "Listening + Passive", earned: 0, max: AUDIO2_NOTES.length }
+        };
+
+        let secondsElapsed = 0;
+
+        // --- 3. HELPER UTILITIES ---
+        function normalizeText(str) {
+            return str
+                .toLowerCase()
+                .replace(/[.,!?;:'"“”‘’()—–-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function updateGlobalDashboard() {
+            let totalEarned = 0;
+            let totalMax = 0;
+            for (const key in SCORES) {
+                totalEarned += SCORES[key].earned;
+                totalMax += SCORES[key].max;
+            }
+            document.getElementById("global-score").textContent = `${totalEarned} / ${totalMax}`;
+            const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+            document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+            // Update Summary Tab
+            document.getElementById("summary-total-score").textContent = `${totalEarned} / ${totalMax}`;
+            document.getElementById("summary-accuracy").textContent = `${pct}%`;
+            const tbody = document.getElementById("summary-table-body");
+            if (tbody) {
+                tbody.innerHTML = Object.values(SCORES).map(item => {
+                    const ratio = item.max > 0 ? Math.round((item.earned / item.max) * 100) : 0;
+                    const badgeClass = ratio >= 80 ? "bg-emerald-100 text-emerald-800" : ratio > 0 ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-600";
+                    return `
+                        <tr>
+                            <td class="py-2.5 px-3 font-medium text-slate-800">${item.name}</td>
+                            <td class="py-2.5 px-3 text-slate-500">${item.skill}</td>
+                            <td class="py-2.5 px-3 text-right">
+                                <span class="mono text-xs font-bold px-2 py-0.5 rounded ${badgeClass}">${item.earned} / ${item.max} (${ratio}%)</span>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll(".module-section").forEach(sec => sec.classList.add("hidden"));
+            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(`section-${tabName}`).classList.remove("hidden");
+            document.getElementById(`tab-${tabName}`).classList.add("active");
+            if (tabName === "summary") updateGlobalDashboard();
+        }
+
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle("hidden");
+            if (id === "grammar-guide-body") {
+                const icon = document.getElementById("grammar-guide-icon");
+                icon.textContent = el.classList.contains("hidden") ? "+" : "−";
+            }
+        }
+
+        function toggleReferenceModal() {
+            document.getElementById("reference-modal").classList.toggle("hidden");
+        }
+
+        // --- 4. RENDERING FUNCTIONS ---
+        function renderAllExercises() {
+            // Irregular verbs modal
+            document.getElementById("irregular-verbs-grid").innerHTML = IRREGULAR_VERBS.map(v =>
+                `<div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">${v[0]} &rarr; ${v[1]} &rarr; <strong class="text-indigo-700">${v[2]}</strong></div>`
+            ).join("");
+
+            // Task 1.1: MC
+            document.getElementById("mc-container").innerHTML = MC_QUESTIONS.map((item, idx) => `
+                <div id="mc-card-${idx}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2.5 transition">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-2 p-2 rounded-lg bg-white border border-slate-200 hover:border-indigo-300 cursor-pointer text-xs">
+                                <input type="radio" name="mc-${idx}" value="${oIdx}" class="text-indigo-600 focus:ring-indigo-500">
+                                <span>${opt}</span>
+                            </label>
+                        `).join("")}
+                    </div>
+                    <div id="mc-fb-${idx}" class="hidden text-xs p-2 rounded-lg"></div>
+                </div>
+            `).join("");
+
+            // Task 1.2: Gap-Fill
+            document.getElementById("gapfill-container").innerHTML = GAPFILL_DATA.map((item, idx) => `
+                <div id="gf-row-${idx}" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="text-xs sm:text-sm text-slate-800 leading-relaxed flex flex-wrap items-center gap-1.5">
+                        <span>${item.before}</span>
+                        <input type="text" id="gf-input-${idx}" placeholder="${item.verb}" class="mono text-xs sm:text-sm px-2.5 py-1 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-48 sm:w-56">
+                        <span>${item.after}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-[11px] text-slate-400 italic">${item.hint}</span>
+                        <span id="gf-fb-${idx}" class="text-xs font-semibold"></span>
+                    </div>
+                </div>
+            `).join("");
+
+            // Task 1.3: Transformation
+            document.getElementById("transform-container").innerHTML = TRANSFORM_DATA.map((item, idx) => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-800">${item.active}</p>
+                    <input type="text" id="tr-input-${idx}" placeholder="Напишите предложение в Passive Voice..." class="w-full text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <div id="tr-fb-${idx}" class="hidden text-xs p-2 rounded-lg"></div>
+                </div>
+            `).join("");
+
+            // Task 1.4: Error Correction
+            document.getElementById("grammar-error-container").innerHTML = GRAMMAR_ERROR_DATA.map((item, idx) => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                    <p class="text-xs sm:text-sm font-medium text-rose-800 bg-rose-50/80 px-3 py-1.5 rounded-lg border border-rose-200/70">${item.wrong}</p>
+                    <input type="text" id="err-input-${idx}" placeholder="Введите исправленный вариант..." class="w-full text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <div id="err-fb-${idx}" class="hidden text-xs p-2 rounded-lg"></div>
+                </div>
+            `).join("");
+
+            // Task 1.5: Translation
+            document.getElementById("grammar-trans-container").innerHTML = GRAMMAR_TRANS_DATA.map((item, idx) => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-800">${item.ru}</p>
+                    <input type="text" id="gt-input-${idx}" placeholder="Перевод на английский..." class="w-full text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <div id="gt-fb-${idx}" class="hidden text-xs p-2 rounded-lg"></div>
+                </div>
+            `).join("");
+
+            // Reading 1 MC
+            document.getElementById("r1-mc-container").innerHTML = READING1_MC.map((item, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5">
+                    <p class="text-xs font-semibold text-slate-800">${item.q}</p>
+                    <div class="space-y-1">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                                <input type="radio" name="r1-mc-${idx}" value="${oIdx}" class="text-indigo-600">
+                                <span>${opt}</span>
+                            </label>
+                        `).join("")}
+                    </div>
+                    <div id="r1-mc-fb-${idx}" class="hidden text-[11px] font-semibold"></div>
+                </div>
+            `).join("");
+
+            // Reading 1 Gap
+            document.getElementById("r1-gap-container").innerHTML = READING1_GAP.map((item, idx) => `
+                <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-xs flex flex-wrap items-center gap-1.5">
+                    <span>${item.before}</span>
+                    <input type="text" id="r1-gap-${idx}" class="mono text-xs px-2 py-1 rounded border border-slate-300 bg-white w-32 focus:ring-1 focus:ring-emerald-500 outline-none">
+                    <span>${item.after}</span>
+                    <span id="r1-gap-fb-${idx}" class="font-bold"></span>
+                </div>
+            `).join("");
+
+            // Reading 2 TF
+            document.getElementById("r2-tf-container").innerHTML = READING2_TF.map((item, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5">
+                    <p class="text-xs font-semibold text-slate-800">${item.q}</p>
+                    <div class="flex flex-wrap gap-3">
+                        ${["True", "False", "Not Given"].map(opt => `
+                            <label class="flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer">
+                                <input type="radio" name="r2-tf-${idx}" value="${opt}" class="text-teal-600">
+                                <span>${opt}</span>
+                            </label>
+                        `).join("")}
+                    </div>
+                    <div id="r2-tf-fb-${idx}" class="hidden text-[11px] font-semibold"></div>
+                </div>
+            `).join("");
+
+            // Reading 2 Gap
+            document.getElementById("r2-gap-container").innerHTML = READING2_GAP.map((item, idx) => `
+                <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-xs flex flex-wrap items-center gap-1.5">
+                    <span>${item.before}</span>
+                    <input type="text" id="r2-gap-${idx}" class="mono text-xs px-2 py-1 rounded border border-slate-300 bg-white w-36 focus:ring-1 focus:ring-emerald-500 outline-none">
+                    <span>${item.after}</span>
+                    <span id="r2-gap-fb-${idx}" class="font-bold"></span>
+                </div>
+            `).join("");
+
+            // Pre-Listening 3.0A: Vocabulary Discovery
+            document.getElementById("brick-vocab-disc-container").innerHTML = BRICK_VOCAB_DISCOVERY.map((item, idx) => `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+                    <div class="font-bold text-xs sm:text-sm text-amber-900">${item.word}</div>
+                    <p class="text-xs italic text-slate-600 bg-white p-2 rounded-lg border border-slate-200/70">${item.context}</p>
+                    <div class="space-y-1">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-start gap-2 p-1.5 rounded-lg bg-white border border-slate-200 hover:border-amber-300 cursor-pointer text-xs">
+                                <input type="radio" name="bvd-${idx}" value="${oIdx}" class="mt-0.5 text-amber-600">
+                                <span>${opt}</span>
+                            </label>
+                        `).join("")}
+                    </div>
+                    <div id="bvd-fb-${idx}" class="hidden text-xs p-2 rounded-lg"></div>
+                </div>
+            `).join("");
+
+            // Pre-Listening 3.0B: Vocabulary in Context
+            document.getElementById("brick-vocab-ctx-container").innerHTML = BRICK_VOCAB_CONTEXT.map((item, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-wrap items-center gap-1.5">
+                    <span>${item.before}</span>
+                    <input type="text" id="bvc-input-${idx}" class="mono text-xs px-2.5 py-1 rounded-lg border border-slate-300 bg-white w-44 focus:ring-2 focus:ring-amber-500 outline-none">
+                    <span>${item.after}</span>
+                    <span id="bvc-fb-${idx}" class="text-xs font-semibold"></span>
+                </div>
+            `).join("");
+
+            // Pre-Listening 3.0C: Reverse Translation
+            document.getElementById("brick-vocab-trans-container").innerHTML = BRICK_VOCAB_TRANS.map((item, idx) => `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-800">${item.ru}</p>
+                    <input type="text" id="bvt-input-${idx}" placeholder="Переведите на английский..." class="w-full text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                    <div id="bvt-fb-${idx}" class="hidden text-xs p-2 rounded-lg"></div>
+                </div>
+            `).join("");
+
+            // Video 3.1: Dictation Gap-Fill
+            document.getElementById("brick-dictation-container").innerHTML = BRICK_DICTATION.map((item, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center gap-1.5">
+                    <span>${item.before}</span>
+                    <input type="text" id="bd-input-${idx}" placeholder="be + V3" class="mono text-xs px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white w-36 focus:ring-2 focus:ring-rose-500 outline-none">
+                    <span>${item.after}</span>
+                    <span id="bd-fb-${idx}" class="text-xs font-semibold"></span>
+                </div>
+            `).join("");
+
+            // Video 3.2: Comprehension MC
+            document.getElementById("brick-mc-container").innerHTML = BRICK_COMP_MC.map((item, idx) => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-800">${item.q}</p>
+                    <div class="space-y-1">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-start gap-2 p-1.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer text-xs">
+                                <input type="radio" name="bmc-${idx}" value="${oIdx}" class="mt-0.5 text-indigo-600">
+                                <span>${opt}</span>
+                            </label>
+                        `).join("")}
+                    </div>
+                    <div id="bmc-fb-${idx}" class="hidden text-xs font-semibold"></div>
+                </div>
+            `).join("");
+
+            // Audio 2 TF
+            document.getElementById("a2-tf-container").innerHTML = AUDIO2_TF.map((item, idx) => `
+                <div class="p-2.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                    <p class="font-semibold text-slate-800">${item.q}</p>
+                    <div class="flex gap-4">
+                        ${["True", "False"].map(opt => `
+                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                <input type="radio" name="a2-tf-${idx}" value="${opt}" class="text-teal-600">
+                                <span>${opt}</span>
+                            </label>
+                        `).join("")}
+                    </div>
+                    <div id="a2-tf-fb-${idx}" class="hidden font-semibold"></div>
+                </div>
+            `).join("");
+
+            // Audio 2 Notes
+            document.getElementById("a2-notes-container").innerHTML = AUDIO2_NOTES.map((item, idx) => `
+                <div class="p-2.5 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center gap-1.5">
+                    <span>${item.before}</span>
+                    <input type="text" id="a2-note-${idx}" class="mono text-xs px-2 py-1 rounded border border-slate-300 w-32 focus:ring-1 focus:ring-teal-500 outline-none">
+                    <span>${item.after}</span>
+                    <span id="a2-note-fb-${idx}" class="font-bold"></span>
+                </div>
+            `).join("");
+        }
+
+        // --- 5. CHECK & RESET HANDLERS ---
+        function checkMultipleChoice() {
+            let score = 0;
+            MC_QUESTIONS.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="mc-${idx}"]:checked`);
+                const fb = document.getElementById(`mc-fb-${idx}`);
+                fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800");
+                if (selected && Number(selected.value) === item.answer) {
+                    score++;
+                    fb.classList.add("bg-emerald-50", "text-emerald-800");
+                    fb.textContent = "✓ Верно! " + item.explanation;
+                } else {
+                    fb.classList.add("bg-rose-50", "text-rose-800");
+                    fb.textContent = `✗ Правильно: "${item.options[item.answer]}". ${item.explanation}`;
+                }
+            });
+            SCORES["1.1"].earned = score;
+            document.getElementById("score-1-1").textContent = `${score}/${MC_QUESTIONS.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetMultipleChoice() {
+            MC_QUESTIONS.forEach((_, idx) => {
+                document.querySelectorAll(`input[name="mc-${idx}"]`).forEach(r => r.checked = false);
+                document.getElementById(`mc-fb-${idx}`).classList.add("hidden");
+            });
+            SCORES["1.1"].earned = 0;
+            document.getElementById("score-1-1").textContent = `0/${MC_QUESTIONS.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkGapFill() {
+            let score = 0;
+            GAPFILL_DATA.forEach((item, idx) => {
+                const val = normalizeText(document.getElementById(`gf-input-${idx}`).value);
+                const fb = document.getElementById(`gf-fb-${idx}`);
+                const isCorrect = item.answers.some(ans => normalizeText(ans) === val);
+                if (isCorrect) {
+                    score++;
+                    fb.className = "text-xs font-semibold text-emerald-600";
+                    fb.textContent = "✓ Верно";
+                } else {
+                    fb.className = "text-xs font-semibold text-rose-600";
+                    fb.textContent = `✗ ${item.answers[0]}`;
+                }
+            });
+            SCORES["1.2"].earned = score;
+            document.getElementById("score-1-2").textContent = `${score}/${GAPFILL_DATA.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetGapFill() {
+            GAPFILL_DATA.forEach((_, idx) => {
+                document.getElementById(`gf-input-${idx}`).value = "";
+                document.getElementById(`gf-fb-${idx}`).textContent = "";
+            });
+            SCORES["1.2"].earned = 0;
+            document.getElementById("score-1-2").textContent = `0/${GAPFILL_DATA.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkTransform() {
+            let score = 0;
+            TRANSFORM_DATA.forEach((item, idx) => {
+                const val = normalizeText(document.getElementById(`tr-input-${idx}`).value);
+                const fb = document.getElementById(`tr-fb-${idx}`);
+                fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800");
+                const isCorrect = item.answers.some(ans => normalizeText(ans) === val);
+                if (isCorrect) {
+                    score++;
+                    fb.classList.add("bg-emerald-50", "text-emerald-800");
+                    fb.textContent = "✓ Отлично! " + item.model;
+                } else {
+                    fb.classList.add("bg-rose-50", "text-rose-800");
+                    fb.textContent = "✗ Образец: " + item.model;
+                }
+            });
+            SCORES["1.3"].earned = score;
+            document.getElementById("score-1-3").textContent = `${score}/${TRANSFORM_DATA.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetTransform() {
+            TRANSFORM_DATA.forEach((_, idx) => {
+                document.getElementById(`tr-input-${idx}`).value = "";
+                document.getElementById(`tr-fb-${idx}`).classList.add("hidden");
+            });
+            SCORES["1.3"].earned = 0;
+            document.getElementById("score-1-3").textContent = `0/${TRANSFORM_DATA.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkErrorCorrection() {
+            let score = 0;
+            GRAMMAR_ERROR_DATA.forEach((item, idx) => {
+                const val = normalizeText(document.getElementById(`err-input-${idx}`).value);
+                const fb = document.getElementById(`err-fb-${idx}`);
+                fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800");
+                const isCorrect = item.answers.some(ans => normalizeText(ans) === val);
+                if (isCorrect) {
+                    score++;
+                    fb.classList.add("bg-emerald-50", "text-emerald-800");
+                    fb.textContent = `✓ Верно! ${item.note}`;
+                } else {
+                    fb.classList.add("bg-rose-50", "text-rose-800");
+                    fb.textContent = `✗ Правильно: "${item.model}" (${item.note})`;
+                }
+            });
+            SCORES["1.4"].earned = score;
+            document.getElementById("score-1-4").textContent = `${score}/${GRAMMAR_ERROR_DATA.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetErrorCorrection() {
+            GRAMMAR_ERROR_DATA.forEach((_, idx) => {
+                document.getElementById(`err-input-${idx}`).value = "";
+                document.getElementById(`err-fb-${idx}`).classList.add("hidden");
+            });
+            SCORES["1.4"].earned = 0;
+            document.getElementById("score-1-4").textContent = `0/${GRAMMAR_ERROR_DATA.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkTranslation() {
+            let score = 0;
+            GRAMMAR_TRANS_DATA.forEach((item, idx) => {
+                const val = normalizeText(document.getElementById(`gt-input-${idx}`).value);
+                const fb = document.getElementById(`gt-fb-${idx}`);
+                fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800");
+                const isCorrect = item.answers.some(ans => normalizeText(ans) === val);
+                if (isCorrect) {
+                    score++;
+                    fb.classList.add("bg-emerald-50", "text-emerald-800");
+                    fb.textContent = "✓ Верно! " + item.model;
+                } else {
+                    fb.classList.add("bg-rose-50", "text-rose-800");
+                    fb.textContent = "✗ Эталон: " + item.model;
+                }
+            });
+            SCORES["1.5"].earned = score;
+            document.getElementById("score-1-5").textContent = `${score}/${GRAMMAR_TRANS_DATA.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetTranslation() {
+            GRAMMAR_TRANS_DATA.forEach((_, idx) => {
+                document.getElementById(`gt-input-${idx}`).value = "";
+                document.getElementById(`gt-fb-${idx}`).classList.add("hidden");
+            });
+            SCORES["1.5"].earned = 0;
+            document.getElementById("score-1-5").textContent = `0/${GRAMMAR_TRANS_DATA.length}`;
+            updateGlobalDashboard();
+        }
+
+        // Reading 1 & 2 Check/Reset
+        function toggleReadingHighlights(containerId, btn) {
+            const spans = document.querySelectorAll(`#${containerId} span[data-pv]`);
+            const active = btn.dataset.highlighted === "true";
+            spans.forEach(sp => {
+                if (active) {
+                    sp.classList.remove("passive-highlight", "passive-highlight-past");
+                } else {
+                    sp.classList.add(sp.dataset.pv === "past" ? "passive-highlight-past" : "passive-highlight");
+                }
+            });
+            btn.dataset.highlighted = (!active).toString();
+            btn.textContent = active ? "Подсветить Passive в тексте" : "Убрать подсветку";
+        }
+
+        function checkReading1MC() {
+            let score = 0;
+            READING1_MC.forEach((item, idx) => {
+                const sel = document.querySelector(`input[name="r1-mc-${idx}"]:checked`);
+                const fb = document.getElementById(`r1-mc-fb-${idx}`);
+                fb.classList.remove("hidden");
+                if (sel && Number(sel.value) === item.answer) {
+                    score++;
+                    fb.className = "text-[11px] font-semibold text-emerald-600";
+                    fb.textContent = "✓ Верно";
+                } else {
+                    fb.className = "text-[11px] font-semibold text-rose-600";
+                    fb.textContent = `✗ ${item.options[item.answer]}`;
+                }
+            });
+            SCORES["2.1A"].earned = score;
+            document.getElementById("score-2-1a").textContent = `${score}/${READING1_MC.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetReading1MC() {
+            READING1_MC.forEach((_, idx) => {
+                document.querySelectorAll(`input[name="r1-mc-${idx}"]`).forEach(r => r.checked = false);
+                document.getElementById(`r1-mc-fb-${idx}`).classList.add("hidden");
+            });
+            SCORES["2.1A"].earned = 0;
+            document.getElementById("score-2-1a").textContent = `0/${READING1_MC.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkReading1Gap() {
+            let score = 0;
+            READING1_GAP.forEach((item, idx) => {
+                const val = normalizeText(document.getElementById(`r1-gap-${idx}`).value);
+                const fb = document.getElementById(`r1-gap-fb-${idx}`);
+                if (item.answers.some(a => normalizeText(a) === val)) {
+                    score++;
+                    fb.className = "font-bold text-emerald-600";
+                    fb.textContent = "✓";
+                } else {
+                    fb.className = "font-bold text-rose-600";
+                    fb.textContent = `✗ (${item.answers[0]})`;
+                }
+            });
+            SCORES["2.1B"].earned = score;
+            document.getElementById("score-2-1b").textContent = `${score}/${READING1_GAP.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetReading1Gap() {
+            READING1_GAP.forEach((_, idx) => {
+                document.getElementById(`r1-gap-${idx}`).value = "";
+                document.getElementById(`r1-gap-fb-${idx}`).textContent = "";
+            });
+            SCORES["2.1B"].earned = 0;
+            document.getElementById("score-2-1b").textContent = `0/${READING1_GAP.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkReading2TF() {
+            let score = 0;
+            READING2_TF.forEach((item, idx) => {
+                const sel = document.querySelector(`input[name="r2-tf-${idx}"]:checked`);
+                const fb = document.getElementById(`r2-tf-fb-${idx}`);
+                fb.classList.remove("hidden");
+                if (sel && sel.value === item.answer) {
+                    score++;
+                    fb.className = "text-[11px] font-semibold text-emerald-600";
+                    fb.textContent = "✓ Верно";
+                } else {
+                    fb.className = "text-[11px] font-semibold text-rose-600";
+                    fb.textContent = `✗ ${item.answer}`;
+                }
+            });
+            SCORES["2.2A"].earned = score;
+            document.getElementById("score-2-2a").textContent = `${score}/${READING2_TF.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetReading2TF() {
+            READING2_TF.forEach((_, idx) => {
+                document.querySelectorAll(`input[name="r2-tf-${idx}"]`).forEach(r => r.checked = false);
+                document.getElementById(`r2-tf-fb-${idx}`).classList.add("hidden");
+            });
+            SCORES["2.2A"].earned = 0;
+            document.getElementById("score-2-2a").textContent = `0/${READING2_TF.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkReading2Gap() {
+            let score = 0;
+            READING2_GAP.forEach((item, idx) => {
+                const val = normalizeText(document.getElementById(`r2-gap-${idx}`).value);
+                const fb = document.getElementById(`r2-gap-fb-${idx}`);
+                if (item.answers.some(a => normalizeText(a) === val)) {
+                    score++;
+                    fb.className = "font-bold text-emerald-600";
+                    fb.textContent = "✓";
+                } else {
+                    fb.className = "font-bold text-rose-600";
+                    fb.textContent = `✗ (${item.answers[0]})`;
+                }
+            });
+            SCORES["2.2B"].earned = score;
+            document.getElementById("score-2-2b").textContent = `${score}/${READING2_GAP.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetReading2Gap() {
+            READING2_GAP.forEach((_, idx) => {
+                document.getElementById(`r2-gap-${idx}`).value = "";
+                document.getElementById(`r2-gap-fb-${idx}`).textContent = "";
+            });
+            SCORES["2.2B"].earned = 0;
+            document.getElementById("score-2-2b").textContent = `0/${READING2_GAP.length}`;
+            updateGlobalDashboard();
+        }
+
+        // Module 3 Pre-Listening & Video Check/Reset
+        function checkBrickVocabDiscovery() {
+            let score = 0;
+            BRICK_VOCAB_DISCOVERY.forEach((item, idx) => {
+                const sel = document.querySelector(`input[name="bvd-${idx}"]:checked`);
+                const fb = document.getElementById(`bvd-fb-${idx}`);
+                fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800");
+                if (sel && Number(sel.value) === item.answer) {
+                    score++;
+                    fb.classList.add("bg-emerald-50", "text-emerald-800");
+                    fb.textContent = "✓ Верно! " + item.explanation;
+                } else {
+                    fb.classList.add("bg-rose-50", "text-rose-800");
+                    fb.textContent = "✗ " + item.explanation;
+                }
+            });
+            SCORES["3.0A"].earned = score;
+            document.getElementById("score-3-0a").textContent = `${score}/${BRICK_VOCAB_DISCOVERY.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetBrickVocabDiscovery() {
+            BRICK_VOCAB_DISCOVERY.forEach((_, idx) => {
+                document.querySelectorAll(`input[name="bvd-${idx}"]`).forEach(r => r.checked = false);
+                document.getElementById(`bvd-fb-${idx}`).classList.add("hidden");
+            });
+            SCORES["3.0A"].earned = 0;
+            document.getElementById("score-3-0a").textContent = `0/${BRICK_VOCAB_DISCOVERY.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkBrickVocabContext() {
+            let score = 0;
+            BRICK_VOCAB_CONTEXT.forEach((item, idx) => {
+                const val = normalizeText(document.getElementById(`bvc-input-${idx}`).value);
+                const fb = document.getElementById(`bvc-fb-${idx}`);
+                if (item.answers.some(a => normalizeText(a) === val)) {
+                    score++;
+                    fb.className = "text-xs font-semibold text-emerald-600";
+                    fb.textContent = "✓ Верно";
+                } else {
+                    fb.className = "text-xs font-semibold text-rose-600";
+                    fb.textContent = `✗ (${item.answers[0]})`;
+                }
+            });
+            SCORES["3.0B"].earned = score;
+            document.getElementById("score-3-0b").textContent = `${score}/${BRICK_VOCAB_CONTEXT.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetBrickVocabContext() {
+            BRICK_VOCAB_CONTEXT.forEach((_, idx) => {
+                document.getElementById(`bvc-input-${idx}`).value = "";
+                document.getElementById(`bvc-fb-${idx}`).textContent = "";
+            });
+            SCORES["3.0B"].earned = 0;
+            document.getElementById("score-3-0b").textContent = `0/${BRICK_VOCAB_CONTEXT.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkBrickVocabTrans() {
+            let score = 0;
+            BRICK_VOCAB_TRANS.forEach((item, idx) => {
+                const val = normalizeText(document.getElementById(`bvt-input-${idx}`).value);
+                const fb = document.getElementById(`bvt-fb-${idx}`);
+                fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800");
+                if (item.answers.some(a => normalizeText(a) === val)) {
+                    score++;
+                    fb.classList.add("bg-emerald-50", "text-emerald-800");
+                    fb.textContent = "✓ Верно! " + item.model;
+                } else {
+                    fb.classList.add("bg-rose-50", "text-rose-800");
+                    fb.textContent = "✗ Эталон: " + item.model;
+                }
+            });
+            SCORES["3.0C"].earned = score;
+            document.getElementById("score-3-0c").textContent = `${score}/${BRICK_VOCAB_TRANS.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetBrickVocabTrans() {
+            BRICK_VOCAB_TRANS.forEach((_, idx) => {
+                document.getElementById(`bvt-input-${idx}`).value = "";
+                document.getElementById(`bvt-fb-${idx}`).classList.add("hidden");
+            });
+            SCORES["3.0C"].earned = 0;
+            document.getElementById("score-3-0c").textContent = `0/${BRICK_VOCAB_TRANS.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkBrickDictation() {
+            let score = 0;
+            BRICK_DICTATION.forEach((item, idx) => {
+                const val = normalizeText(document.getElementById(`bd-input-${idx}`).value);
+                const fb = document.getElementById(`bd-fb-${idx}`);
+                if (item.answers.some(a => normalizeText(a) === val)) {
+                    score++;
+                    fb.className = "text-xs font-semibold text-emerald-600";
+                    fb.textContent = "✓ Верно";
+                } else {
+                    fb.className = "text-xs font-semibold text-rose-600";
+                    fb.textContent = `✗ (${item.answers[0]})`;
+                }
+            });
+            SCORES["3.1"].earned = score;
+            document.getElementById("score-3-1").textContent = `${score}/${BRICK_DICTATION.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetBrickDictation() {
+            BRICK_DICTATION.forEach((_, idx) => {
+                document.getElementById(`bd-input-${idx}`).value = "";
+                document.getElementById(`bd-fb-${idx}`).textContent = "";
+            });
+            SCORES["3.1"].earned = 0;
+            document.getElementById("score-3-1").textContent = `0/${BRICK_DICTATION.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkBrickComp() {
+            let score = 0;
+            BRICK_COMP_MC.forEach((item, idx) => {
+                const sel = document.querySelector(`input[name="bmc-${idx}"]:checked`);
+                const fb = document.getElementById(`bmc-fb-${idx}`);
+                fb.classList.remove("hidden");
+                if (sel && Number(sel.value) === item.answer) {
+                    score++;
+                    fb.className = "text-xs font-semibold text-emerald-600";
+                    fb.textContent = "✓ Верно";
+                } else {
+                    fb.className = "text-xs font-semibold text-rose-600";
+                    fb.textContent = `✗ Правильно: ${item.options[item.answer]}`;
+                }
+            });
+            SCORES["3.2"].earned = score;
+            document.getElementById("score-3-2").textContent = `${score}/${BRICK_COMP_MC.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetBrickComp() {
+            BRICK_COMP_MC.forEach((_, idx) => {
+                document.querySelectorAll(`input[name="bmc-${idx}"]`).forEach(r => r.checked = false);
+                document.getElementById(`bmc-fb-${idx}`).classList.add("hidden");
+            });
+            SCORES["3.2"].earned = 0;
+            document.getElementById("score-3-2").textContent = `0/${BRICK_COMP_MC.length}`;
+            updateGlobalDashboard();
+        }
+
+        // Audio 2 TTS & Check/Reset
+        function playAudio(id, rate) {
+            if (!("speechSynthesis" in window)) {
+                document.getElementById(`status-${id}`).textContent = "Синтез речи не поддерживается браузером (откройте скрипт ниже).";
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(AUDIO2_SCRIPT);
+            utterance.lang = "en-GB";
+            utterance.rate = rate;
+            const statusEl = document.getElementById(`status-${id}`);
+            utterance.onstart = () => statusEl.textContent = `Воспроизведение (${rate}x)...`;
+            utterance.onend = () => statusEl.textContent = "Завершено";
+            utterance.onerror = () => statusEl.textContent = "Ошибка озвучки (используйте скрипт)";
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function stopAudio() {
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+                document.getElementById("status-audio2").textContent = "Остановлено";
+            }
+        }
+
+        function checkAudio2TF() {
+            let score = 0;
+            AUDIO2_TF.forEach((item, idx) => {
+                const sel = document.querySelector(`input[name="a2-tf-${idx}"]:checked`);
+                const fb = document.getElementById(`a2-tf-fb-${idx}`);
+                fb.classList.remove("hidden");
+                if (sel && sel.value === item.answer) {
+                    score++;
+                    fb.className = "font-semibold text-emerald-600";
+                    fb.textContent = "✓ Верно";
+                } else {
+                    fb.className = "font-semibold text-rose-600";
+                    fb.textContent = `✗ ${item.answer}`;
+                }
+            });
+            SCORES["3.3A"].earned = score;
+            document.getElementById("score-3-3a").textContent = `${score}/${AUDIO2_TF.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetAudio2TF() {
+            AUDIO2_TF.forEach((_, idx) => {
+                document.querySelectorAll(`input[name="a2-tf-${idx}"]`).forEach(r => r.checked = false);
+                document.getElementById(`a2-tf-fb-${idx}`).classList.add("hidden");
+            });
+            SCORES["3.3A"].earned = 0;
+            document.getElementById("score-3-3a").textContent = `0/${AUDIO2_TF.length}`;
+            updateGlobalDashboard();
+        }
+
+        function checkAudio2Notes() {
+            let score = 0;
+            AUDIO2_NOTES.forEach((item, idx) => {
+                const val = normalizeText(document.getElementById(`a2-note-${idx}`).value);
+                const fb = document.getElementById(`a2-note-fb-${idx}`);
+                if (item.answers.some(a => normalizeText(a) === val)) {
+                    score++;
+                    fb.className = "font-bold text-emerald-600";
+                    fb.textContent = "✓";
+                } else {
+                    fb.className = "font-bold text-rose-600";
+                    fb.textContent = `✗ (${item.answers[0]})`;
+                }
+            });
+            SCORES["3.3B"].earned = score;
+            document.getElementById("score-3-3b").textContent = `${score}/${AUDIO2_NOTES.length}`;
+            updateGlobalDashboard();
+        }
+
+        function resetAudio2Notes() {
+            AUDIO2_NOTES.forEach((_, idx) => {
+                document.getElementById(`a2-note-${idx}`).value = "";
+                document.getElementById(`a2-note-fb-${idx}`).textContent = "";
+            });
+            SCORES["3.3B"].earned = 0;
+            document.getElementById("score-3-3b").textContent = `0/${AUDIO2_NOTES.length}`;
+            updateGlobalDashboard();
+        }
+
+        // Module 4 Writing Analyzer
+        function updateWordCount(id) {
+            const text = document.getElementById(`textarea-${id}`).value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            document.getElementById(`wc-${id}`).textContent = `${words} слов`;
+        }
+
+        function analyzeWriting(id) {
+            const text = document.getElementById(`textarea-${id}`).value.trim();
+            const fb = document.getElementById(`feedback-${id}`);
+            fb.classList.remove("hidden");
+            if (!text) {
+                fb.innerHTML = `<span class="text-rose-600 font-semibold">Введите текст перед проверкой.</span>`;
+                return;
+            }
+            const words = text.split(/\s+/).length;
+            const regex = id === "prod1"
+                ? /\b(am|is|are|isn't|aren't)\s+([a-z]+ed|built|bought|caught|chosen|dealt|drawn|driven|found|forbidden|frozen|grown|hidden|held|kept|laid|led|left|lent|made|paid|sought|sold|sent|set|shown|spoken|stolen|struck|taken|taught|torn|thrown|written)\b/gi
+                : /\b(was|were|wasn't|weren't)\s+([a-z]+ed|built|bought|caught|chosen|dealt|drawn|driven|found|forbidden|frozen|grown|hidden|held|kept|laid|led|left|lent|made|paid|sought|sold|sent|set|shown|spoken|stolen|struck|taken|taught|torn|thrown|written)\b/gi;
+            const matches = text.match(regex) || [];
+            fb.innerHTML = `
+                <div class="font-semibold text-slate-800">Результат анализа:</div>
+                <div>• Объём текста: <strong>${words} слов</strong> ${words >= 60 ? '<span class="text-emerald-600">(достаточный объём)</span>' : '<span class="text-amber-600">(желательно 70–100 слов)</span>'}</div>
+                <div>• Найдено целевых пассивных форм: <strong class="text-indigo-600">${matches.length}</strong> ${matches.length > 0 ? `(<code class="mono">${matches.join(", ")}</code>)` : ""}</div>
+            `;
+        }
+
+        function resetAllProgress() {
+            resetMultipleChoice();
+            resetGapFill();
+            resetTransform();
+            resetErrorCorrection();
+            resetTranslation();
+            resetReading1MC();
+            resetReading1Gap();
+            resetReading2TF();
+            resetReading2Gap();
+            resetBrickVocabDiscovery();
+            resetBrickVocabContext();
+            resetBrickVocabTrans();
+            resetBrickDictation();
+            resetBrickComp();
+            resetAudio2TF();
+            resetAudio2Notes();
+        }
+
+        // --- 6. INITIALIZATION & TIMER ---
+        window.addEventListener("DOMContentLoaded", () => {
+            renderAllExercises();
+            updateGlobalDashboard();
+            setInterval(() => {
+                secondsElapsed++;
+                const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+                const secs = String(secondsElapsed % 60).padStart(2, "0");
+                document.getElementById("study-timer").textContent = `${mins}:${secs}`;
+                const sumTime = document.getElementById("summary-time");
+                if (sumTime) sumTime.textContent = `${mins}:${secs}`;
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
