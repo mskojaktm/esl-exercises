@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sparking Magic: B2 ESL Lesson &amp; Grammar Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#0C1C18',
+              900: '#132A24',
+              800: '#1B3B33',
+              700: '#254E44',
+              100: '#E6EFEA',
+            },
+            parchment: {
+              50: '#FDFBF7',
+              100: '#FBF8F3',
+              200: '#F3ECE0',
+              300: '#E5DAC8',
+            },
+            gold: {
+              400: '#DFB658',
+              500: '#C89B3C',
+              600: '#A67C24',
+              100: '#F9F1DF',
+            },
+            cranberry: {
+              600: '#9E2A2B',
+              700: '#7E2021',
+              100: '#F9E8E8',
+            },
+            charcoal: '#1E2422',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #132A24;
+      color: #1E2422;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .fade-slide {
+      animation: fadeSlide 0.35s ease-out forwards;
+    }
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #132A24;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2E5A4F;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C89B3C;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500 selection:text-white">
+
+  <!-- Top Navigation & Progress Header -->
+  <header class="sticky top-0 z-40 bg-forest-950/95 backdrop-blur-md border-b border-forest-700/70 text-parchment-100 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand / Lesson Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gold-500/20 border border-gold-500/50 flex items-center justify-center text-gold-400 font-display text-xl font-bold">
+            ✦
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">B2 ESL Discussion &amp; Grammar</span>
+              <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full bg-forest-800 text-parchment-200 border border-forest-700">60–90 min</span>
+            </div>
+            <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-parchment-50 leading-tight">
+              Sparking Magic: Rituals, Gifting &amp; Zodiac Profiles
+            </h1>
+          </div>
+        </div>
+
+        <!-- Mode Quick Toggle -->
+        <div class="flex items-center gap-2 bg-forest-900 p-1 rounded-xl border border-forest-700">
+          <button id="btn-mode-slides" onclick="goToSlide(currentSlide === 4 ? 0 : currentSlide)"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+            <span>📖</span> <span>Presentation</span>
+          </button>
+          <button id="btn-mode-lab" onclick="goToSlide(4)"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+            <span>✍️</span> <span>Grammar Lab</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slide Stepper Pills -->
+      <nav aria-label="Lesson slides" class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button onclick="goToSlide(0)" data-nav="0" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+          1. Warm-Up &amp; Overview
+        </button>
+        <button onclick="goToSlide(1)" data-nav="1" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+          2. Tree History &amp; Vastu
+        </button>
+        <button onclick="goToSlide(2)" data-nav="2" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+          3. Kitchen, Planning &amp; Eco-Wrap
+        </button>
+        <button onclick="goToSlide(3)" data-nav="3" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+          4. 12 Zodiac Gift Explorer
+        </button>
+        <button onclick="goToSlide(4)" data-nav="4" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+          5. Interactive B2 Exercises
+        </button>
+      </nav>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-1 bg-forest-900">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-gold-500 via-gold-400 to-cranberry-600 transition-all duration-300" style="width: 20%;"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== SLIDE 1: TITLE & WARM-UP ==================== -->
+    <section id="slide-0" class="slide-panel fade-slide space-y-6">
+      <!-- Hero Card -->
+      <div class="bg-parchment-100 rounded-2xl p-6 sm:p-10 shadow-xl border border-parchment-300 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gold-500/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-100 border border-gold-500/30 text-gold-600 text-xs font-semibold tracking-wide uppercase mb-4">
+            <span>Based on Nadezhda Trubochkina’s Lecture</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-forest-900 leading-tight mb-4">
+            Sparking Magic: Wonders Under the Tree, Mindful Gifts &amp; Zodiac Rituals
+          </h2>
+          <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed mb-6">
+            Why do some presents become cherished keepsakes while others end up forgotten in a drawer? Today we explore the hidden history of New Year traditions, spatial harmony, mindful preparation, and tailored gift psychology for all 12 zodiac signs—while mastering advanced English structures for regrets, hypotheticals, and past timelines.
+          </p>
+
+          <!-- Target Grammar Badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-parchment-50 border border-parchment-300 rounded-xl p-3.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-cranberry-600 mb-1">Grammar Focus 1</div>
+              <div class="font-semibold text-forest-900 text-sm">Past Perfect</div>
+              <p class="text-xs text-charcoal/75 mt-1">Pre-holiday timelines, historical shifts &amp; last-minute shopping disasters.</p>
+            </div>
+            <div class="bg-parchment-50 border border-parchment-300 rounded-xl p-3.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-1">Grammar Focus 2</div>
+              <div class="font-semibold text-forest-900 text-sm">Conditionals (1st, 2nd, 3rd)</div>
+              <p class="text-xs text-charcoal/75 mt-1">Predicting reactions, stepping into another sign’s shoes &amp; past hindsight.</p>
+            </div>
+            <div class="bg-parchment-50 border border-parchment-300 rounded-xl p-3.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-forest-700 mb-1">Grammar Focus 3</div>
+              <div class="font-semibold text-forest-900 text-sm">I wish / If only</div>
+              <p class="text-xs text-charcoal/75 mt-1">Expressing gifting regrets, time-management wishes &amp; festive ideals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson Roadmap & Warm-Up Discussion -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Lesson Stages -->
+        <div class="lg:col-span-5 bg-forest-800/80 border border-forest-700 rounded-2xl p-6 text-parchment-100 space-y-4">
+          <h3 class="font-display text-2xl font-bold text-gold-400">Lesson Roadmap</h3>
+          <ol class="space-y-3 text-sm">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-gold-500 text-forest-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <div>
+                <strong class="text-parchment-50">Warm-Up (10 min):</strong> Your personal gifting habits and holiday preparation timeline.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-gold-500 text-forest-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div>
+                <strong class="text-parchment-50">Cultural Roots &amp; Vastu (15 min):</strong> How the New Year tree took root &amp; where it belongs in a home.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-gold-500 text-forest-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div>
+                <strong class="text-parchment-50">Kitchen &amp; Eco-Wrapping (15 min):</strong> Cooking with intention, planning a month ahead &amp; sustainable crafts.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-gold-500 text-forest-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <div>
+                <strong class="text-parchment-50">Zodiac Gift Debate (25 min):</strong> Analyzing all 12 signs—do the lecture’s archetypes match people you know?
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-gold-500 text-forest-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <div>
+                <strong class="text-parchment-50">Grammar &amp; Role-Play Lab (20 min):</strong> Interactive drills + “Zodiac Gift Doctor” challenge.
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Warm-up Discussion Prompts -->
+        <div class="lg:col-span-7 bg-parchment-100 border border-parchment-300 rounded-2xl p-6 shadow-lg space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-2xl font-bold text-forest-900">Warm-Up Discussion</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cranberry-100 text-cranberry-600">Pair / Group Speaking</span>
+          </div>
+          <p class="text-sm text-charcoal/80">
+            Discuss these questions with a partner. Pay attention to the highlighted B2 structures in your answers:
+          </p>
+
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-parchment-50 border border-parchment-300">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-cranberry-600 mb-1">Past Perfect</span>
+              <p class="text-sm sm:text-base font-medium text-forest-900">
+                1. “By the time December 25th arrived last year, <span class="underline decoration-gold-500 decoration-2">had you already bought</span> all your presents, or <span class="underline decoration-gold-500 decoration-2">had you left</span> everything until the final week?”
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-parchment-50 border border-parchment-300">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-600 mb-1">2nd Conditional</span>
+              <p class="text-sm sm:text-base font-medium text-forest-900">
+                2. “If you <span class="underline decoration-gold-500 decoration-2">could receive</span> a gift tailored strictly to your inner psychological needs rather than your wishlist, what <span class="underline decoration-gold-500 decoration-2">would it be</span>?”
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-parchment-50 border border-parchment-300">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-forest-700 mb-1">I wish / If only + Past Perfect</span>
+              <p class="text-sm sm:text-base font-medium text-forest-900">
+                3. “Think about a gift you once gave or received. Do you ever say to yourself: ‘<span class="underline decoration-gold-500 decoration-2">I wish I had thought</span> it through more carefully’?”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: CULTURAL ROOTS & VASTU ==================== -->
+    <section id="slide-1" class="slide-panel hidden fade-slide space-y-6">
+      <div class="bg-parchment-100 rounded-2xl p-6 sm:p-8 shadow-xl border border-parchment-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Part 1 • History &amp; Spatial Energy</span>
+          <span class="text-xs text-charcoal/60">Lecture Slides 3–11</span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest-900 mb-6">
+          “The Tree Isn’t Originally Russian”: Cultural Myths &amp; Vastu Placement
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Historical Timeline Column -->
+          <div class="bg-parchment-50 rounded-xl p-5 border border-parchment-300 space-y-4">
+            <h3 class="font-display text-2xl font-bold text-forest-900 flex items-center gap-2">
+              <span>🌲</span> Historical Evolution of a “Native” Custom
+            </h3>
+            <ul class="space-y-3 text-sm text-charcoal/90 leading-relaxed">
+              <li class="p-3 rounded-lg bg-white border border-parchment-200">
+                <strong class="text-forest-900">Ancient Eastern Slavs:</strong> Before Christian and European influences, the spruce was revered as a <em>sacred, protective ritual tree (оберег)</em> rather than an indoor holiday decoration.
+              </li>
+              <li class="p-3 rounded-lg bg-white border border-parchment-200">
+                <strong class="text-forest-900">December 20, 1699 (Peter the Great):</strong> The New Year was officially moved from <strong>September 1 to January 1</strong>, introducing evergreen branches as street and gate decorations.
+              </li>
+              <li class="p-3 rounded-lg bg-white border border-parchment-200">
+                <strong class="text-forest-900">1840s &amp; Hoffmann’s <em>The Nutcracker</em>:</strong> Indoor decorated trees entered aristocratic homes as a “charming German novelty” (<em>«милая немецкая затея»</em>). By the 1840s, the Yuletide season felt incomplete without one.
+              </li>
+              <li class="p-3 rounded-lg bg-gold-100/70 border border-gold-500/30">
+                <strong class="text-forest-900">Vasily Rozanov (Philosopher, 1906):</strong> Observed that the Christmas tree had taken root so firmly in society that <em>“it wouldn’t occur to anyone that it isn’t Russian.”</em>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Vastu Placement Column -->
+          <div class="bg-parchment-50 rounded-xl p-5 border border-parchment-300 space-y-4">
+            <h3 class="font-display text-2xl font-bold text-forest-900 flex items-center gap-2">
+              <span>🧭</span> Vastu &amp; Saturn’s Pyramid Geometry
+            </h3>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              According to the lecture’s Vastu principles, a spruce carries <strong>Saturn’s energy</strong> and acts like a <strong>cone or pyramid</strong> that cuts off stagnant or draining energy:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-forest-100 border border-forest-700/20">
+                <div class="font-bold text-forest-900 mb-1">✅ Outflow Zones (Ideal)</div>
+                <p class="text-xs text-charcoal/85 leading-relaxed">
+                  <strong>South, South-West, West &amp; South-East:</strong> The tree’s pyramid shape neutralizes energy outflow in these sectors.
+                </p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-300">
+                <div class="font-bold text-slate-900 mb-1">✨ North-West Sector</div>
+                <p class="text-xs text-charcoal/85 leading-relaxed">
+                  Best suited for an <strong>artificial silver tree</strong>, harmonizing with the air/movement element of this zone.
+                </p>
+              </div>
+              <div class="sm:col-span-2 p-3.5 rounded-xl bg-cranberry-100/80 border border-cranberry-600/25">
+                <div class="font-bold text-cranberry-700 mb-1">⚠️ Inflow Zones (Avoid Placing a Tree)</div>
+                <p class="text-xs text-charcoal/85 leading-relaxed">
+                  <strong>North, North-East &amp; East:</strong> Heavy Saturnian/pyramid energy is discouraged here so light and prosperity can flow freely. Use lightweight garlands or ornaments instead!
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Quick Check -->
+            <div class="p-4 rounded-xl bg-white border border-parchment-300">
+              <div class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-2">Quick Concept Check</div>
+              <p class="text-xs sm:text-sm font-medium text-forest-900 mb-2.5">
+                Your friend wants to put a massive green spruce in the <strong>North-East</strong> corner of their living room. What does the lecture advise?
+              </p>
+              <div class="flex flex-wrap gap-2" id="vastu-quiz">
+                <button onclick="checkVastu(this, false)" class="px-3 py-1.5 text-xs rounded-lg border border-parchment-300 hover:bg-parchment-200 transition">
+                  Great! It blocks negative outflow.
+                </button>
+                <button onclick="checkVastu(this, true)" class="px-3 py-1.5 text-xs rounded-lg border border-parchment-300 hover:bg-parchment-200 transition">
+                  Avoid a tree there; use festive decor instead.
+                </button>
+                <button onclick="checkVastu(this, false)" class="px-3 py-1.5 text-xs rounded-lg border border-parchment-300 hover:bg-parchment-200 transition">
+                  Only if it is an artificial silver tree.
+                </button>
+              </div>
+              <p id="vastu-feedback" class="text-xs mt-2 font-medium hidden"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discussion Box -->
+        <div class="mt-6 bg-forest-900 text-parchment-100 rounded-xl p-5 sm:p-6">
+          <h4 class="font-display text-xl sm:text-2xl font-bold text-gold-400 mb-3">
+            💬 B2 Discussion Prompts: Traditions &amp; Space
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="p-3.5 rounded-lg bg-forest-800/90 border border-forest-700">
+              <span class="text-[11px] font-bold uppercase text-gold-400">Past Perfect</span>
+              <p class="mt-1 text-parchment-100">
+                Before reading this slide, <strong>had you ever questioned</strong> where your family’s holiday traditions originally came from?
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-forest-800/90 border border-forest-700">
+              <span class="text-[11px] font-bold uppercase text-gold-400">3rd Conditional</span>
+              <p class="mt-1 text-parchment-100">
+                If Peter the Great <strong>hadn’t moved</strong> New Year to January 1 in 1699, how differently <strong>would</strong> winter holidays <strong>have developed</strong>?
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-forest-800/90 border border-forest-700">
+              <span class="text-[11px] font-bold uppercase text-gold-400">2nd Conditional</span>
+              <p class="mt-1 text-parchment-100">
+                If you <strong>arranged</strong> your home strictly according to Vastu sectors this winter, where <strong>would</strong> your tree end up?
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: KITCHEN, PLANNING & ECO-WRAP ==================== -->
+    <section id="slide-2" class="slide-panel hidden fade-slide space-y-6">
+      <div class="bg-parchment-100 rounded-2xl p-6 sm:p-8 shadow-xl border border-parchment-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Part 2 • Intentional Rituals &amp; Craft</span>
+          <span class="text-xs text-charcoal/60">Lecture Slides 12–17 &amp; 54–57</span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest-900 mb-6">
+          Kitchen Alchemy, Advance Gift Planning &amp; Sustainable Wrapping
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Kitchen Alchemy -->
+          <div class="bg-parchment-50 rounded-xl p-5 border border-parchment-300 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-cranberry-100 text-cranberry-600 flex items-center justify-center text-xl mb-3">🥧</div>
+              <h3 class="font-display text-2xl font-bold text-forest-900 mb-2">1. Magic in the Kitchen</h3>
+              <p class="text-sm text-charcoal/85 leading-relaxed mb-3">
+                In the lecture, cooking is framed as an act of service and intention—<em>“kneading dough and stirring the pot in clean clothes, a good mood, and with positive wishes”</em> to infuse food with health and prosperity.
+              </p>
+              <ul class="text-xs text-charcoal/80 space-y-1.5 border-t border-parchment-300 pt-3">
+                <li><strong>Mars rules the kitchen:</strong> South-East is the ideal sector; North-West brings gentle care; North-East calls for vegetarian dishes; South-West is the most challenging.</li>
+                <li><strong>Focus:</strong> Ideally, the host prepares festive dishes alone without chaotic interruptions so the energy stays clear.</li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-lg bg-white border border-parchment-200 text-xs text-forest-900 italic">
+              “When you stir the pot, you are stirring your intentions for the year ahead.”
+            </div>
+          </div>
+
+          <!-- Card 2: Overcoming Gifting Excuses -->
+          <div class="bg-parchment-50 rounded-xl p-5 border border-parchment-300 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center text-xl mb-3">📝</div>
+              <h3 class="font-display text-2xl font-bold text-forest-900 mb-2">2. Mindful Gift Planning</h3>
+              <p class="text-sm text-charcoal/85 leading-relaxed mb-3">
+                Most people stall because of four classic excuses: <em>“They already have everything,” “I have no time,” “What if they hate it?”</em> or <em>“I’m short on money.”</em>
+              </p>
+              <div class="text-xs text-charcoal/85 space-y-2 border-t border-parchment-300 pt-3">
+                <p><strong>The 1-Month Rule:</strong> Start planning at least a full month before New Year’s Eve.</p>
+                <p><strong>The Intention Exercise:</strong> Write down the recipient’s name, their best qualities, what they genuinely love, how you feel about them, and how they will react—then place the note in your home’s <strong>North-West sector</strong>.</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-lg bg-white border border-parchment-200 text-xs text-forest-900 italic">
+              Clarity eliminates last-minute panic buying.
+            </div>
+          </div>
+
+          <!-- Card 3: Eco-Friendly Packaging -->
+          <div class="bg-parchment-50 rounded-xl p-5 border border-parchment-300 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-forest-100 text-forest-800 flex items-center justify-center text-xl mb-3">🍊</div>
+              <h3 class="font-display text-2xl font-bold text-forest-900 mb-2">3. Tactile Eco-Wrapping</h3>
+              <p class="text-sm text-charcoal/85 leading-relaxed mb-3">
+                Instead of glossy plastic waste, the lecture showcases warm, handmade packaging using simple, nostalgic textures that make the box itself a keepsake:
+              </p>
+              <ul class="text-xs text-charcoal/80 space-y-1.5 border-t border-parchment-300 pt-3">
+                <li><strong>Button Art:</strong> Vintage buttons arranged as Christmas trees, snowmen, or tiny stars on kraft envelopes.</li>
+                <li><strong>Natural Aromatics:</strong> Dried orange slices, cinnamon sticks, star anise, and forest pine cones tied with jute twine.</li>
+                <li><strong>Reusable Pouches:</strong> Linen and burlap drawstring bags with tiny charms.</li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-lg bg-white border border-parchment-200 text-xs text-forest-900 italic">
+              Thoughtful wrapping signals emotional presence before the box is even opened.
+            </div>
+          </div>
+        </div>
+
+        <!-- Discussion Box -->
+        <div class="mt-6 bg-forest-900 text-parchment-100 rounded-xl p-5 sm:p-6">
+          <h4 class="font-display text-xl sm:text-2xl font-bold text-gold-400 mb-3">
+            💬 B2 Discussion Prompts: Wishes, Regrets &amp; Counterfactuals
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="p-3.5 rounded-lg bg-forest-800/90 border border-forest-700">
+              <span class="text-[11px] font-bold uppercase text-gold-400">I wish / If only + Past Simple</span>
+              <p class="mt-1 text-parchment-100">
+                Complete the thought: <em>“<strong>I wish I had</strong> more time during December to...”</em> or <em>“<strong>If only</strong> gift shopping <strong>didn’t feel</strong> so...”</em>
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-forest-800/90 border border-forest-700">
+              <span class="text-[11px] font-bold uppercase text-gold-400">I wish + would</span>
+              <p class="mt-1 text-parchment-100">
+                What holiday habits annoy you? Use <strong>I wish people would / wouldn’t...</strong> (e.g., leaving shopping until December 31st or buying plastic trinkets).
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-forest-800/90 border border-forest-700">
+              <span class="text-[11px] font-bold uppercase text-gold-400">3rd Conditional</span>
+              <p class="mt-1 text-parchment-100">
+                If you <strong>had written</strong> a profile of your closest friend a month ago, what different present <strong>would you have chosen</strong>?
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: ZODIAC GIFT EXPLORER ==================== -->
+    <section id="slide-3" class="slide-panel hidden fade-slide space-y-6">
+      <div class="bg-parchment-100 rounded-2xl p-6 sm:p-8 shadow-xl border border-parchment-300">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Part 3 • Astrological Gift Psychology</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest-900">
+              12 Zodiac Signs &amp; Their Ideal New Year Gifts
+            </h2>
+          </div>
+          <!-- Element Filter Buttons -->
+          <div class="flex flex-wrap gap-1.5" id="element-filters">
+            <button onclick="filterZodiac('all')" data-filter="all" class="z-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-900 text-parchment-50 transition">All (12)</button>
+            <button onclick="filterZodiac('Fire')" data-filter="Fire" class="z-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-200 text-charcoal hover:bg-parchment-300 transition">🔥 Fire</button>
+            <button onclick="filterZodiac('Earth')" data-filter="Earth" class="z-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-200 text-charcoal hover:bg-parchment-300 transition">🌿 Earth</button>
+            <button onclick="filterZodiac('Air')" data-filter="Air" class="z-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-200 text-charcoal hover:bg-parchment-300 transition">💨 Air</button>
+            <button onclick="filterZodiac('Water')" data-filter="Water" class="z-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-200 text-charcoal hover:bg-parchment-300 transition">🌊 Water</button>
+          </div>
+        </div>
+
+        <p class="text-sm text-charcoal/80 mb-6">
+          Click any sign below to inspect Nadezhda Trubochkina’s psychological profile, curated gift tiers, and a tailored B2 speaking prompt. Debate in pairs: <em>How accurate is this for the people in your life?</em>
+        </p>
+
+        <!-- Master-Detail Layout for Zodiac Explorer -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: 12 Sign Grid -->
+          <div id="zodiac-grid" class="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5 self-start">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Right: Detailed Sign Inspector -->
+          <div id="zodiac-detail" class="lg:col-span-7 bg-parchment-50 rounded-2xl p-6 border border-parchment-300 shadow-inner">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: INTERACTIVE B2 GRAMMAR LAB ==================== -->
+    <section id="slide-4" class="slide-panel hidden fade-slide space-y-6">
+      <div class="bg-parchment-100 rounded-2xl p-6 sm:p-8 shadow-xl border border-parchment-300">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-cranberry-600">Interactive Practice &amp; Speaking</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest-900">
+              B2 Grammar &amp; Role-Play Lab
+            </h2>
+          </div>
+          <div id="overall-score-badge" class="px-3.5 py-1.5 rounded-xl bg-forest-900 text-gold-400 text-xs font-semibold">
+            Select an exercise tab below
+          </div>
+        </div>
+
+        <!-- Exercise Sub-Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-parchment-300 pb-4 mb-6">
+          <button onclick="switchExercise(0)" data-ex-tab="0" class="ex-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            1. Past Perfect (Gift Disasters)
+          </button>
+          <button onclick="switchExercise(1)" data-ex-tab="1" class="ex-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            2. Conditionals (Zodiac Match)
+          </button>
+          <button onclick="switchExercise(2)" data-ex-tab="2" class="ex-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            3. I wish / If only (Dilemmas)
+          </button>
+          <button onclick="switchExercise(3)" data-ex-tab="3" class="ex-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            4. 🩺 Role-Play: Zodiac Gift Doctor
+          </button>
+        </div>
+
+        <!-- EXERCISE 1: PAST PERFECT -->
+        <div id="ex-panel-0" class="ex-panel space-y-5">
+          <div class="bg-parchment-50 p-4 rounded-xl border border-parchment-300">
+            <h3 class="font-display text-2xl font-bold text-forest-900">Exercise 1: Last-Minute Gift Disasters &amp; Hidden History</h3>
+            <p class="text-sm text-charcoal/80 mt-1">
+              Choose the correct verb form (<strong>Past Perfect</strong> vs. <strong>Past Simple</strong>) to complete each story based on the lecture. Remember: <em>Past Perfect</em> shows the action that happened earlier.
+            </p>
+          </div>
+          <div id="ex1-items" class="space-y-3"></div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="checkEx1()" class="px-5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-parchment-50 text-sm font-semibold shadow transition">
+              Check Answers
+            </button>
+            <button onclick="resetEx1()" class="px-4 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-charcoal text-sm font-medium transition">
+              Reset
+            </button>
+            <span id="ex1-result" class="text-sm font-semibold"></span>
+          </div>
+        </div>
+
+        <!-- EXERCISE 2: CONDITIONALS -->
+        <div id="ex-panel-1" class="ex-panel hidden space-y-5">
+          <div class="bg-parchment-50 p-4 rounded-xl border border-parchment-300">
+            <h3 class="font-display text-2xl font-bold text-forest-900">Exercise 2: Zodiac Gift Matchmaker (1st, 2nd &amp; 3rd Conditionals)</h3>
+            <p class="text-sm text-charcoal/80 mt-1">
+              Select the grammatically accurate clause that matches both the <strong>Conditional type</strong> and the <strong>zodiac psychology</strong> from Nadezhda Trubochkina’s lecture.
+            </p>
+          </div>
+          <div id="ex2-items" class="space-y-3"></div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="checkEx2()" class="px-5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-parchment-50 text-sm font-semibold shadow transition">
+              Check Answers
+            </button>
+            <button onclick="resetEx2()" class="px-4 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-charcoal text-sm font-medium transition">
+              Reset
+            </button>
+            <span id="ex2-result" class="text-sm font-semibold"></span>
+          </div>
+        </div>
+
+        <!-- EXERCISE 3: I WISH / IF ONLY -->
+        <div id="ex-panel-2" class="ex-panel hidden space-y-5">
+          <div class="bg-parchment-50 p-4 rounded-xl border border-parchment-300">
+            <h3 class="font-display text-2xl font-bold text-forest-900">Exercise 3: Holiday Regrets &amp; Wishes (<em>I wish / If only</em>)</h3>
+            <p class="text-sm text-charcoal/80 mt-1">
+              Rewrite the second sentence using <strong>I wish</strong> or <strong>If only</strong> + the correct verb form (<strong>Past Simple</strong> for present wishes, <strong>Past Perfect</strong> for past regrets, or <strong>would</strong> for irritating habits). Type your answer or click <em>Show Model Answer</em> to compare.
+            </p>
+          </div>
+          <div id="ex3-items" class="space-y-4"></div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="checkEx3()" class="px-5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-parchment-50 text-sm font-semibold shadow transition">
+              Check Typed Answers
+            </button>
+            <button onclick="revealAllEx3()" class="px-4 py-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-forest-900 border border-gold-500/40 text-sm font-semibold transition">
+              Show All Model Answers
+            </button>
+            <button onclick="resetEx3()" class="px-4 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-charcoal text-sm font-medium transition">
+              Reset
+            </button>
+            <span id="ex3-result" class="text-sm font-semibold"></span>
+          </div>
+        </div>
+
+        <!-- EXERCISE 4: ROLE-PLAY GENERATOR -->
+        <div id="ex-panel-3" class="ex-panel hidden space-y-5">
+          <div class="bg-parchment-50 p-5 rounded-xl border border-parchment-300 flex flex-wrap items-center justify-between gap-4">
+            <div class="max-w-2xl">
+              <h3 class="font-display text-2xl font-bold text-forest-900">Speaking Challenge: “Zodiac Gift Doctor”</h3>
+              <p class="text-sm text-charcoal/80 mt-1">
+                Draw a tricky gifting case! In pairs or small groups, take <strong>2 minutes</strong> to diagnose what went wrong and prescribe the ideal gift using all three target structures.
+              </p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button onclick="drawDoctorCase()" class="px-5 py-3 rounded-xl bg-cranberry-600 hover:bg-cranberry-700 text-white text-sm font-semibold shadow-md transition flex items-center gap-2">
+                <span>🎲</span> <span>Draw a Patient Case</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Case Card -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-parchment-300 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <span id="case-badge" class="px-3 py-1 rounded-full bg-gold-100 text-gold-600 text-xs font-bold uppercase tracking-wider">Case #1 of 6</span>
+                <span id="case-sign-tag" class="px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-semibold">Capricorn</span>
+              </div>
+              <h4 id="case-title" class="font-display text-2xl font-bold text-forest-900">
+                The “I Don’t Need Anything” Workaholic
+              </h4>
+              <p id="case-description" class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+                Your Capricorn colleague insisted all month that they didn’t want any presents. You panicked on December 30th and bought them a decorative porcelain figurine. When they opened it, they smiled politely and put it in a drawer—meanwhile, they spent the whole New Year break renovating their summer cottage (dacha).
+              </p>
+
+              <!-- Mandatory Grammar Prompts -->
+              <div class="bg-parchment-50 rounded-xl p-4 border border-parchment-300 space-y-2.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-forest-800">Mandatory Doctor’s Checklist (Speak using all 3):</div>
+                <div class="text-xs sm:text-sm text-charcoal space-y-1.5">
+                  <p>1. <strong class="text-cranberry-600">Past Perfect:</strong> <em>“By the time you bought the figurine, your colleague had already...”</em></p>
+                  <p>2. <strong class="text-gold-600">2nd or 3rd Conditional:</strong> <em>“If you had checked their zodiac profile / If I were you, I would...”</em></p>
+                  <p>3. <strong class="text-forest-800">I wish / If only:</strong> <em>“I wish Capricorns wouldn’t... / If only you had bought...”</em></p>
+                </div>
+              </div>
+
+              <!-- Reveal Sample Answer -->
+              <div class="pt-1">
+                <button onclick="toggleSamplePrescription()" id="btn-prescription" class="text-xs font-semibold text-gold-600 hover:text-gold-500 underline">
+                  Reveal Sample Doctor’s Prescription
+                </button>
+                <div id="case-prescription" class="hidden mt-3 p-4 rounded-xl bg-forest-100/70 border border-forest-700/20 text-xs sm:text-sm text-forest-900 space-y-1.5">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 2-Minute Speaking Timer -->
+            <div class="lg:col-span-5 bg-forest-900 text-parchment-100 rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Discussion Timer</span>
+              <div id="timer-display" class="font-display text-6xl font-bold text-parchment-50 tracking-wider">
+                02:00
+              </div>
+              <p class="text-xs text-parchment-200 max-w-xs">
+                Use 60 seconds to analyze what went wrong and 60 seconds to pitch a gift from the lecture’s recommendations.
+              </p>
+              <div class="flex items-center gap-2.5 pt-2">
+                <button onclick="startTimer()" id="btn-timer-start" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 text-xs font-bold transition">
+                  ▶ Start 2:00
+                </button>
+                <button onclick="pauseTimer()" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 text-parchment-100 text-xs font-semibold border border-forest-700 transition">
+                  ⏸ Pause
+                </button>
+                <button onclick="resetTimer()" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 text-parchment-100 text-xs font-semibold border border-forest-700 transition">
+                  ↺ Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Slide Controls -->
+  <footer class="bg-forest-950 border-t border-forest-800 text-parchment-200 py-3.5 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <button id="btn-prev" onclick="prevSlide()" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold text-parchment-50 transition flex items-center gap-1.5">
+        <span>←</span> <span>Previous</span>
+      </button>
+
+      <div class="text-xs text-parchment-200/80 text-center">
+        Slide <span id="slide-counter" class="font-bold text-gold-400">1</span> of 5 • Use <kbd class="px-1.5 py-0.5 rounded bg-forest-800 border border-forest-700 text-[10px]">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-forest-800 border border-forest-700 text-[10px]">→</kbd> keys to navigate
+      </div>
+
+      <button id="btn-next" onclick="nextSlide()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-bold text-forest-950 transition flex items-center gap-1.5">
+        <span>Next</span> <span>→</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
+  <script>
+    // ---------- 1. ZODIAC DATA (ALL 12 SIGNS FROM LECTURE) ----------
+    const zodiacData = [
+      {
+        id: 'aries',
+        name: 'Aries',
+        symbol: '♈',
+        element: 'Fire',
+        dates: 'Mar 21 – Apr 19',
+        keyRule: 'Water slows down fiery Aries; Cancer rules their 4th house of home & family.',
+        psychology: 'Interaction with water is deeply restorative for Aries—in the bathroom, they finally slow down and recharge. With Cancer ruling their 4th house, Aries experiences true happiness through family gatherings, hosting guests, "nesting," and creating warm domestic accents.',
+        gifts: [
+          'Plush Egyptian cotton bath towel (600 g/m²) for tactile post-shower comfort',
+          'Child’s "Home Spa Day" set (soft cotton towel, robe & cute hooded cap)',
+          'Cozy home aroma diffuser (lavender, vanilla & cedar) for the family living room',
+          'Linen tablecloth hosting set with napkins & rings for welcoming guests',
+          'Luxury monogrammed 100% cotton bathrobe (~12,900 ₽ tier)'
+        ],
+        prompt: 'If an Aries friend invited you over for New Year’s Eve, what would make them happiest as a host—and what would happen if you gave them something noisy instead of relaxing?'
+      },
+      {
+        id: 'taurus',
+        name: 'Taurus',
+        symbol: '♉',
+        element: 'Earth',
+        dates: 'Apr 20 – May 20',
+        keyRule: 'Loves reserves, aesthetics & brand-new luxury; 5th house links joy to children.',
+        psychology: 'Taurus values plentiful reserves, exclusivity, and sensory beauty. They strongly dislike anything second-hand or pre-owned—new, long-lasting items energize them. Because the 5th house symbolizes children’s rooms for Taurus, gifting something wonderful to their child delights a Taurus parent just as much!',
+        gifts: [
+          'Expensive cold-pressed extra virgin olive oil in an aesthetic designer bottle',
+          'Compact electric mini-fridge for keeping festive delicacies at the ideal temperature',
+          'Fine bone china tea & dinnerware set with subtle gold trim',
+          'Velvet ergonomic armchair for a comfortable creative corner',
+          'Wacom Cintiq 16 graphics tablet—or a deluxe wooden art case for their child'
+        ],
+        prompt: 'Suppose someone had unknowingly bought a vintage second-hand item for a Taurus. How would the Taurus have reacted, and what do you wish people knew before shopping for Earth signs?'
+      },
+      {
+        id: 'gemini',
+        name: 'Gemini',
+        symbol: '♊',
+        element: 'Air',
+        dates: 'May 21 – Jun 20',
+        keyRule: 'Thrives on order, systems, reading, and fresh, clean air.',
+        psychology: 'Despite their lively curiosity, Geminis are deeply nourished by structure, categorization, and putting everything in its proper place (Virgo rules their 4th house of home). Books feed their intellect, and fresh air is essential—regular ventilation or clean air technology keeps them sharp.',
+        gifts: [
+          'Structured planner or sketchbook with colorful markers, washi tape, stamps & stickers',
+          'Thought-provoking books or an E-Ink e-reader with adjustable warm/cool backlight',
+          'Adjustable color-temperature desk lamp (3000–5000K) for reading vs. deep focus',
+          'Modular wardrobe organizers, dividers & labeled storage boxes',
+          'Compact HEPA air purifier with an air-quality indicator'
+        ],
+        prompt: 'If you lived with a Gemini, how would you organize shared spaces—and would you wish they were less obsessed with lists, or more?'
+      },
+      {
+        id: 'cancer',
+        name: 'Cancer',
+        symbol: '♋',
+        element: 'Water',
+        dates: 'Jun 21 – Jul 22',
+        keyRule: 'Aromatic home sanctuary, fresh baking, creative corner & "gifts for two."',
+        psychology: 'A Cancer’s home must smell of natural essential oils, incense, fresh baking, and genuine care for family members. Their ultimate power spot at home is an intimate sanctuary for two where couples can connect, alongside a dedicated nook for creative expression.',
+        gifts: [
+          'Rattan reed diffuser with natural essential oils (lavender, vanilla, citrus)',
+          'Whisper-quiet air humidifier with night mode and aromatherapy function',
+          'Home bakery kit (silicone mat, pastry bag, baking molds & recipe book)',
+          'Paired "His & Hers" gift box for a couple to enjoy together',
+          'Hanging cocoon chair with a soft alpaca throw blanket for quiet retreat'
+        ],
+        prompt: 'If you hadn’t realized how sensitive Cancer is to home scents and atmosphere, what typical gift might you have mistakenly chosen?'
+      },
+      {
+        id: 'leo',
+        name: 'Leo',
+        symbol: '♌',
+        element: 'Fire',
+        dates: 'Jul 23 – Aug 22',
+        keyRule: 'The bedroom is their private royal sanctuary; loves mystery & hidden safes.',
+        psychology: 'While public-facing by day, Leo’s bedroom is a sacred space of solitude and mystery where they can finally drop all social masks and simply be themselves. Leos also love secrets and private treasures—the lecture jokingly notes you must "splurge" on a Leo!',
+        gifts: [
+          'Premium high-thread-count sateen bedding (300 TC) in deep nocturnal shades (emerald, burgundy, graphite)',
+          'Stylish concealed wall safe or electronic safe for private valuables (or a treasure-chest safe for a child)',
+          'Art Deco bedside lamp with warm dimmable lighting',
+          'Statement velvet or faux-leather lounge chair ("a personal throne") for reading and dreaming'
+        ],
+        prompt: 'If you were buying for a Leo on a tight budget, how would you satisfy their love for luxury and mystery without breaking the bank?'
+      },
+      {
+        id: 'virgo',
+        name: 'Virgo',
+        symbol: '♍',
+        element: 'Earth',
+        dates: 'Aug 23 – Sep 22',
+        keyRule: 'Inspired by hands-on space transformation, textiles, and curated collections.',
+        psychology: 'Virgo is energized by anything they have personally shaped or improved. Rearranging furniture, swapping curtains, matching color accents, and organizing collections (minerals, coins, certificates, botanicals) are deeply emotionally fulfilling activities for Virgo.',
+        gifts: [
+          'Handcrafted wooden desktop organizer or tiered wooden serving platters',
+          'Set of contrasting textured decorative throw pillows to refresh the sofa',
+          'LED-lit display cube for showcasing a personal mini-collection',
+          'Desktop tray organizer for diplomas, cards & meaningful notes (or a herbarium kit for kids)',
+          'Motorized Roman blinds with remote control to transform window lighting'
+        ],
+        prompt: 'Imagine you gave a Virgo a chaotic pile of mismatched decor. What would they have done with it before the evening was over?'
+      },
+      {
+        id: 'libra',
+        name: 'Libra',
+        symbol: '♎',
+        element: 'Air',
+        dates: 'Sep 23 – Oct 22',
+        keyRule: 'Treasures emotional heirlooms, order, and a "Dark Academia" home study.',
+        psychology: 'Libra values restraint, cleanliness, and emotionally resonant objects—especially heirlooms or items that evoke close relationships. Ideally, a Libra has a dedicated home study styled in classic, solid Saturnian "Dark Academia" aesthetics.',
+        gifts: [
+          'Heirloom-style linen photo album or custom photobook chronicling the past year',
+          'Brass & dark-wood desk lamp in classic Dark Academia style',
+          'Miniature retro desk cabinet with brass hardware for stationery',
+          'Hardcover art or architecture monograph worthy of becoming a family keepsake',
+          'Vintage silver or Art Deco brooch/pendant with a sense of history'
+        ],
+        prompt: 'If only more people gave personalized photobooks instead of generic souvenirs! Do you agree with the lecture that Libra values memory-laden gifts most?'
+      },
+      {
+        id: 'scorpio',
+        name: 'Scorpio',
+        symbol: '♏',
+        element: 'Water',
+        dates: 'Oct 23 – Nov 21',
+        keyRule: 'Trend-savvy visual connoisseur ("насмотренность") balancing bold accents & minimalism.',
+        psychology: 'Scorpios are keen observers who draw inspiration from exhibitions, design magazines, and stylish friends. Interestingly, they combine a love for sleek minimalism with bold, expressive "dopamine decor" pieces and enjoy psychological strategy games.',
+        gifts: [
+          'Heavy, glossy coffee-table book on fashion icons or contemporary design',
+          'Sculptural designer vase for a vibrant "dopamine interior" accent',
+          'Psychological or strategic board games (e.g., Codenames, Dixit, Evolution)',
+          'Minimalist glass terrarium kit (or a "family time capsule" box for a child)',
+          'Sleek smart home weather station monitoring indoor air and microclimate'
+        ],
+        prompt: 'If you had to choose between a minimalist gadget and a bold piece of "dopamine decor" for a Scorpio, which would you pick and why?'
+      },
+      {
+        id: 'sagittarius',
+        name: 'Sagittarius',
+        symbol: '♐',
+        element: 'Fire',
+        dates: 'Nov 22 – Dec 21',
+        keyRule: 'Loves living greenery, uplifting energy, and flexible "transformer" spaces.',
+        psychology: 'Sagittarius brings harmonious, uplifting energy home by cultivating indoor plants and improving how rooms function. They excel at zoning open spaces with textiles and love versatile, multi-functional furniture that keeps a home airy and adaptable.',
+        gifts: [
+          'Lush potted houseplant, ikebana arrangement, or cohesive set of ceramic planters',
+          'Windowsill micro-herb garden kit (for adults or budding young gardeners)',
+          'Multi-functional transformable throw/poncho in calming natural tones',
+          'Lightweight no-drill textile room dividers for instant space zoning',
+          'Folding multi-purpose console table ("transformer home" concept)'
+        ],
+        prompt: 'If your apartment were a "transformer home" like a Sagittarius’s ideal space, how would you redesign your living room?'
+      },
+      {
+        id: 'capricorn',
+        name: 'Capricorn',
+        symbol: '♑',
+        element: 'Earth',
+        dates: 'Dec 22 – Jan 19',
+        keyRule: 'Boundless physical drive channeled into sport, endless renovation, or the dacha.',
+        psychology: 'Capricorn possesses immense physical stamina that must be channeled into purposeful movement—otherwise it turns into restlessness. When one home renovation ends, Capricorn starts another! As the lecture jokes: "They bought a dacha to relax, only to end up working nonstop."',
+        gifts: [
+          'Home fitness gear: dumbbells, resistance bands, yoga mat & insulated water bottle',
+          '8–12 session pass for functional training, CrossFit, or martial arts',
+          'Precision multi-tool & hardware organizer for constant home/dacha DIY projects',
+          'Gift voucher for garden landscaping tools or a landscape design masterclass',
+          'Compact folding pull-up/dip station or entry-level exercise bike'
+        ],
+        prompt: 'I wish Capricorns would allow themselves to truly rest on holidays! Have you ever met someone who turns every vacation into a construction project?'
+      },
+      {
+        id: 'aquarius',
+        name: 'Aquarius',
+        symbol: '♒',
+        element: 'Air',
+        dates: 'Jan 20 – Feb 18',
+        keyRule: 'Sweet tooth, well-stocked pantry, bright rooms, hands-on craft & solid foundations.',
+        psychology: 'Aquarians are secret sweet-tooths who feel secure when household staples are neatly stocked and rooms are filled with bright, warm light. At the same time, creative workshops inspire them, and Saturn’s influence makes them appreciate solid, heirloom-quality furniture.',
+        gifts: [
+          'Artisanal healthy sweets hamper: raw honey, nuts, dried fruit & handmade chocolate',
+          'Creative workshop voucher (pottery/ceramics, calligraphy, floristry, or candle-making)',
+          'Matching airtight glass pantry containers for grains & dry goods',
+          'Dimmable warm-light lamp to brighten dim corners',
+          'Voucher toward solid-wood family furniture built "to last for centuries"'
+        ],
+        prompt: 'If someone had gifted you a pottery or calligraphy workshop instead of a physical object last New Year, how would you have felt?'
+      },
+      {
+        id: 'pisces',
+        name: 'Pisces',
+        symbol: '♓',
+        element: 'Water',
+        dates: 'Feb 19 – Mar 20',
+        keyRule: 'Family bonding, comfort, service & staying grounded out of "rose-tinted glasses."',
+        psychology: 'Ruled by Jupiter (associated with the North-East sector), Pisces is a sign of empathy, teaching, and service that needs physical comfort. However, the lecture warns that escaping into "rose-tinted illusions" destabilizes their energy—so gifts that blend imagination with grounding are best.',
+        gifts: [
+          'Compact home cinema projector for family holiday movies & nostalgic home videos',
+          'Countryside spa hotel day pass with panoramic nature views to slow down consciously',
+          'North-East "harmony corner" tabletop set (candle, water bowl, stones & incense)',
+          'Mindfulness & grounding kit: meditation cushion, self-reflection journal & emotion guide',
+          'Beginner telescope or high-grade binoculars + observatory tour (connecting dreams with science)'
+        ],
+        prompt: 'Why does the lecture warn Pisces against "living in rose-tinted glasses"? What happens if a dreamer never grounds their plans in reality?'
+      }
+    ];
+
+    let selectedSignId = 'aries';
+    let activeElementFilter = 'all';
+
+    function renderZodiacGrid() {
+      const grid = document.getElementById('zodiac-grid');
+      const filtered = activeElementFilter === 'all'
+        ? zodiacData
+        : zodiacData.filter(z => z.element === activeElementFilter);
+
+      grid.innerHTML = filtered.map(z => {
+        const isSelected = z.id === selectedSignId;
+        const elementBadge = {
+          Fire: 'text-cranberry-600 bg-cranberry-100',
+          Earth: 'text-forest-800 bg-forest-100',
+          Air: 'text-sky-800 bg-sky-100',
+          Water: 'text-indigo-800 bg-indigo-100'
+        }[z.element];
+
+        return `
+          <button onclick="selectZodiac('${z.id}')"
+            class="text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+              isSelected
+                ? 'bg-forest-900 text-parchment-50 border-gold-500 shadow-md ring-2 ring-gold-500/40'
+                : 'bg-parchment-50 hover:bg-white text-charcoal border-parchment-300'
+            }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xl shrink-0">${z.symbol}</span>
+              <div class="truncate">
+                <div class="font-bold text-sm truncate">${z.name}</div>
+                <div class="text-[11px] ${isSelected ? 'text-parchment-200' : 'text-charcoal/60'}">${z.dates}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${isSelected ? 'bg-gold-500 text-forest-950' : elementBadge}">
+              ${z.element}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderZodiacDetail() {
+      const z = zodiacData.find(item => item.id === selectedSignId) || zodiacData[0];
+      const detail = document.getElementById('zodiac-detail');
+      detail.innerHTML = `
+        <div class="space-y-4 fade-slide">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-parchment-300 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-12 h-12 rounded-2xl bg-forest-900 text-gold-400 flex items-center justify-center text-2xl shadow">
+                ${z.symbol}
+              </span>
+              <div>
+                <h3 class="font-display text-3xl font-bold text-forest-900">${z.name}</h3>
+                <p class="text-xs text-charcoal/70">${z.dates} • Element: <strong>${z.element}</strong></p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-gold-100 border border-gold-500/30 text-gold-600 text-xs font-semibold">
+              Lecture Profile
+            </span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-parchment-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-cranberry-600 mb-1">Core Takeaway</div>
+            <p class="text-sm font-semibold text-forest-900">${z.keyRule}</p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Astrological &amp; Spatial Psychology</h4>
+            <p class="text-sm text-charcoal/90 leading-relaxed">${z.psychology}</p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-2">Recommended New Year Gifts (From Lecture)</h4>
+            <ul class="space-y-1.5">
+              ${z.gifts.map(g => `
+                <li class="flex items-start gap-2 text-sm text-charcoal/90 bg-white px-3 py-2 rounded-lg border border-parchment-200">
+                  <span class="text-gold-600 font-bold mt-0.5">✦</span>
+                  <span>${g}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-forest-900 text-parchment-100">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-gold-400 mb-1">💬 B2 Discussion Question for ${z.name}</div>
+            <p class="text-sm leading-relaxed">${z.prompt}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectZodiac(id) {
+      selectedSignId = id;
+      renderZodiacGrid();
+      renderZodiacDetail();
+    }
+
+    function filterZodiac(element) {
+      activeElementFilter = element;
+      document.querySelectorAll('.z-filter').forEach(btn => {
+        if (btn.dataset.filter === element) {
+          btn.className = 'z-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-900 text-parchment-50 transition';
+        } else {
+          btn.className = 'z-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-200 text-charcoal hover:bg-parchment-300 transition';
+        }
+      });
+      const filtered = element === 'all' ? zodiacData : zodiacData.filter(z => z.element === element);
+      if (filtered.length && !filtered.some(z => z.id === selectedSignId)) {
+        selectedSignId = filtered[0].id;
+      }
+      renderZodiacGrid();
+      renderZodiacDetail();
+    }
+
+    // ---------- 2. SLIDE NAVIGATION ----------
+    let currentSlide = 0;
+    const totalSlides = 5;
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+
+      document.querySelectorAll('.slide-panel').forEach((panel, i) => {
+        panel.classList.toggle('hidden', i !== currentSlide);
+      });
+
+      document.querySelectorAll('.nav-pill').forEach((pill, i) => {
+        if (i === currentSlide) {
+          pill.className = 'nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-forest-950 shadow transition-all';
+        } else {
+          pill.className = 'nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-forest-800/80 text-parchment-200 hover:bg-forest-700 transition-all';
+        }
+      });
+
+      // Top Mode Toggle Highlight
+      const btnSlides = document.getElementById('btn-mode-slides');
+      const btnLab = document.getElementById('btn-mode-lab');
+      if (currentSlide === 4) {
+        btnLab.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gold-500 text-forest-950 transition-all flex items-center gap-1.5';
+        btnSlides.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-parchment-200 hover:text-white transition-all flex items-center gap-1.5';
+      } else {
+        btnSlides.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gold-500 text-forest-950 transition-all flex items-center gap-1.5';
+        btnLab.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-parchment-200 hover:text-white transition-all flex items-center gap-1.5';
+      }
+
+      document.getElementById('progress-bar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+      document.getElementById('slide-counter').textContent = currentSlide + 1;
+      document.getElementById('btn-prev').disabled = currentSlide === 0;
+      document.getElementById('btn-next').disabled = currentSlide === totalSlides - 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Slide 2 Vastu Quick Check
+    function checkVastu(btn, isCorrect) {
+      const fb = document.getElementById('vastu-feedback');
+      fb.classList.remove('hidden', 'text-forest-800', 'text-cranberry-600');
+      if (isCorrect) {
+        fb.textContent = '✓ Spot on! North, North-East, and East are inflow zones—use lightweight garlands or ornaments instead of a pyramid-shaped tree.';
+        fb.classList.add('text-forest-800');
+      } else {
+        fb.textContent = '✗ Not quite. According to the lecture, North-East is an inflow zone where a heavy tree blocks energy. Save the tree for South, South-West, West, or South-East!';
+        fb.classList.add('text-cranberry-600');
+      }
+    }
+
+    // ---------- 3. INTERACTIVE EXERCISES DATA & LOGIC ----------
+    let activeExercise = 0;
+
+    function switchExercise(idx) {
+      activeExercise = idx;
+      document.querySelectorAll('.ex-panel').forEach((p, i) => p.classList.toggle('hidden', i !== idx));
+      document.querySelectorAll('.ex-tab').forEach((t, i) => {
+        if (i === idx) {
+          t.className = 'ex-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-forest-900 text-gold-400 shadow transition';
+        } else {
+          t.className = 'ex-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-parchment-200 text-charcoal hover:bg-parchment-300 transition';
+        }
+      });
+    }
+
+    // --- Exercise 1: Past Perfect vs Past Simple (8 items) ---
+    const ex1Data = [
+      {
+        before: 'By the time I finally arrived at the mall on December 31st, all the nice craft wrapping paper ',
+        options: ['had already sold out', 'already sold out'],
+        answer: 'had already sold out',
+        after: '.',
+        explanation: 'Past Perfect ("had already sold out") shows an action completed before a specific past moment ("arrived").'
+      },
+      {
+        before: 'Before Peter the Great issued his decree in December 1699, people in Russia ',
+        options: ['had celebrated', 'celebrated'],
+        answer: 'had celebrated',
+        after: ' the New Year on September 1st.',
+        explanation: '"Before + Past Simple" triggers Past Perfect ("had celebrated") for the earlier historical custom.'
+      },
+      {
+        before: 'My Taurus cousin looked horrified when she unwrapped the antique mug because nobody ',
+        options: ['had warned', 'warned'],
+        answer: 'had warned',
+        after: ' me how strongly she dislikes second-hand items.',
+        explanation: 'The lack of warning happened prior to the moment she unwrapped the gift.'
+      },
+      {
+        before: 'When Vasily Rozanov wrote his essay in 1906, the Christmas tree ',
+        options: ['had become', 'became'],
+        answer: 'had become',
+        after: ' so deeply rooted in society that people assumed it was native.',
+        explanation: 'By 1906, the tree’s integration was already a completed state ("had become").'
+      },
+      {
+        before: 'She placed her written intention note in the North-West sector after she ',
+        options: ['had described', 'was describing'],
+        answer: 'had described',
+        after: ' her mother’s favorite things in detail.',
+        explanation: '"After" introduces the earlier completed step in the lecture’s planning ritual.'
+      },
+      {
+        before: 'We realized we couldn’t bake the holiday pie together once we remembered the lecture’s rule that the host ',
+        options: ['had to work', 'had worked'],
+        answer: 'had to work',
+        after: ' alone in the kitchen to keep intentions focused.',
+        explanation: 'Watch out! Here "had to work" (Past Simple of "have to") states a general rule recalled at that moment, not an earlier completed action.'
+      },
+      {
+        before: 'When I entered my Cancer friend’s apartment, the whole hallway smelled of cinnamon because she ',
+        options: ['had just baked', 'just baked'],
+        answer: 'had just baked',
+        after: ' a batch of spiced cookies.',
+        explanation: 'Past Perfect ("had just baked") explains the visible/sensory result in the past ("smelled of cinnamon").'
+      },
+      {
+        before: 'By midnight on New Year’s Eve, our Capricorn uncle ',
+        options: ['had already planned', 'already planned'],
+        answer: 'had already planned',
+        after: ' his next dacha renovation project!',
+        explanation: '"By midnight" signals completion before a past deadline -> Past Perfect.'
+      }
+    ];
+
+    function renderEx1() {
+      const container = document.getElementById('ex1-items');
+      container.innerHTML = ex1Data.map((item, idx) => `
+        <div id="ex1-row-${idx}" class="p-4 rounded-xl bg-white border border-parchment-300 text-sm text-charcoal space-y-1.5">
+          <div class="leading-relaxed">
+            <span class="font-bold text-forest-900 mr-1.5">${idx + 1}.</span>
+            <span>${item.before}</span>
+            <select id="ex1-sel-${idx}" class="mx-1 px-2.5 py-1 rounded-lg border border-gold-500/60 bg-parchment-50 font-semibold text-forest-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+              <option value="">— choose form —</option>
+              ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+            </select>
+            <span>${item.after}</span>
+          </div>
+          <div id="ex1-fb-${idx}" class="hidden text-xs font-medium pt-1"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkEx1() {
+      let score = 0;
+      ex1Data.forEach((item, idx) => {
+        const sel = document.getElementById(`ex1-sel-${idx}`);
+        const fb = document.getElementById(`ex1-fb-${idx}`);
+        const row = document.getElementById(`ex1-row-${idx}`);
+        fb.classList.remove('hidden', 'text-forest-800', 'text-cranberry-600');
+        row.classList.remove('border-forest-700', 'border-cranberry-600');
+
+        if (sel.value === item.answer) {
+          score++;
+          row.classList.add('border-forest-700');
+          fb.textContent = `✓ Correct! ${item.explanation}`;
+          fb.classList.add('text-forest-800');
+        } else {
+          row.classList.add('border-cranberry-600');
+          fb.textContent = `✗ Answer: "${item.answer}". ${item.explanation}`;
+          fb.classList.add('text-cranberry-600');
+        }
+      });
+      document.getElementById('ex1-result').textContent = `Score: ${score} / ${ex1Data.length}`;
+      document.getElementById('overall-score-badge').textContent = `Ex 1 Score: ${score}/${ex1Data.length}`;
+    }
+
+    function resetEx1() {
+      renderEx1();
+      document.getElementById('ex1-result').textContent = '';
+    }
+
+    // --- Exercise 2: Conditionals (8 items) ---
+    const ex2Data = [
+      {
+        stem: '1. (1st Conditional) If you buy a Taurus a brand-new set of bone china porcelain, ',
+        options: [
+          'they will appreciate its lasting quality and elegance.',
+          'they would have appreciated its lasting quality.',
+          'they appreciated its elegance.'
+        ],
+        answer: 'they will appreciate its lasting quality and elegance.',
+        explanation: '1st Conditional (If + Present Simple, will + infinitive) describes a likely real-world reaction.'
+      },
+      {
+        stem: '2. (2nd Conditional) If I were shopping for a Leo with a generous budget, ',
+        options: [
+          'I will buy them a plastic kitchen timer.',
+          'I would invest in luxury sateen bedding or a concealed safe.',
+          'I would have bought them a miniature safe.'
+        ],
+        answer: 'I would invest in luxury sateen bedding or a concealed safe.',
+        explanation: '2nd Conditional (If + Past Simple, would + infinitive) expresses a hypothetical present/future scenario.'
+      },
+      {
+        stem: '3. (3rd Conditional) If we had planned our holiday shopping a full month in advance, ',
+        options: [
+          'we wouldn’t panic in crowded shops tomorrow.',
+          'we wouldn’t have ended up buying random last-minute mugs.',
+          'we won’t end up buying random mugs.'
+        ],
+        answer: 'we wouldn’t have ended up buying random last-minute mugs.',
+        explanation: '3rd Conditional (If + Past Perfect, would have + V3) reflects on an unreal past outcome.'
+      },
+      {
+        stem: '4. (2nd Conditional) If a Gemini friend came to stay in your spare room, ',
+        options: [
+          'they will immediately organize your bookshelves.',
+          'they would appreciate fresh air and a tidy desk with good lighting.',
+          'they would have appreciated fresh air.'
+        ],
+        answer: 'they would appreciate fresh air and a tidy desk with good lighting.',
+        explanation: 'Hypothetical situation ("came") requires "would + base verb" in the main clause.'
+      },
+      {
+        stem: '5. (3rd Conditional) If you hadn’t known that Taurus adores their children’s space, ',
+        options: [
+          'you wouldn’t have thought of gifting an art set to their kid!',
+          'you wouldn’t think of gifting an art set to their kid!',
+          'you won’t think of gifting an art set!'
+        ],
+        answer: 'you wouldn’t have thought of gifting an art set to their kid!',
+        explanation: 'Unreal past condition ("hadn’t known") pairs with "wouldn’t have + past participle".'
+      },
+      {
+        stem: '6. (1st Conditional) If a Pisces spends too much time "wearing rose-tinted glasses," ',
+        options: [
+          'they would lose touch with practical reality.',
+          'they will feel ungrounded unless they balance dreams with mindful routines.',
+          'they had felt ungrounded.'
+        ],
+        answer: 'they will feel ungrounded unless they balance dreams with mindful routines.',
+        explanation: 'General/probable consequence ("If + Present Simple") -> "will + infinitive".'
+      },
+      {
+        stem: '7. (2nd Conditional) What would you get a Capricorn if they already owned every tool in the hardware store?',
+        options: [
+          'I would book them an intensive CrossFit pass or a landscape design workshop.',
+          'I will book them an intensive CrossFit pass.',
+          'I had booked them a CrossFit pass.'
+        ],
+        answer: 'I would book them an intensive CrossFit pass or a landscape design workshop.',
+        explanation: 'Answers a 2nd Conditional question ("What would you get... if they owned...") with "would book".'
+      },
+      {
+        stem: '8. (3rd Conditional) If you had placed the spruce tree in the South-West sector instead of the North-East, ',
+        options: [
+          'its pyramid shape will neutralize outflow energy.',
+          'its pyramid shape would have harmonized the room according to Vastu.',
+          'its pyramid shape would harmonize the room last year.'
+        ],
+        answer: 'its pyramid shape would have harmonized the room according to Vastu.',
+        explanation: 'Past counterfactual ("had placed") -> "would have harmonized".'
+      }
+    ];
+
+    function renderEx2() {
+      const container = document.getElementById('ex2-items');
+      container.innerHTML = ex2Data.map((item, idx) => `
+        <div id="ex2-row-${idx}" class="p-4 rounded-xl bg-white border border-parchment-300 text-sm space-y-2">
+          <p class="font-semibold text-forest-900">${item.stem}</p>
+          <div class="grid grid-cols-1 gap-1.5 pl-2">
+            ${item.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-parchment-50 cursor-pointer">
+                <input type="radio" name="ex2-q-${idx}" value="${opt.replace(/"/g, '&quot;')}" class="accent-forest-900" />
+                <span class="text-charcoal/90">${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="ex2-fb-${idx}" class="hidden text-xs font-medium pt-1"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkEx2() {
+      let score = 0;
+      ex2Data.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="ex2-q-${idx}"]:checked`);
+        const fb = document.getElementById(`ex2-fb-${idx}`);
+        const row = document.getElementById(`ex2-row-${idx}`);
+        fb.classList.remove('hidden', 'text-forest-800', 'text-cranberry-600');
+        row.classList.remove('border-forest-700', 'border-cranberry-600');
+
+        if (chosen && chosen.value === item.answer) {
+          score++;
+          row.classList.add('border-forest-700');
+          fb.textContent = `✓ Correct! ${item.explanation}`;
+          fb.classList.add('text-forest-800');
+        } else {
+          row.classList.add('border-cranberry-600');
+          fb.textContent = `✗ Correct completion: "${item.answer}" — ${item.explanation}`;
+          fb.classList.add('text-cranberry-600');
+        }
+      });
+      document.getElementById('ex2-result').textContent = `Score: ${score} / ${ex2Data.length}`;
+      document.getElementById('overall-score-badge').textContent = `Ex 2 Score: ${score}/${ex2Data.length}`;
+    }
+
+    function resetEx2() {
+      renderEx2();
+      document.getElementById('ex2-result').textContent = '';
+    }
+
+    // --- Exercise 3: I wish / If only (6 items) ---
+    const ex3Data = [
+      {
+        situation: '1. Past Regret: I didn’t start thinking about New Year presents a month ago, and now everything is sold out.',
+        starter: 'I wish I...',
+        keywords: ['had started', 'had begun', 'had planned', 'had thought'],
+        model: 'I wish I had started (or: had planned / had thought about) New Year presents a month ago.'
+      },
+      {
+        situation: '2. Past Regret: I threw away all those pretty glass jars, ribbons, and pine cones last winter!',
+        starter: 'If only I...',
+        keywords: ["hadn't thrown", 'had not thrown', 'had kept', 'had saved'],
+        model: "If only I hadn't thrown away (or: had kept / had saved) all those jars, ribbons, and pine cones last winter!"
+      },
+      {
+        situation: '3. Present Wish: I don’t have enough free time to wrap every gift with dried oranges and cinnamon sticks.',
+        starter: 'I wish I...',
+        keywords: ['had more time', 'had enough time', 'had time'],
+        model: 'I wish I had more (or: enough) free time to wrap every gift with dried oranges and cinnamon sticks.'
+      },
+      {
+        situation: '4. Irritating Habit: People always leave their holiday shopping until December 31st and create huge queues.',
+        starter: 'I wish people...',
+        keywords: ["wouldn't leave", 'would not leave', 'would stop leaving', 'would plan', 'would shop'],
+        model: "I wish people wouldn't leave their holiday shopping until December 31st (or: would shop earlier)."
+      },
+      {
+        situation: '5. Past Regret: I bought a second-hand vintage lamp for my Taurus boss without knowing his zodiac sign.',
+        starter: 'If only I...',
+        keywords: ["hadn't bought", 'had not bought', 'had known', 'had checked'],
+        model: "If only I hadn't bought a second-hand lamp for my Taurus boss (or: had known his zodiac sign)!"
+      },
+      {
+        situation: '6. Present Wish: My apartment doesn’t have a cozy Dark Academia study corner like a Libra’s ideal home.',
+        starter: 'I wish my apartment...',
+        keywords: ['had'],
+        model: 'I wish my apartment had a cozy Dark Academia study corner.'
+      }
+    ];
+
+    function renderEx3() {
+      const container = document.getElementById('ex3-items');
+      container.innerHTML = ex3Data.map((item, idx) => `
+        <div class="p-4 rounded-xl bg-white border border-parchment-300 space-y-2 text-sm">
+          <p class="font-medium text-charcoal">${item.situation}</p>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <span class="text-xs font-bold text-gold-600 shrink-0">Prompt: ${item.starter}</span>
+            <input id="ex3-inp-${idx}" type="text" placeholder="Type your transformed sentence here..."
+              class="flex-1 px-3 py-2 rounded-lg border border-parchment-300 bg-parchment-50 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            <button onclick="toggleEx3Model(${idx})" class="px-3 py-1.5 rounded-lg bg-parchment-200 hover:bg-parchment-300 text-xs font-semibold text-charcoal shrink-0">
+              Model Answer
+            </button>
+          </div>
+          <div id="ex3-fb-${idx}" class="hidden text-xs font-medium pt-1"></div>
+        </div>
+      `).join('');
+    }
+
+    function toggleEx3Model(idx) {
+      const fb = document.getElementById(`ex3-fb-${idx}`);
+      fb.classList.remove('hidden', 'text-cranberry-600');
+      fb.classList.add('text-forest-800');
+      fb.textContent = `✦ Model Answer: ${ex3Data[idx].model}`;
+    }
+
+    function checkEx3() {
+      let matched = 0;
+      ex3Data.forEach((item, idx) => {
+        const val = document.getElementById(`ex3-inp-${idx}`).value.trim().toLowerCase();
+        const fb = document.getElementById(`ex3-fb-${idx}`);
+        fb.classList.remove('hidden', 'text-forest-800', 'text-cranberry-600');
+
+        const hasStarter = val.startsWith('i wish') || val.startsWith('if only');
+        const hasKey = item.keywords.some(kw => val.includes(kw));
+
+        if (hasStarter && hasKey) {
+          matched++;
+          fb.textContent = `✓ Great structure! Model: ${item.model}`;
+          fb.classList.add('text-forest-800');
+        } else {
+          fb.textContent = `✗ Check your verb tense (Past Simple vs. Past Perfect vs. would). Model: ${item.model}`;
+          fb.classList.add('text-cranberry-600');
+        }
+      });
+      document.getElementById('ex3-result').textContent = `Matched: ${matched} / ${ex3Data.length}`;
+      document.getElementById('overall-score-badge').textContent = `Ex 3 Score: ${matched}/${ex3Data.length}`;
+    }
+
+    function revealAllEx3() {
+      ex3Data.forEach((_, idx) => toggleEx3Model(idx));
+    }
+
+    function resetEx3() {
+      renderEx3();
+      document.getElementById('ex3-result').textContent = '';
+    }
+
+    // --- Exercise 4: Role-Play "Zodiac Gift Doctor" ---
+    const doctorCases = [
+      {
+        sign: 'Capricorn ♑',
+        title: 'The “I Don’t Need Anything” Workaholic',
+        description: 'Your Capricorn colleague insisted all month that they didn’t want any presents. You panicked on December 30th and bought them a decorative porcelain figurine. They smiled politely and put it in a drawer—meanwhile, they spent the whole New Year break renovating their summer cottage (dacha).',
+        prescription: [
+          '<strong>Past Perfect:</strong> “By the time you bought the figurine, your colleague had already planned three new renovation tasks for the holidays.”',
+          '<strong>3rd Conditional:</strong> “If you had checked Capricorn’s profile earlier, you would have bought a multi-tool kit, dumbbells, or a dacha landscaping voucher.”',
+          '<strong>I wish / If only:</strong> “I wish Capricorns wouldn’t pretend they don’t want gifts—and if only you had asked about their DIY projects!”'
+        ]
+      },
+      {
+        sign: 'Taurus ♉',
+        title: 'The Vintage Thrift-Store Blunder',
+        description: 'Wanting to be eco-conscious, you found a charming second-hand silver tea strainer at an antique market for your Taurus aunt. When she realized it had previously belonged to someone else, she looked visibly uncomfortable and never used it.',
+        prescription: [
+          '<strong>Past Perfect:</strong> “You bought the antique strainer because nobody had told you that Taurus strongly dislikes pre-owned items.”',
+          '<strong>3rd Conditional:</strong> “If you had chosen a brand-new bottle of luxury Italian olive oil or fine bone china instead, she would have been thrilled.”',
+          '<strong>I wish / If only:</strong> “If only I had remembered that gifting something wonderful to her child also makes a Taurus parent happy!”'
+        ]
+      },
+      {
+        sign: 'Leo ♌',
+        title: 'The Generic Office Mug Disaster',
+        description: 'You gave your Leo best friend a standard supermarket mug with a snowman printed on it. They thanked you graciously in front of everyone, but later admitted they felt unseen and wished their bedroom sanctuary felt more special.',
+        prescription: [
+          '<strong>Past Perfect:</strong> “By the time the party started, your Leo friend had spent all week hosting others and just wanted a private sanctuary.”',
+          '<strong>2nd Conditional:</strong> “If I were shopping for a Leo, I would splurge on high-thread-count sateen bedding, an Art Deco lamp, or a sleek hidden safe.”',
+          '<strong>I wish / If only:</strong> “I wish luxury sateen sheets weren’t so pricey, or I’d buy them a set right now!”'
+        ]
+      },
+      {
+        sign: 'Gemini ♊',
+        title: 'The Clutter-Inducing Souvenir',
+        description: 'You gifted a Gemini friend a giant fluffy plush toy that collects dust and has nowhere to sit in their studio apartment. They already complain about stuffy air and cluttered surfaces.',
+        prescription: [
+          '<strong>Past Perfect:</strong> “Before you arrived with the giant plushie, they had just spent the whole weekend decluttering and organizing their desk.”',
+          '<strong>3rd Conditional:</strong> “If you had gotten them a HEPA air purifier, an E-Ink reader, or a structured planner with markers, they would have used it daily.”',
+          '<strong>I wish / If only:</strong> “If only people thought about a recipient’s living space before buying bulky novelty toys!”'
+        ]
+      },
+      {
+        sign: 'Pisces ♓',
+        title: 'Lost in Rose-Tinted Clouds',
+        description: 'Your Pisces sibling has been daydreaming all year about moving abroad without making any concrete plans. You bought them a purely decorative crystal ball, which only encouraged more vague fantasizing instead of real family connection.',
+        prescription: [
+          '<strong>Past Perfect:</strong> “By December, they had spent months escaping into fantasies instead of grounding their daily routine.”',
+          '<strong>2nd Conditional:</strong> “If you wanted to support a Pisces properly, you would get them a home cinema projector for family movie nights or a self-reflection journal.”',
+          '<strong>I wish / If only:</strong> “I wish my sibling would stay a bit more grounded—and if only we had arranged a peaceful countryside spa day together!”'
+        ]
+      },
+      {
+        sign: 'Cancer ♋',
+        title: 'Cold Tech for a Warm Homebody',
+        description: 'You bought a Cancer couple two separate, cold-looking aluminum smart-plugs because you thought they were "practical." Meanwhile, all they really wanted was a cozy ritual they could enjoy together at home.',
+        prescription: [
+          '<strong>Past Perfect:</strong> “They had already decorated their whole living room with candles and baked gingerbread before you showed up with smart-plugs.”',
+          '<strong>3rd Conditional:</strong> “If you had gifted a paired ‘His & Hers’ set, an essential-oil reed diffuser, or a baking kit, you would have hit the bullseye.”',
+          '<strong>I wish / If only:</strong> “If only I had written down what makes their home feel warm a month ago!”'
+        ]
+      }
+    ];
+
+    let currentCaseIdx = 0;
+
+    function drawDoctorCase() {
+      currentCaseIdx = (currentCaseIdx + 1) % doctorCases.length;
+      renderDoctorCase();
+      resetTimer();
+    }
+
+    function renderDoctorCase() {
+      const c = doctorCases[currentCaseIdx];
+      document.getElementById('case-badge').textContent = `Case #${currentCaseIdx + 1} of ${doctorCases.length}`;
+      document.getElementById('case-sign-tag').textContent = c.sign;
+      document.getElementById('case-title').textContent = c.title;
+      document.getElementById('case-description').textContent = c.description;
+      const pres = document.getElementById('case-prescription');
+      pres.classList.add('hidden');
+      pres.innerHTML = c.prescription.map(line => `<p>• ${line}</p>`).join('');
+      document.getElementById('btn-prescription').textContent = 'Reveal Sample Doctor’s Prescription';
+    }
+
+    function toggleSamplePrescription() {
+      const pres = document.getElementById('case-prescription');
+      const btn = document.getElementById('btn-prescription');
+      const isHidden = pres.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'Reveal Sample Doctor’s Prescription' : 'Hide Sample Prescription';
+    }
+
+    // 2-Minute Countdown Timer
+    let timerSeconds = 120;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const secs = String(timerSeconds % 60).padStart(2, '0');
+      const display = document.getElementById('timer-display');
+      display.textContent = `${mins}:${secs}`;
+      if (timerSeconds <= 15 && timerSeconds > 0) {
+        display.classList.add('text-cranberry-600');
+      } else {
+        display.classList.remove('text-cranberry-600');
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById('timer-display').textContent = 'TIME!';
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerSeconds = 120;
+      updateTimerUI();
+    }
+
+    // ---------- 4. INITIALIZE APP ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderZodiacGrid();
+      renderZodiacDetail();
+      renderEx1();
+      renderEx2();
+      renderEx3();
+      renderDoctorCase();
+      switchExercise(0);
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>
