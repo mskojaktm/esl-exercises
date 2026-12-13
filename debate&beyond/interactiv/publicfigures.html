@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debate &amp; Beyond — Public Figures: Past &amp; Present</title>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --surface: #ffffff;
+      --olive: #9e8a54;
+      --olive-dark: #7d6c3e;
+      --olive-soft: #f3efe4;
+      --ink: #1e2229;
+      --muted: #5c626e;
+      --accent: #23395d;
+      --accent-soft: #eaf0f8;
+      --border: #e3ddd0;
+      --shadow: 0 12px 28px rgba(30, 34, 41, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+      line-height: 1.55;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    header {
+      background: var(--olive);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .subtitle-caps {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.95;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 0.94rem;
+      max-width: 580px;
+      margin: 0 auto;
+      opacity: 0.96;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--olive-soft);
+      border-color: var(--olive);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e4decb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--olive), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(22px, 4vw, 34px);
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--olive-dark);
+    }
+
+    .scenario-title {
+      font-size: clamp(1.22rem, 2.8vw, 1.5rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .scenario-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .stance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 580px) {
+      .stance-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stance-btn {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #faf8f3;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .stance-btn:hover:not(:disabled) {
+      border-color: var(--olive);
+      background: var(--olive-soft);
+      transform: translateY(-2px);
+    }
+
+    .stance-btn:disabled {
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .stance-btn.picked {
+      opacity: 1 !important;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .stance-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--olive-dark);
+      margin-bottom: 4px;
+    }
+
+    .stance-btn.picked .stance-label {
+      color: var(--accent);
+    }
+
+    .stance-text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .toolkit {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #f9f7f2;
+      border: 1px solid var(--border);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .vocab-line {
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .vocab-chip {
+      display: inline-block;
+      background: var(--olive-soft);
+      border: 1px solid #dfd3b5;
+      color: var(--olive-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin: 2px 4px 2px 0;
+    }
+
+    .sample-box {
+      background: #fff;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .club-question {
+      background: var(--olive-soft);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .nav-footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #182842;
+    }
+
+    .end-panel {
+      display: none;
+      text-align: center;
+    }
+
+    .end-panel h2 {
+      font-size: 1.55rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .end-panel p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 20px;
+    }
+
+    .end-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .review-box {
+      display: none;
+      text-align: left;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-top: 12px;
+    }
+
+    .review-card {
+      background: #faf8f3;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="kicker">Debate &amp; Beyond • B1–B2 Speaking Lab</div>
+      <h1>Public Figures</h1>
+      <div class="subtitle-caps">Past &amp; Present</div>
+      <p>Pick a stance on real-world dilemmas about fame, influencers, role models, and shifting media—then defend your view.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span>Topic <strong id="idxLabel">1</strong>/<strong id="totalLabel">10</strong></span>
+        <span>Stances taken: <strong id="takenLabel">0</strong></span>
+      </div>
+      <div class="actions">
+        <button class="btn-mini" id="shuffleBtn">🔀 Shuffle</button>
+        <button class="btn-mini" id="resetBtn">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <main class="card" id="activeCard">
+      <div class="meta-row">
+        <span id="themeTag">Theme</span>
+        <span id="leftTag">10 left</span>
+      </div>
+      <div class="scenario-title" id="titleEl"></div>
+      <p class="scenario-desc" id="descEl"></p>
+
+      <div class="stance-grid">
+        <button class="stance-btn" id="optA" onclick="chooseStance('A')">
+          <span class="stance-label">Stance A</span>
+          <span class="stance-text" id="optAText"></span>
+        </button>
+        <button class="stance-btn" id="optB" onclick="chooseStance('B')">
+          <span class="stance-label">Stance B</span>
+          <span class="stance-text" id="optBText"></span>
+        </button>
+      </div>
+
+      <div class="toolkit" id="toolkitBox">
+        <div class="vocab-line">
+          <strong>Useful B1–B2 language:</strong>
+          <div id="vocabList" style="margin-top: 6px;"></div>
+        </div>
+        <div class="sample-box" id="sampleEl"></div>
+        <div class="club-question" id="questionEl"></div>
+        <div class="nav-footer">
+          <button class="btn-primary" id="nextBtn" onclick="nextItem()">Next Scenario →</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="card end-panel" id="endPanel">
+      <h2>All 10 Scenarios Explored!</h2>
+      <p>You’ve mapped out your positions on modern fame, influence, and historical figures. Ready for another round or a full recap?</p>
+      <div class="end-buttons">
+        <button class="btn-primary" onclick="restart(true)">🔀 Play Again (Shuffled)</button>
+        <button class="btn-mini" style="padding: 12px 18px; font-size: 0.92rem;" onclick="toggleReview()">📋 Review All Prompts</button>
+      </div>
+      <div class="review-box" id="reviewBox"></div>
+    </section>
+
+    <footer>
+      Debate &amp; Beyond • Public Figures: Past &amp; Present (B1–B2)
+    </footer>
+  </div>
+
+  <script>
+    const scenarios = [
+      {
+        theme: "Global Fame Across Fields",
+        title: "Who shapes the world more: scientists/thinkers or pop-culture/sports stars?",
+        desc: "When people list the most famous figures in the world, actors, athletes, and politicians often top the list ahead of researchers or writers.",
+        stanceA: "Entertainment and sports stars reach far larger global audiences every day.",
+        stanceB: "Scientists, inventors, and thinkers have a deeper, longer-lasting impact on human life.",
+        vocab: ["household name", "shape public opinion", "lasting legacy", "mainstream spotlight"],
+        sample: "While A-list actors and athletes are instantly recognizable worldwide, breakthroughs in science or ideas often transform daily life for generations.",
+        question: "Who are five of the most famous people in the world across different fields—and why do they stand out?"
+      },
+      {
+        theme: "Following Public Figures & Media",
+        title: "Following a creator via short clips vs. reading long-form interviews or books",
+        desc: "Many people keep up with public figures through algorithms, reels, and podcasts rather than traditional newspapers or biographies.",
+        stanceA: "Short social media formats give a more spontaneous, unfiltered glimpse into someone's life.",
+        stanceB: "Long-form interviews, books, or documentaries offer much deeper context and substance.",
+        vocab: ["curated feed", "behind the scenes", "at face value", "media literacy"],
+        sample: "Short clips are convenient, but they often show carefully edited highlights rather than how a public figure actually thinks or works.",
+        question: "Are you following any public figure nowadays, what media source do you use—or why do you prefer not to?"
+      },
+      {
+        theme: "Meeting Famous People",
+        title: "Expectation vs. reality when meeting a well-known person",
+        desc: "Fans often build an image of a celebrity or author long before crossing paths with them in real life.",
+        stanceA: "Meeting someone in person usually makes them feel more human and down-to-earth.",
+        stanceB: "It's often risky to meet your heroes—reality can break the magic of their work.",
+        vocab: ["down-to-earth", "starstruck", "live up to expectations", "off-duty"],
+        sample: "It can be awkward to catch someone off-duty, yet seeing that they are ordinary people often makes their work feel more relatable.",
+        question: "Have you ever met a celebrity or public figure—how did it happen, and what surprised you?"
+      },
+      {
+        theme: "A Day With a Figure From the Past",
+        title: "Observing a quiet everyday routine vs. witnessing a historic moment",
+        desc: "Imagine spending a full day with a famous figure from history—a scientist, artist, ruler, or explorer.",
+        stanceA: "I'd rather see how they worked and thought on an ordinary, unscripted day.",
+        stanceB: "I'd choose a major turning point or public event to feel the atmosphere of that era.",
+        vocab: ["mindset", "era / period", "first-hand perspective", "ahead of their time"],
+        sample: "Watching how an artist or scientist solved problems on a normal day would reveal more about their character than a formal ceremony.",
+        question: "If you could spend a day with a famous person from the past, who would you choose and what would you do?"
+      },
+      {
+        theme: "Celebrities vs. Influencers",
+        title: "Every celebrity is an influencer—or are they two different roles?",
+        desc: "Traditional fame used to come from big screens, stages, or public office; today, niche creators build loyal communities online.",
+        stanceA: "Anyone with a big following influences trends and buying habits, so they're all influencers.",
+        stanceB: "There is a real difference between established public figures and niche content creators.",
+        vocab: ["niche audience", "credibility", "brand endorsement", "grassroots following"],
+        sample: "A niche creator can sometimes build stronger trust with a smaller audience than a mainstream celebrity reading a sponsored script.",
+        question: "Are all celebrities influencers today, and who would you call an 'influencer of our time'?"
+      },
+      {
+        theme: "Past Fame vs. Modern Fame",
+        title: "Bigger ideas in the past vs. faster connection today",
+        desc: "Historical figures often became known for movements, inventions, or artistic works; modern stars are often visible 24/7.",
+        stanceA: "Figures of the past were more closely tied to big historical movements or major works.",
+        stanceB: "Modern public figures aren't shallower—they just operate in a faster, noisier media world.",
+        vocab: ["cultural shift", "core message", "constant visibility", "stand the test of time"],
+        sample: "The spotlight has changed speed and scale, even if human ambition and the desire for recognition remain fairly similar.",
+        question: "How do contemporary celebrities differ from famous people of older times in their main messages and ideas?"
+      },
+      {
+        theme: "Role Models for Young People",
+        title: "Do today's celebrities set healthy standards for younger generations?",
+        desc: "Younger audiences see wealth, lifestyle, and dramatic online moments from public figures every single day.",
+        stanceA: "Many modern stars promote unrealistic lifestyles, quick fixes, or drama.",
+        stanceB: "Plenty of modern creators and athletes also talk openly about mental health, hard work, and real struggles.",
+        vocab: ["set an example", "unrealistic standards", "impressionable", "double-edged sword"],
+        sample: "Social media amplifies extremes, so young people see both inspiring authenticity and heavily filtered lifestyles at the same time.",
+        question: "Are today's celebrities good role models for the younger generation—why or why not?"
+      },
+      {
+        theme: "Moral Responsibility",
+        title: "Should public figures carry a duty to be good role models?",
+        desc: "Some argue that influence brings responsibility; others say performers and creators shouldn't be judged as moral guides.",
+        stanceA: "With a huge platform comes a responsibility to act thoughtfully and set a good example.",
+        stanceB: "Public figures are human—they shouldn't be forced to live like saints or moral teachers.",
+        vocab: ["hold someone accountable", "moral compass", "separate art from artist", "public scrutiny"],
+        sample: "You don't have to expect perfection from someone to think they should avoid promoting harmful habits to young fans.",
+        question: "Do public figures have a responsibility to be good role models, or should they just focus on what they do?"
+      },
+      {
+        theme: "Easier Fame, Less Significance?",
+        title: "Anyone can go viral now—does that make fame feel cheaper?",
+        desc: "Low-cost tools and algorithms mean almost anyone can reach thousands of people, yet attention spans are short.",
+        stanceA: "Because fame is easier to get and fades faster, individual public figures feel less significant.",
+        stanceB: "Lowering the barrier to entry opens doors to fresh voices that gatekeepers used to ignore.",
+        vocab: ["fifteen minutes of fame", "short attention span", "barrier to entry", "oversaturated"],
+        sample: "When everyone is competing for attention, going viral is easier, but earning lasting respect has arguably become harder.",
+        question: "Has becoming a public figure become much easier—and at the same time less significant—nowadays?"
+      },
+      {
+        theme: "Privacy & The Cost of Fame",
+        title: "Is constant public attention a fair trade for success and visibility?",
+        desc: "Modern fame often blurs the line between private life and public content, sometimes turning personal moments into headlines.",
+        stanceA: "When privacy disappears, the personal cost of being in the spotlight is often too high.",
+        stanceB: "Public figures know the rules of the media game and can still set boundaries if they choose to.",
+        vocab: ["invasion of privacy", "set boundaries", "in the limelight", "weigh the pros and cons"],
+        sample: "Setting boundaries is much harder when audiences expect constant updates, yet some figures manage to keep their private life protected.",
+        question: "If you suddenly became well-known tomorrow, what part of your current routine would you protect most?"
+      }
+    ];
+
+    let order = scenarios.map((_, i) => i);
+    let idx = 0;
+    let takenCount = 0;
+    let currentPicked = false;
+
+    const idxLabel = document.getElementById("idxLabel");
+    const totalLabel = document.getElementById("totalLabel");
+    const takenLabel = document.getElementById("takenLabel");
+    const progressBar = document.getElementById("progressBar");
+    const themeTag = document.getElementById("themeTag");
+    const leftTag = document.getElementById("leftTag");
+    const titleEl = document.getElementById("titleEl");
+    const descEl = document.getElementById("descEl");
+    const optA = document.getElementById("optA");
+    const optB = document.getElementById("optB");
+    const optAText = document.getElementById("optAText");
+    const optBText = document.getElementById("optBText");
+    const toolkitBox = document.getElementById("toolkitBox");
+    const vocabList = document.getElementById("vocabList");
+    const sampleEl = document.getElementById("sampleEl");
+    const questionEl = document.getElementById("questionEl");
+    const nextBtn = document.getElementById("nextBtn");
+    const activeCard = document.getElementById("activeCard");
+    const endPanel = document.getElementById("endPanel");
+    const reviewBox = document.getElementById("reviewBox");
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function render() {
+      const item = scenarios[order[idx]];
+      currentPicked = false;
+
+      idxLabel.textContent = idx + 1;
+      totalLabel.textContent = order.length;
+      takenLabel.textContent = takenCount;
+      progressBar.style.width = `${(idx / order.length) * 100}%`;
+
+      const remaining = order.length - idx;
+      leftTag.textContent = remaining === 1 ? "Final scenario" : `${remaining} left`;
+      themeTag.textContent = item.theme;
+      titleEl.textContent = item.title;
+      descEl.textContent = item.desc;
+      optAText.textContent = item.stanceA;
+      optBText.textContent = item.stanceB;
+
+      optA.disabled = false;
+      optB.disabled = false;
+      optA.className = "stance-btn";
+      optB.className = "stance-btn";
+      toolkitBox.style.display = "none";
+      nextBtn.textContent = idx === order.length - 1 ? "Finish Round →" : "Next Scenario →";
+    }
+
+    function chooseStance(choice) {
+      if (currentPicked) return;
+      currentPicked = true;
+      takenCount++;
+      takenLabel.textContent = takenCount;
+
+      optA.disabled = true;
+      optB.disabled = true;
+      if (choice === "A") optA.classList.add("picked");
+      if (choice === "B") optB.classList.add("picked");
+
+      const item = scenarios[order[idx]];
+      vocabList.innerHTML = item.vocab.map(w => `<span class="vocab-chip">${w}</span>`).join("");
+      sampleEl.innerHTML = `<strong>Sample angle:</strong> ${item.sample}`;
+      questionEl.innerHTML = `<strong>💬 Club discussion link:</strong> ${item.question}`;
+      toolkitBox.style.display = "block";
+    }
+
+    function nextItem() {
+      if (idx < order.length - 1) {
+        idx++;
+        render();
+      } else {
+        progressBar.style.width = "100%";
+        activeCard.style.display = "none";
+        endPanel.style.display = "block";
+        buildReview();
+      }
+    }
+
+    function buildReview() {
+      reviewBox.innerHTML = order.map((sIdx, i) => {
+        const s = scenarios[sIdx];
+        return `
+          <div class="review-card">
+            <div style="font-size: 0.76rem; font-weight: 800; color: var(--olive-dark); text-transform: uppercase;">${i + 1}. ${s.theme}</div>
+            <div style="font-weight: 700; margin: 4px 0 6px;">${s.title}</div>
+            <div style="font-size: 0.9rem; color: var(--muted); margin-bottom: 6px;">• ${s.stanceA}<br>• ${s.stanceB}</div>
+            <div style="font-size: 0.9rem;"><strong>Question:</strong> ${s.question}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleReview() {
+      reviewBox.style.display = reviewBox.style.display === "block" ? "none" : "block";
+    }
+
+    function restart(doShuffle) {
+      order = doShuffle ? shuffle(scenarios.map((_, i) => i)) : scenarios.map((_, i) => i);
+      idx = 0;
+      takenCount = 0;
+      reviewBox.style.display = "none";
+      endPanel.style.display = "none";
+      activeCard.style.display = "block";
+      render();
+    }
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => restart(true));
+    document.getElementById("resetBtn").addEventListener("click", () => restart(false));
+
+    render();
+  </script>
+</body>
+</html>
