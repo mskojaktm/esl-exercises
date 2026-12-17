@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIT 5 — Job satisfaction</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --err-bg: #fee2e2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header.unit-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    .subtitle {
+      margin: 4px 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .score-badge {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button:hover { background: #f9fafb; }
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.btn-primary:hover { background: var(--primary-hover); }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+
+    section.card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .instruction {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .item {
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+
+    .item.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .item.incorrect {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    input[type="text"], select, textarea {
+      font: inherit;
+      padding: 5px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="text"] {
+      min-width: 180px;
+    }
+
+    input.wide {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      margin-top: 6px;
+    }
+
+    .card-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sample-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      white-space: pre-line;
+    }
+
+    .sample-box.visible { display: block; }
+
+    .feedback {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .mc-options label {
+      margin-right: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="unit-header">
+      <div class="header-top">
+        <h1>UNIT 5 — Job satisfaction</h1>
+        <div class="score-badge" id="globalScore">Score: 0 / 0</div>
+      </div>
+      <p class="subtitle">
+        Language work: vocabulary, passives, have/get something done, editing, responding to applications &amp; linking ideas.
+      </p>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="checkAll()">Check All</button>
+        <button onclick="showAllAnswers()">Show Answers</button>
+        <button onclick="resetAll()">Reset All</button>
+      </div>
+    </header>
+
+    <!-- 1. VOCABULARY A (Multiple Choice) -->
+    <section class="card" id="ex-vocab-a">
+      <h2>Vocabulary A — Choose the best word</h2>
+      <p class="instruction">Complete each gap with the most appropriate word (a, b, c or d).</p>
+
+      <div class="item" data-type="select" data-answer="c">
+        1. Completing a complex project gives employees a strong sense of
+        <select>
+          <option value="">— choose —</option>
+          <option value="a">a) confusion</option>
+          <option value="b">b) salary</option>
+          <option value="c">c) accomplishment</option>
+          <option value="d">d) hesitation</option>
+        </select>.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="select" data-answer="b">
+        2. Staff motivation grows when managers give honest performance
+        <select>
+          <option value="">— choose —</option>
+          <option value="a">a) penalties</option>
+          <option value="b">b) feedback</option>
+          <option value="c">c) complaints</option>
+          <option value="d">d) deadlines</option>
+        </select>.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-primary" onclick="checkSection('ex-vocab-a')">Check</button>
+        <button onclick="showSectionAnswers('ex-vocab-a')">Show Answers</button>
+        <button onclick="resetSection('ex-vocab-a')">Reset</button>
+      </div>
+    </section>
+
+    <!-- 2. LANGUAGE REVIEW A (Passives) -->
+    <section class="card" id="ex-lr-a">
+      <h2>Language Review A — Passives</h2>
+      <p class="instruction">Complete the sentences with the correct passive form of the verb in brackets. Multiple valid forms are separated by <code>|</code>.</p>
+
+      <div class="item" data-type="text" data-answer="will be driven">
+        1. Future growth <input type="text" placeholder="verb form" /> by skilled teams. <em>(drive)</em>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="has been revised|was revised">
+        2. Our remote-work policy <input type="text" placeholder="verb form" /> recently. <em>(revise)</em>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-primary" onclick="checkSection('ex-lr-a')">Check</button>
+        <button onclick="showSectionAnswers('ex-lr-a')">Show Answers</button>
+        <button onclick="resetSection('ex-lr-a')">Reset</button>
+      </div>
+    </section>
+
+    <!-- 3. LANGUAGE REVIEW B (Passive Questions) -->
+    <section class="card" id="ex-lr-b">
+      <h2>Language Review B — Passive Questions</h2>
+      <p class="instruction">Write questions about the statements using the prompts in italics.</p>
+
+      <div class="item" data-type="text" data-answer="how many employees were trained last year?|how many employees were trained last year">
+        1. How many ... <em>(train)</em>
+        <input type="text" class="wide" placeholder="Type your full question..." />
+        <span class="feedback"></span>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-primary" onclick="checkSection('ex-lr-b')">Check</button>
+        <button onclick="showSectionAnswers('ex-lr-b')">Show Answers</button>
+        <button onclick="resetSection('ex-lr-b')">Reset</button>
+      </div>
+    </section>
+
+    <!-- 4. LANGUAGE REVIEW D (have/get something done) -->
+    <section class="card" id="ex-lr-d">
+      <h2>Language Review D — Have / Get Something Done</h2>
+      <p class="instruction">Complete the replies using <em>have/get something done</em> and the verb in brackets.</p>
+
+      <div class="item" data-type="text" data-answer="get it redecorated|have it redecorated">
+        1. A: This meeting room looks tired.<br />
+           B: Yes, we are going to <input type="text" placeholder="have/get..." /> soon. <em>(redecorate)</em>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-primary" onclick="checkSection('ex-lr-d')">Check</button>
+        <button onclick="showSectionAnswers('ex-lr-d')">Show Answers</button>
+        <button onclick="resetSection('ex-lr-d')">Reset</button>
+      </div>
+    </section>
+
+    <!-- 5. WRITING A & C (Editing / Open Response with Sample Answer) -->
+    <section class="card" id="ex-writing-c">
+      <h2>Writing C — Reply to a Job Offer</h2>
+      <p class="instruction">Write a short formal reply accepting the position, confirming your start date, and mentioning an enclosed document.</p>
+      <textarea id="letterArea" placeholder="Dear Ms...,&#10;&#10;Thank you for your letter..."></textarea>
+      <div class="card-actions">
+        <button onclick="toggleSample('sampleLetter')">Show / Hide Sample Answer</button>
+        <button onclick="document.getElementById('letterArea').value = ''">Clear Text</button>
+      </div>
+      <div class="sample-box" id="sampleLetter">
+        <strong>Sample Answer (original template):</strong>
+        Dear Ms Green,
+
+        Thank you very much for your letter offering me the role of Project Coordinator. I am delighted to accept the position and confirm that I will be available to start on 10 May.
+
+        As requested, I enclose a signed copy of the contract.
+
+        Yours sincerely,
+        Alex Taylor
+      </div>
+    </section>
+
+    <!-- 6. LINKING IDEAS D (Multiple Choice) -->
+    <section class="card" id="ex-linking-d">
+      <h2>Linking Ideas D — Cause &amp; Effect Linkers</h2>
+      <p class="instruction">Choose the correct linker for each sentence.</p>
+
+      <div class="item" data-type="radio" data-answer="a">
+        1. The launch was postponed _______ supply delays.
+        <div class="mc-options">
+          <label><input type="radio" name="l1" value="a" /> a) owing to</label>
+          <label><input type="radio" name="l1" value="b" /> b) because</label>
+          <label><input type="radio" name="l1" value="c" /> c) since</label>
+        </div>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="radio" data-answer="b">
+        2. The team worked late, _______ they finished the report on time.
+        <div class="mc-options">
+          <label><input type="radio" name="l2" value="a" /> a) due to</label>
+          <label><input type="radio" name="l2" value="b" /> b) so</label>
+          <label><input type="radio" name="l2" value="c" /> c) owing to</label>
+        </div>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-primary" onclick="checkSection('ex-linking-d')">Check</button>
+        <button onclick="showSectionAnswers('ex-linking-d')">Show Answers</button>
+        <button onclick="resetSection('ex-linking-d')">Reset</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function normalize(str) {
+      return (str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function getUserAnswer(item) {
+      const type = item.dataset.type;
+      if (type === 'text') {
+        const el = item.querySelector('input[type="text"]');
+        return el ? el.value : '';
+      }
+      if (type === 'select') {
+        const el = item.querySelector('select');
+        return el ? el.value : '';
+      }
+      if (type === 'radio') {
+        const checked = item.querySelector('input[type="radio"]:checked');
+        return checked ? checked.value : '';
+      }
+      return '';
+    }
+
+    function checkItem(item) {
+      const accepted = (item.dataset.answer || '').split('|').map(normalize);
+      const userVal = normalize(getUserAnswer(item));
+      const fb = item.querySelector('.feedback');
+
+      item.classList.remove('correct', 'incorrect');
+      if (!userVal) {
+        if (fb) fb.textContent = '';
+        return false;
+      }
+
+      const isCorrect = accepted.includes(userVal);
+      if (isCorrect) {
+        item.classList.add('correct');
+        if (fb) fb.textContent = '✓ Correct';
+      } else {
+        item.classList.add('incorrect');
+        if (fb) fb.textContent = '✗ Try again';
+      }
+      return isCorrect;
+    }
+
+    function updateGlobalScore() {
+      const items = document.querySelectorAll('.item[data-answer]');
+      let correctCount = 0;
+      items.forEach(item => {
+        if (item.classList.contains('correct')) correctCount++;
+      });
+      document.getElementById('globalScore').textContent =
+        `Score: ${correctCount} / ${items.length}`;
+    }
+
+    function checkSection(sectionId) {
+      const sec = document.getElementById(sectionId);
+      sec.querySelectorAll('.item[data-answer]').forEach(checkItem);
+      updateGlobalScore();
+    }
+
+    function showSectionAnswers(sectionId) {
+      const sec = document.getElementById(sectionId);
+      sec.querySelectorAll('.item[data-answer]').forEach(item => {
+        const firstAns = item.dataset.answer.split('|')[0];
+        const type = item.dataset.type;
+        if (type === 'text') {
+          item.querySelector('input[type="text"]').value = firstAns;
+        } else if (type === 'select') {
+          item.querySelector('select').value = firstAns;
+        } else if (type === 'radio') {
+          const r = item.querySelector(`input[type="radio"][value="${firstAns}"]`);
+          if (r) r.checked = true;
+        }
+        checkItem(item);
+      });
+      updateGlobalScore();
+    }
+
+    function resetSection(sectionId) {
+      const sec = document.getElementById(sectionId);
+      sec.querySelectorAll('.item[data-answer]').forEach(item => {
+        item.classList.remove('correct', 'incorrect');
+        const fb = item.querySelector('.feedback');
+        if (fb) fb.textContent = '';
+        const type = item.dataset.type;
+        if (type === 'text') item.querySelector('input[type="text"]').value = '';
+        if (type === 'select') item.querySelector('select').value = '';
+        if (type === 'radio') {
+          item.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        }
+      });
+      updateGlobalScore();
+    }
+
+    function checkAll() {
+      document.querySelectorAll('section.card').forEach(sec => checkSection(sec.id));
+    }
+
+    function showAllAnswers() {
+      document.querySelectorAll('section.card').forEach(sec => showSectionAnswers(sec.id));
+    }
+
+    function resetAll() {
+      document.querySelectorAll('section.card').forEach(sec => resetSection(sec.id));
+    }
+
+    function toggleSample(id) {
+      document.getElementById(id).classList.toggle('visible');
+    }
+
+    updateGlobalScore();
+  </script>
+</body>
+</html>
