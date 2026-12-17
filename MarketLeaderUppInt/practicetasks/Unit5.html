@@ -32,7 +32,7 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -124,9 +124,10 @@
 
     .item {
       margin-bottom: 12px;
-      padding: 8px 10px;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid transparent;
+      background: #fafafa;
     }
 
     .item.correct {
@@ -141,6 +142,34 @@
       color: var(--err-text);
     }
 
+    .example-box {
+      padding: 10px 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .word-bank span {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
     input[type="text"], select, textarea {
       font: inherit;
       padding: 5px 9px;
@@ -151,17 +180,17 @@
     }
 
     input[type="text"] {
-      min-width: 180px;
+      min-width: 170px;
     }
 
-    input.wide {
+    input.wide, textarea.wide {
       width: 100%;
       margin-top: 6px;
     }
 
     textarea {
       width: 100%;
-      min-height: 110px;
+      min-height: 95px;
       resize: vertical;
       margin-top: 6px;
     }
@@ -182,7 +211,7 @@
       background: #f8fafc;
       border-left: 4px solid var(--primary);
       border-radius: 6px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       white-space: pre-line;
     }
 
@@ -193,6 +222,10 @@
       margin-left: 8px;
       font-size: 0.85rem;
       font-weight: 600;
+    }
+
+    .mc-options {
+      margin-top: 4px;
     }
 
     .mc-options label {
@@ -209,7 +242,7 @@
         <div class="score-badge" id="globalScore">Score: 0 / 0</div>
       </div>
       <p class="subtitle">
-        Language work: vocabulary, passives, have/get something done, editing, responding to applications &amp; linking ideas.
+        Complete all 10 sections (Vocabulary A, Language Review A–D, Writing A–C, Linking ideas D–E), then click Check All.
       </p>
       <div class="btn-group">
         <button class="btn-primary" onclick="checkAll()">Check All</button>
@@ -218,32 +251,138 @@
       </div>
     </header>
 
-    <!-- 1. VOCABULARY A (Multiple Choice) -->
+    <!-- 1. VOCABULARY A (11 items) -->
     <section class="card" id="ex-vocab-a">
-      <h2>Vocabulary A — Choose the best word</h2>
-      <p class="instruction">Complete each gap with the most appropriate word (a, b, c or d).</p>
+      <h2>1. Vocabulary A — Workplace Motivation &amp; Satisfaction (1–11)</h2>
+      <p class="instruction">Choose the best word (a, b, c or d) to complete each gap in the article.</p>
+      <div class="example-box"><strong>Example (1):</strong> A strong sense of <u>accomplishment</u> (c) boosts morale when difficult goals are reached.</div>
 
-      <div class="item" data-type="select" data-answer="c">
-        1. Completing a complex project gives employees a strong sense of
+      <div class="item" data-type="select" data-answer="d">
+        <strong>2.</strong> Complex targets are <strong>(2)</strong>
         <select>
           <option value="">— choose —</option>
-          <option value="a">a) confusion</option>
-          <option value="b">b) salary</option>
-          <option value="c">c) accomplishment</option>
-          <option value="d">d) hesitation</option>
-        </select>.
+          <option value="a">a) carried</option>
+          <option value="b">b) broken</option>
+          <option value="c">c) brought</option>
+          <option value="d">d) pulled</option>
+        </select>
+        through when teams coordinate well.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="select" data-answer="d">
+        <strong>3.</strong> Public <strong>(3)</strong>
+        <select>
+          <option value="">— choose —</option>
+          <option value="a">a) reward</option>
+          <option value="b">b) congratulation</option>
+          <option value="c">c) prize</option>
+          <option value="d">d) acknowledgement</option>
+        </select>
+        of extra effort helps employees feel valued.
         <span class="feedback"></span>
       </div>
 
       <div class="item" data-type="select" data-answer="b">
-        2. Staff motivation grows when managers give honest performance
+        <strong>4.</strong> Managers should conduct a constructive performance <strong>(4)</strong>
         <select>
           <option value="">— choose —</option>
-          <option value="a">a) penalties</option>
-          <option value="b">b) feedback</option>
-          <option value="c">c) complaints</option>
-          <option value="d">d) deadlines</option>
-        </select>.
+          <option value="a">a) examination</option>
+          <option value="b">b) evaluation</option>
+          <option value="c">c) testing</option>
+          <option value="d">d) interrogation</option>
+        </select>
+        at least twice a year.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="select" data-answer="a">
+        <strong>5.</strong> Extra leave and travel allowances are practical <strong>(5)</strong>
+        <select>
+          <option value="">— choose —</option>
+          <option value="a">a) perks</option>
+          <option value="b">b) commissions</option>
+          <option value="c">c) praise</option>
+          <option value="d">d) loyalty</option>
+        </select>
+        for staff.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="select" data-answer="a">
+        <strong>6.</strong> For a role to feel <strong>(6)</strong>
+        <select>
+          <option value="">— choose —</option>
+          <option value="a">a) satisfying</option>
+          <option value="b">b) fulfilled</option>
+          <option value="c">c) completed</option>
+          <option value="d">d) retaining</option>
+        </select>, daily duties need variety and purpose.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="select" data-answer="b">
+        <strong>7.</strong> Staff feel more engaged when they are held <strong>(7)</strong>
+        <select>
+          <option value="">— choose —</option>
+          <option value="a">a) mature</option>
+          <option value="b">b) accountable</option>
+          <option value="c">c) mindful</option>
+          <option value="d">d) comfortable</option>
+        </select>
+        for clear outcomes.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="select" data-answer="b">
+        <strong>8.</strong> Giving specialists greater <strong>(8)</strong>
+        <select>
+          <option value="">— choose —</option>
+          <option value="a">a) dependence</option>
+          <option value="b">b) autonomy</option>
+          <option value="c">c) separateness</option>
+          <option value="d">d) liberty</option>
+        </select>
+        improves decision-making speed.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="select" data-answer="c">
+        <strong>9.</strong> Limited prospects for personal <strong>(9)</strong>
+        <select>
+          <option value="">— choose —</option>
+          <option value="a">a) rise</option>
+          <option value="b">b) increase</option>
+          <option value="c">c) growth</option>
+          <option value="d">d) raise</option>
+        </select>
+        often lead to stagnation.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="select" data-answer="d">
+        <strong>10.</strong> Overworked staff sometimes look for another job or <strong>(10)</strong>
+        <select>
+          <option value="">— choose —</option>
+          <option value="a">a) break</option>
+          <option value="b">b) run</option>
+          <option value="c">c) fire</option>
+          <option value="d">d) burn</option>
+        </select>
+        out.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="select" data-answer="c">
+        <strong>11.</strong> Paid study <strong>(11)</strong>
+        <select>
+          <option value="">— choose —</option>
+          <option value="a">a) absence</option>
+          <option value="b">b) period</option>
+          <option value="c">c) leave</option>
+          <option value="d">d) term</option>
+        </select>
+        helps employees gain new qualifications.
         <span class="feedback"></span>
       </div>
 
@@ -254,18 +393,34 @@
       </div>
     </section>
 
-    <!-- 2. LANGUAGE REVIEW A (Passives) -->
+    <!-- 2. LANGUAGE REVIEW A — PASSIVES (2–6) -->
     <section class="card" id="ex-lr-a">
-      <h2>Language Review A — Passives</h2>
-      <p class="instruction">Complete the sentences with the correct passive form of the verb in brackets. Multiple valid forms are separated by <code>|</code>.</p>
+      <h2>2. Language Review A — Passives (2–6)</h2>
+      <p class="instruction">Complete the sentences with the correct passive form of the verb in brackets. Multiple accepted forms are separated by <code>|</code>.</p>
+      <div class="example-box"><strong>Example (1):</strong> Future success <u>will be driven</u> by a skilled workforce. <em>(drive)</em></div>
 
-      <div class="item" data-type="text" data-answer="will be driven">
-        1. Future growth <input type="text" placeholder="verb form" /> by skilled teams. <em>(drive)</em>
+      <div class="item" data-type="text" data-answer="were made">
+        <strong>2.</strong> Several temporary roles <input type="text" placeholder="passive verb" /> redundant last year. <em>(make)</em>
         <span class="feedback"></span>
       </div>
 
       <div class="item" data-type="text" data-answer="has been revised|was revised">
-        2. Our remote-work policy <input type="text" placeholder="verb form" /> recently. <em>(revise)</em>
+        <strong>3.</strong> Our holiday policy <input type="text" placeholder="passive verb" /> recently. <em>(revise)</em>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="is being negotiated">
+        <strong>4.</strong> A new contract <input type="text" placeholder="passive verb" /> currently. <em>(negotiate)</em>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="had been given">
+        <strong>5.</strong> If Sam <input type="text" placeholder="passive verb" /> a promotion earlier, he wouldn't have left. <em>(give)</em>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="be used">
+        <strong>6.</strong> Some analysts suggest that firm leadership should <input type="text" placeholder="passive verb" /> during crises. <em>(use)</em>
         <span class="feedback"></span>
       </div>
 
@@ -276,14 +431,39 @@
       </div>
     </section>
 
-    <!-- 3. LANGUAGE REVIEW B (Passive Questions) -->
+    <!-- 3. LANGUAGE REVIEW B — PASSIVE QUESTIONS (2–6) -->
     <section class="card" id="ex-lr-b">
-      <h2>Language Review B — Passive Questions</h2>
-      <p class="instruction">Write questions about the statements using the prompts in italics.</p>
+      <h2>3. Language Review B — Passive Questions (2–6)</h2>
+      <p class="instruction">Write questions corresponding to items 2–6 in Exercise A using the verb prompts.</p>
+      <div class="example-box"><strong>Example (1):</strong> How <u>will future success be driven?</u> <em>(drive)</em></div>
 
-      <div class="item" data-type="text" data-answer="how many employees were trained last year?|how many employees were trained last year">
-        1. How many ... <em>(train)</em>
-        <input type="text" class="wide" placeholder="Type your full question..." />
+      <div class="item" data-type="text" data-answer="how many temporary roles were made redundant last year?|how many temporary roles were made redundant last year">
+        <strong>2.</strong> How many ... <em>(make)</em>
+        <input type="text" class="wide" placeholder="Write the question..." />
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="whose holiday policy has been revised recently?|whose holiday policy was revised recently?|whose holiday policy has been revised recently|whose holiday policy was revised recently">
+        <strong>3.</strong> Whose ... <em>(revise)</em>
+        <input type="text" class="wide" placeholder="Write the question..." />
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="what sort of contract is being negotiated currently?|what kind of contract is being negotiated currently?|what sort of contract is being negotiated currently|what kind of contract is being negotiated currently">
+        <strong>4.</strong> What sort of ... <em>(negotiate)</em>
+        <input type="text" class="wide" placeholder="Write the question..." />
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="would sam have left if he had been given a promotion earlier?|would sam have left if he had been given a promotion earlier">
+        <strong>5.</strong> Would Sam have left ... <em>(give)</em>
+        <input type="text" class="wide" placeholder="Write the question..." />
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="when should firm leadership be used?|when should firm leadership be used">
+        <strong>6.</strong> When ... <em>(use)</em>
+        <input type="text" class="wide" placeholder="Write the question..." />
         <span class="feedback"></span>
       </div>
 
@@ -294,14 +474,91 @@
       </div>
     </section>
 
-    <!-- 4. LANGUAGE REVIEW D (have/get something done) -->
+    <!-- 4. LANGUAGE REVIEW C — SEMINAR PREPARATIONS (3–8) -->
+    <section class="card" id="ex-lr-c">
+      <h2>4. Language Review C — Seminar Preparation Exchanges (3–8)</h2>
+      <p class="instruction">Write short A/B exchanges for items 3–8 based on the status (done ✓ or pending ✕) and time notes.</p>
+      <div class="example-box">
+        <strong>Examples (1–2):</strong><br />
+        1 (✓ last Tuesday): A: Has the seminar programme been designed? B: Yes, it has. It was designed last Tuesday.<br />
+        2 (✕ tomorrow afternoon): A: Have the seminar programmes been sent out yet? B: No, I'm afraid that still needs to be done. I'll see to it tomorrow afternoon.
+      </div>
+
+      <div class="item" data-type="textarea" data-answer="has the conference room been booked? yes, it has. it was booked earlier this morning.|has the conference room been booked? yes, it has. it was booked earlier this morning">
+        <strong>3.</strong> book conference room — <strong>✓</strong> <em>(earlier this morning)</em>
+        <textarea class="wide" placeholder="A: ...&#10;B: ..."></textarea>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="textarea" data-answer="have the folders and note-pads been ordered? yes, they have. we ordered them last week.|have the folders and note-pads been ordered? yes, they have. they were ordered last week.">
+        <strong>4.</strong> order folders and note-pads — <strong>✓</strong> <em>(last week)</em>
+        <textarea class="wide" placeholder="A: ...&#10;B: ..."></textarea>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="textarea" data-answer="has the powerpoint equipment been checked? no, i'm afraid that still needs to be done. i'll get someone to do that next monday.|has the powerpoint equipment been checked? no, i'm afraid that still needs to be done.">
+        <strong>5.</strong> check PowerPoint equipment — <strong>✕</strong> <em>(next Monday)</em>
+        <textarea class="wide" placeholder="A: ...&#10;B: ..."></textarea>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="textarea" data-answer="has a room for the trainer been booked? no, i'm afraid that still needs to be done. i'll make sure it's booked by the end of the week.|has a room for the trainer been booked? no, i'm afraid that still needs to be done.">
+        <strong>6.</strong> book a room for trainer — <strong>✕</strong> <em>(by the end of the week)</em>
+        <textarea class="wide" placeholder="A: ...&#10;B: ..."></textarea>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="textarea" data-answer="have the local media been informed? yes, they have. they were informed earlier this month.|have the local media been informed? yes, they have. they were informed earlier this month">
+        <strong>7.</strong> inform local media — <strong>✓</strong> <em>(earlier this month)</em>
+        <textarea class="wide" placeholder="A: ...&#10;B: ..."></textarea>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="textarea" data-answer="has the social evening been planned? yes, it has. it was planned at our last meeting.|has the social evening been planned? yes, it has. it was planned at our last meeting">
+        <strong>8.</strong> plan social evening — <strong>✓</strong> <em>(at our last meeting)</em>
+        <textarea class="wide" placeholder="A: ...&#10;B: ..."></textarea>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-primary" onclick="checkSection('ex-lr-c')">Check</button>
+        <button onclick="showSectionAnswers('ex-lr-c')">Show Answers</button>
+        <button onclick="resetSection('ex-lr-c')">Reset</button>
+      </div>
+    </section>
+
+    <!-- 5. LANGUAGE REVIEW D — HAVE / GET SOMETHING DONE (1–5) -->
     <section class="card" id="ex-lr-d">
-      <h2>Language Review D — Have / Get Something Done</h2>
-      <p class="instruction">Complete the replies using <em>have/get something done</em> and the verb in brackets.</p>
+      <h2>5. Language Review D — Have / Get Something Done (1–5)</h2>
+      <p class="instruction">Complete each reply using <em>have/get something done</em> and the verb in brackets.</p>
 
       <div class="item" data-type="text" data-answer="get it redecorated|have it redecorated">
-        1. A: This meeting room looks tired.<br />
-           B: Yes, we are going to <input type="text" placeholder="have/get..." /> soon. <em>(redecorate)</em>
+        <strong>1.</strong> A: This office looks rather shabby, doesn't it?<br />
+        B: I know. We're going to <input type="text" placeholder="get/have + obj + pp" /> soon. <em>(redecorate)</em>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="get it translated|have it translated">
+        <strong>2.</strong> A: They want a copy of the contract in German.<br />
+        B: Right. In that case, we'd better <input type="text" placeholder="get/have + obj + pp" /> immediately. <em>(translate)</em>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="get it fixed|have it fixed">
+        <strong>3.</strong> A: The projector isn't working again.<br />
+        B: We definitely need to <input type="text" placeholder="get/have + obj + pp" />. <em>(fix)</em>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="get it serviced|have it serviced">
+        <strong>4.</strong> A: Our alarm system keeps acting up, doesn't it?<br />
+        B: Yes. I think we should <input type="text" placeholder="get/have + obj + pp" /> without delay. <em>(service)</em>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="get them checked|have them checked|get it checked|have it checked">
+        <strong>5.</strong> A: I'm not sure the figures in this report are right.<br />
+        B: Well, why don't you <input type="text" placeholder="get/have + obj + pp" />? <em>(check)</em>
         <span class="feedback"></span>
       </div>
 
@@ -312,49 +569,138 @@
       </div>
     </section>
 
-    <!-- 5. WRITING A & C (Editing / Open Response with Sample Answer) -->
-    <section class="card" id="ex-writing-c">
-      <h2>Writing C — Reply to a Job Offer</h2>
-      <p class="instruction">Write a short formal reply accepting the position, confirming your start date, and mentioning an enclosed document.</p>
-      <textarea id="letterArea" placeholder="Dear Ms...,&#10;&#10;Thank you for your letter..."></textarea>
-      <div class="card-actions">
-        <button onclick="toggleSample('sampleLetter')">Show / Hide Sample Answer</button>
-        <button onclick="document.getElementById('letterArea').value = ''">Clear Text</button>
+    <!-- 6. WRITING A — EDITING PUNCTUATION & CAPITALISATION -->
+    <section class="card" id="ex-writing-a">
+      <h2>6. Writing A — Editing Punctuation &amp; Capitalisation</h2>
+      <p class="instruction">Rewrite the unpunctuated job notice below with proper punctuation and capital letters.</p>
+      <div class="example-box">
+        <strong>Unpunctuated text:</strong> northstar ltd seeks a project coordinator for 12 months on this scheme funded by the regional development fund and managed by the global bank the initiative which began in february this year aims to strengthen local councils across the country where community grants are distributed
       </div>
-      <div class="sample-box" id="sampleLetter">
-        <strong>Sample Answer (original template):</strong>
-        Dear Ms Green,
 
-        Thank you very much for your letter offering me the role of Project Coordinator. I am delighted to accept the position and confirm that I will be available to start on 10 May.
+      <div class="item" data-type="textarea" data-answer="northstar ltd seeks a project coordinator for 12 months on this scheme, funded by the regional development fund and managed by the global bank. the initiative, which began in february this year, aims to strengthen local councils across the country, where community grants are distributed.">
+        <textarea class="wide" placeholder="Rewrite with correct punctuation and capital letters..."></textarea>
+        <span class="feedback"></span>
+      </div>
 
-        As requested, I enclose a signed copy of the contract.
-
-        Yours sincerely,
-        Alex Taylor
+      <div class="card-actions">
+        <button class="btn-primary" onclick="checkSection('ex-writing-a')">Check</button>
+        <button onclick="showSectionAnswers('ex-writing-a')">Show Answers</button>
+        <button onclick="resetSection('ex-writing-a')">Reset</button>
       </div>
     </section>
 
-    <!-- 6. LINKING IDEAS D (Multiple Choice) -->
+    <!-- 7. WRITING B — RESPONDING TO JOB APPLICATIONS (1–4) -->
+    <section class="card" id="ex-writing-b">
+      <h2>7. Writing B — Responding to Job Applications (1–4)</h2>
+      <p class="instruction">Complete the offer letter with the appropriate passive form of a verb from the box.</p>
+      <div class="word-bank">
+        <span>appoint</span>
+        <span>issue</span>
+        <span>pay</span>
+        <span>set out</span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="be appointed|should be appointed">
+        <strong>1.</strong> The panel recommended that you <input type="text" placeholder="passive verb" /> to the post, subject to references.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="will be paid">
+        <strong>2.</strong> Your salary <input type="text" placeholder="passive verb" /> monthly into your bank account.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="are set out">
+        <strong>3.</strong> Full terms and conditions <input type="text" placeholder="passive verb" /> in the enclosed handbook.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="text" data-answer="will be issued">
+        <strong>4.</strong> Your formal contract <input type="text" placeholder="passive verb" /> once we receive your written acceptance.
+        <span class="feedback"></span>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-primary" onclick="checkSection('ex-writing-b')">Check</button>
+        <button onclick="showSectionAnswers('ex-writing-b')">Show Answers</button>
+        <button onclick="resetSection('ex-writing-b')">Reset</button>
+      </div>
+    </section>
+
+    <!-- 8. WRITING C — REPLY TO RECRUITMENT OFFICER -->
+    <section class="card" id="ex-writing-c">
+      <h2>8. Writing C — Write a Reply Accepting a Job Offer</h2>
+      <p class="instruction">Write a polite reply accepting the offer, confirming your start date, and mentioning an enclosed document.</p>
+      <textarea id="letterReplyArea" placeholder="Dear Ms...,&#10;&#10;Thank you very much for your letter..."></textarea>
+      <div class="card-actions">
+        <button onclick="toggleSample('sampleReply')">Show / Hide Sample Answer</button>
+        <button onclick="document.getElementById('letterReplyArea').value = ''">Clear Text</button>
+      </div>
+      <div class="sample-box" id="sampleReply">
+        <strong>Sample Answer:</strong>
+        Dear Ms Poulson,
+
+        Thank you very much for your letter of 14 March and for the attached details regarding the position. I am delighted to have been selected and would like to confirm that I accept the offer and can start on 8 April.
+
+        As requested, I enclose the completed medical form.
+
+        Yours sincerely,
+        Andrew Harris
+      </div>
+    </section>
+
+    <!-- 9. LINKING IDEAS D — CAUSE & EFFECT LINKERS (2–6) -->
     <section class="card" id="ex-linking-d">
-      <h2>Linking Ideas D — Cause &amp; Effect Linkers</h2>
-      <p class="instruction">Choose the correct linker for each sentence.</p>
+      <h2>9. Linking Ideas D — Choose the Best Linker (2–6)</h2>
+      <p class="instruction">Choose the correct option (a, b or c) to complete each sentence.</p>
+      <div class="example-box"><strong>Example (1):</strong> <u>Since</u> everyone has arrived, let's start the meeting. (a)</div>
 
       <div class="item" data-type="radio" data-answer="a">
-        1. The launch was postponed _______ supply delays.
+        <strong>2.</strong> Delivery of the new batch was delayed _______ supply chain issues.
         <div class="mc-options">
-          <label><input type="radio" name="l1" value="a" /> a) owing to</label>
-          <label><input type="radio" name="l1" value="b" /> b) because</label>
-          <label><input type="radio" name="l1" value="c" /> c) since</label>
+          <label><input type="radio" name="ld2" value="a" /> a) owing to</label>
+          <label><input type="radio" name="ld2" value="b" /> b) because</label>
+          <label><input type="radio" name="ld2" value="c" /> c) for</label>
+        </div>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="radio" data-answer="c">
+        <strong>3.</strong> The gradual rise in output is _______ our investment in new equipment.
+        <div class="mc-options">
+          <label><input type="radio" name="ld3" value="a" /> a) because</label>
+          <label><input type="radio" name="ld3" value="b" /> b) since</label>
+          <label><input type="radio" name="ld3" value="c" /> c) due to</label>
+        </div>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="radio" data-answer="c">
+        <strong>4.</strong> The campaign had little impact, _______ the team revised the strategy.
+        <div class="mc-options">
+          <label><input type="radio" name="ld4" value="a" /> a) owing to</label>
+          <label><input type="radio" name="ld4" value="b" /> b) as</label>
+          <label><input type="radio" name="ld4" value="c" /> c) so</label>
         </div>
         <span class="feedback"></span>
       </div>
 
       <div class="item" data-type="radio" data-answer="b">
-        2. The team worked late, _______ they finished the report on time.
+        <strong>5.</strong> The director is away this week, _______ decisions will wait until Monday.
         <div class="mc-options">
-          <label><input type="radio" name="l2" value="a" /> a) due to</label>
-          <label><input type="radio" name="l2" value="b" /> b) so</label>
-          <label><input type="radio" name="l2" value="c" /> c) owing to</label>
+          <label><input type="radio" name="ld5" value="a" /> a) as</label>
+          <label><input type="radio" name="ld5" value="b" /> b) so</label>
+          <label><input type="radio" name="ld5" value="c" /> c) since</label>
+        </div>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="item" data-type="radio" data-answer="c">
+        <strong>6.</strong> _______ budget cuts, the training workshop had to be postponed.
+        <div class="mc-options">
+          <label><input type="radio" name="ld6" value="a" /> a) As</label>
+          <label><input type="radio" name="ld6" value="b" /> b) Since</label>
+          <label><input type="radio" name="ld6" value="c" /> c) Owing to</label>
         </div>
         <span class="feedback"></span>
       </div>
@@ -363,6 +709,28 @@
         <button class="btn-primary" onclick="checkSection('ex-linking-d')">Check</button>
         <button onclick="showSectionAnswers('ex-linking-d')">Show Answers</button>
         <button onclick="resetSection('ex-linking-d')">Reset</button>
+      </div>
+    </section>
+
+    <!-- 10. LINKING IDEAS E — FUNCTION OF LINKERS -->
+    <section class="card" id="ex-linking-e">
+      <h2>10. Linking Ideas E — Function of the Linkers</h2>
+      <p class="instruction">Choose the correct explanation (a, b or c) for what the linkers do.</p>
+
+      <div class="item" data-type="radio" data-answer="b">
+        The linkers in the previous exercise are used to:
+        <div class="mc-options">
+          <label><input type="radio" name="le1" value="a" /> a) contrast ideas</label>
+          <label><input type="radio" name="le1" value="b" /> b) express the cause or reason/result relationship</label>
+          <label><input type="radio" name="le1" value="c" /> c) add extra background information</label>
+        </div>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-primary" onclick="checkSection('ex-linking-e')">Check</button>
+        <button onclick="showSectionAnswers('ex-linking-e')">Show Answers</button>
+        <button onclick="resetSection('ex-linking-e')">Reset</button>
       </div>
     </section>
   </div>
@@ -376,6 +744,10 @@
       const type = item.dataset.type;
       if (type === 'text') {
         const el = item.querySelector('input[type="text"]');
+        return el ? el.value : '';
+      }
+      if (type === 'textarea') {
+        const el = item.querySelector('textarea');
         return el ? el.value : '';
       }
       if (type === 'select') {
@@ -434,6 +806,8 @@
         const type = item.dataset.type;
         if (type === 'text') {
           item.querySelector('input[type="text"]').value = firstAns;
+        } else if (type === 'textarea') {
+          item.querySelector('textarea').value = firstAns;
         } else if (type === 'select') {
           item.querySelector('select').value = firstAns;
         } else if (type === 'radio') {
@@ -453,6 +827,7 @@
         if (fb) fb.textContent = '';
         const type = item.dataset.type;
         if (type === 'text') item.querySelector('input[type="text"]').value = '';
+        if (type === 'textarea') item.querySelector('textarea').value = '';
         if (type === 'select') item.querySelector('select').value = '';
         if (type === 'radio') {
           item.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
@@ -462,15 +837,23 @@
     }
 
     function checkAll() {
-      document.querySelectorAll('section.card').forEach(sec => checkSection(sec.id));
+      document.querySelectorAll('section.card').forEach(sec => {
+        if (sec.querySelector('.item[data-answer]')) checkSection(sec.id);
+      });
     }
 
     function showAllAnswers() {
-      document.querySelectorAll('section.card').forEach(sec => showSectionAnswers(sec.id));
+      document.querySelectorAll('section.card').forEach(sec => {
+        if (sec.querySelector('.item[data-answer]')) showSectionAnswers(sec.id);
+      });
     }
 
     function resetAll() {
-      document.querySelectorAll('section.card').forEach(sec => resetSection(sec.id));
+      document.querySelectorAll('section.card').forEach(sec => {
+        if (sec.querySelector('.item[data-answer]')) resetSection(sec.id);
+      });
+      const reply = document.getElementById('letterReplyArea');
+      if (reply) reply.value = '';
     }
 
     function toggleSample(id) {
