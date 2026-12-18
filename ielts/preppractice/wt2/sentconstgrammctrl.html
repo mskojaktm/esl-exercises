@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="IELTS Writing Task 2 lesson: sentence construction and grammatical control.">
+<title>IELTS Writing Task 2 | Sentence Construction</title>
+<style>
+:root{
+  --bg:#f4f6fa;--surface:#fff;--ink:#172033;--muted:#667085;--line:#dce2ec;
+  --accent:#3157a4;--accent-light:#eaf0ff;--green:#16794b;--red:#b42318;
+  --amber:#946200;--shadow:0 8px 28px rgba(24,39,75,.08);--radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,#172b55,#3157a4);color:#fff;padding:42px 20px 34px}
+.hero,.container{max-width:980px;margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;font-weight:800;opacity:.8}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:.45rem 0}
+header p{max-width:720px;color:#e3eaff;margin:.7rem 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.meta span{border:1px solid #ffffff55;background:#ffffff14;padding:6px 11px;border-radius:99px;font-size:.85rem}
+.container{padding:26px 18px 60px}
+.progress-wrap{position:sticky;top:0;z-index:5;background:#f4f6faeF;padding:12px 0 14px;backdrop-filter:blur(8px)}
+.progress-head{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--muted);margin-bottom:7px}
+.progress{height:8px;background:#dfe5ef;border-radius:99px;overflow:hidden}
+.progress>div{height:100%;width:0;background:var(--accent);transition:width .25s}
+.intro,.task,.teacher,.reflection{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:18px 0}
+h2{font-size:1.45rem;line-height:1.25;margin:0 0 8px}
+h3{font-size:1.08rem;margin:20px 0 8px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{background:var(--accent-light);color:var(--accent);font-size:.78rem;font-weight:700;padding:4px 9px;border-radius:99px}
+.time{float:right;color:var(--muted);font-size:.83rem;font-weight:650}
+.instruction{background:#f7f9fd;border-left:4px solid var(--accent);padding:12px 15px;border-radius:0 10px 10px 0;margin:14px 0}
+.question{padding:13px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border-bottom:0}
+.qtext{font-weight:620;margin-bottom:8px}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.option{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;cursor:pointer;font:inherit}
+.option:hover{border-color:var(--accent)}
+.option.selected{background:var(--accent-light);border-color:var(--accent);color:var(--accent);font-weight:700}
+.option.correct{background:#e8f6ee;border-color:#65b58a;color:#11633d}
+.option.incorrect{background:#fff0ee;border-color:#e49a93;color:#a52820}
+textarea,input[type=text]{width:100%;border:1px solid #cbd3df;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:76px;resize:vertical}
+textarea:focus,input:focus{outline:3px solid #3157a422;border-color:var(--accent)}
+button{border:0;border-radius:10px;padding:10px 15px;background:var(--accent);color:#fff;font:650 .92rem system-ui;cursor:pointer}
+button:hover{filter:brightness(.94)}
+button.secondary{background:#edf1f7;color:#27344b}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.feedback{margin-top:10px;font-size:.9rem;font-weight:650}
+.good{color:var(--green)}.bad{color:var(--red)}.note{color:var(--amber)}
+details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:12px 0;background:#fbfcfe}
+summary{cursor:pointer;font-weight:700;color:#27344b}
+.answer{padding:10px 0 0;color:#344054}
+.answer ol,.answer ul{padding-left:22px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93rem}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f5f7fb}
+.timerbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f7f9fd;border:1px solid var(--line);padding:12px 14px;border-radius:12px}
+#timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.2rem}
+.checkline{display:flex;gap:9px;align-items:flex-start;margin:9px 0}
+.checkline input{margin-top:6px;accent-color:var(--accent)}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px}
+@media(max-width:650px){.intro,.task,.teacher,.reflection{padding:18px}.time{float:none;display:block;margin:4px 0}table{font-size:.85rem}th,td{padding:7px}}
+@media print{body{background:#fff}.progress-wrap,.actions,.timerbox button,.option{display:none!important}.intro,.task,.teacher,.reflection{box-shadow:none;break-inside:avoid}.teacher details{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="eyebrow">IELTS Academic · Writing Task 2</div>
+    <h1>Sentence Construction<br>&amp; Grammatical Control</h1>
+    <p>A focused lesson on building accurate complex sentences, connecting clauses and avoiding common sentence-level errors.</p>
+    <div class="meta"><span>70 minutes</span><span>Target: Band 6 → Band 7</span><span>4 core exercises + writing</span></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="progress-wrap">
+    <div class="progress-head"><span>Lesson progress</span><span id="progressText">0 of 5 sections completed</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+  </div>
+
+  <section class="intro">
+    <h2>Learning objectives</h2>
+    <p>By the end of this lesson, you should be able to:</p>
+    <ul>
+      <li>use <em>although, despite, because</em> and <em>because of</em> accurately;</li>
+      <li>identify and repair comma splices, fragments and faulty relative clauses;</li>
+      <li>combine simple sentences into accurate complex sentences;</li>
+      <li>edit your own writing for grammatical accuracy and punctuation.</li>
+    </ul>
+    <div class="instruction"><strong>Important:</strong> Complex sentences are useful only when they are grammatically accurate and communicate the intended meaning clearly. Do not make a sentence more complicated just to make it look advanced.</div>
+    <div class="timerbox">
+      <strong>Optional lesson timer</strong><span id="timer">70:00</span>
+      <button type="button" onclick="startTimer()">Start</button>
+      <button type="button" class="secondary" onclick="pauseTimer()">Pause</button>
+      <button type="button" class="secondary" onclick="resetTimer()">Reset</button>
+    </div>
+    <p class="muted"><small>Suggested timing: Exercise 1 — 12 min; Exercise 2 — 15 min; Exercise 3 — 15 min; Exercise 4 — 13 min; independent writing and review — 15 min.</small></p>
+  </section>
+
+  <section class="task" id="ex1">
+    <span class="time">12 minutes</span>
+    <h2>Exercise 1. Choose the correct construction</h2>
+    <div class="pills"><span class="pill">Although / Despite</span><span class="pill">Because / Because of</span><span class="pill">Grammar in context</span></div>
+    <p>Choose the option that completes each sentence correctly. Pay attention to what follows the linking expression: a complete clause, a noun phrase or an -ing form.</p>
+    <div id="choiceQuestions"></div>
+    <div class="actions"><button onclick="checkChoices()">Check answers</button><button class="secondary" onclick="resetChoices()">Try again</button></div>
+    <div id="choiceFeedback" class="feedback" aria-live="polite"></div>
+    <details><summary>Grammar reminder</summary><div class="answer">
+      <ul>
+        <li><strong>Although + subject + verb:</strong> Although smartphones are useful, they can be distracting.</li>
+        <li><strong>Despite / In spite of + noun or -ing:</strong> Despite their benefits, smartphones can be distracting. / Despite being useful, they can be distracting.</li>
+        <li><strong>Because + subject + verb:</strong> Children may lose sleep because they use their phones late at night.</li>
+        <li><strong>Because of + noun phrase:</strong> Children may lose sleep because of late-night phone use.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section class="task" id="ex2">
+    <span class="time">15 minutes</span>
+    <h2>Exercise 2. Repair the sentence</h2>
+    <div class="pills"><span class="pill">Error correction</span><span class="pill">Clause boundaries</span><span class="pill">Punctuation</span></div>
+    <p>Each sentence contains at least one grammatical or punctuation problem. Rewrite it correctly without changing its intended meaning. Then compare your version with the suggested correction.</p>
+    <div id="repairQuestions"></div>
+    <details><summary>Suggested answers and explanations</summary><div class="answer">
+      <ol>
+        <li><strong>Although smartphones are useful, they can distract children from their studies.</strong> Do not use <em>although</em> and <em>but</em> together in this construction.</li>
+        <li><strong>Despite spending several hours online, children still have to complete their homework.</strong> Use a noun or -ing form after <em>despite</em>.</li>
+        <li><strong>There are many applications that are designed to attract children's attention.</strong> Do not put a comma before a defining relative clause.</li>
+        <li><strong>Modern technology develops rapidly, and this creates new opportunities for education.</strong> Two independent clauses cannot normally be joined with only a comma.</li>
+        <li><strong>Children who spend too much time playing games may have problems with concentration.</strong> The plural subject <em>children</em> takes <em>spend</em>.</li>
+        <li><strong>Because smartphones are easily accessible, children can use them almost anywhere.</strong> Use <em>because</em> before a clause; use <em>because of</em> before a noun phrase.</li>
+        <li><strong>Many applications contain entertaining content that makes children spend more time using them, which can affect their studies.</strong> The relative clause must be attached clearly. Another valid solution is to split this into two sentences.</li>
+        <li><strong>Despite the advantages of technology, excessive screen time can be harmful.</strong> The correct form is <em>despite</em>, not <em>despite of</em>.</li>
+      </ol>
+      <p><strong>Teacher note:</strong> Accept other grammatically sound rewrites that preserve the intended meaning.</p>
+    </div></details>
+  </section>
+
+  <section class="task" id="ex3">
+    <span class="time">15 minutes</span>
+    <h2>Exercise 3. Combine the sentences</h2>
+    <div class="pills"><span class="pill">Sentence transformation</span><span class="pill">Complex sentences</span></div>
+    <p>Combine each pair or group into <strong>one grammatically correct sentence</strong>. Use the structure given. You may change the wording, but preserve the original meaning.</p>
+    <div id="combineQuestions"></div>
+    <details><summary>Suggested answers</summary><div class="answer">
+      <ol>
+        <li>Although smartphones provide entertainment, they can distract children from their homework.</li>
+        <li>Because children spend too much time online, they may become less physically active.</li>
+        <li>Applications that contain colourful content attract children's attention. / Applications, which often contain colourful content, attract children's attention. (The choice depends on whether the information is defining.)</li>
+        <li>If parents limit screen time, children may have more time for other activities.</li>
+        <li>While technology provides educational opportunities, it also creates certain risks.</li>
+        <li>Children who use smartphones excessively may experience a decline in academic performance.</li>
+      </ol>
+      <p>Other accurate versions are possible. Check that the required structure is used and that the meaning has not changed.</p>
+    </div></details>
+  </section>
+
+  <section class="task" id="ex4">
+    <span class="time">13 minutes</span>
+    <h2>Exercise 4. Sentence boundary challenge</h2>
+    <div class="pills"><span class="pill">Fragments</span><span class="pill">Comma splices</span><span class="pill">Sentence analysis</span></div>
+    <p>Classify each item as:</p>
+    <ul><li><strong>Correct</strong> — the sentence is grammatically complete and correctly punctuated.</li>
+      <li><strong>Comma splice</strong> — two independent clauses are joined with only a comma.</li>
+      <li><strong>Fragment</strong> — the item is not a complete sentence.</li>
+      <li><strong>Other error</strong> — another grammatical or punctuation problem.</li></ul>
+    <div id="classifyQuestions"></div>
+    <div class="actions"><button onclick="checkClassification()">Check answers</button><button class="secondary" onclick="resetClassification()">Try again</button></div>
+    <div id="classifyFeedback" class="feedback" aria-live="polite"></div>
+    <details><summary>Answers and explanations</summary><div class="answer">
+      <ol>
+        <li><strong>Comma splice.</strong> Two independent clauses are joined by a comma. Use a full stop, a semicolon, or a coordinating conjunction.</li>
+        <li><strong>Correct.</strong> The <em>although</em>-clause is subordinate and is correctly followed by the main clause.</li>
+        <li><strong>Correct.</strong> The relative clause introduced by <em>which</em> is correctly attached to the preceding clause.</li>
+        <li><strong>Fragment.</strong> The <em>because</em>-clause has no main clause.</li>
+        <li><strong>Correct.</strong> The sentence is complete and the subordinate phrase is correctly integrated.</li>
+        <li><strong>Fragment / faulty punctuation.</strong> <em>Which makes them particularly attractive to young people</em> is a relative clause without an independent main clause in this position. Join it to the previous sentence: <em>Smartphones are widely available, which makes them particularly attractive to young people.</em></li>
+      </ol>
+    </div></details>
+  </section>
+
+  <section class="task" id="writing">
+    <span class="time">15 minutes</span>
+    <h2>Independent writing and self-editing</h2>
+    <div class="pills"><span class="pill">Transfer to IELTS writing</span><span class="pill">Self-correction</span></div>
+    <p><strong>IELTS-style question:</strong></p>
+    <div class="instruction">Some people believe that children should spend less time using electronic devices and more time participating in outdoor activities. To what extent do you agree or disagree?</div>
+    <p>Write one body paragraph of <strong>100–120 words</strong> expressing one clear argument in support of your position.</p>
+    <h3>Your paragraph</h3>
+    <textarea id="paragraph" placeholder="Write your body paragraph here..." rows="7"></textarea>
+    <div class="actions">
+      <button class="secondary" onclick="countWords()">Count words</button>
+      <span id="wordCount" class="muted" aria-live="polite">0 words</span>
+    </div>
+    <h3>Five-pass editing checklist</h3>
+    <p class="muted">Read your paragraph five times. Each time, focus on a different type of problem.</p>
+    <label class="checkline"><input type="checkbox"> <span><strong>Grammar:</strong> subject–verb agreement, articles, verb forms and prepositions.</span></label>
+    <label class="checkline"><input type="checkbox"> <span><strong>Sentence construction:</strong> fragments, comma splices, subordinate clauses and relative clauses.</span></label>
+    <label class="checkline"><input type="checkbox"> <span><strong>Punctuation:</strong> commas, full stops and apostrophes.</span></label>
+    <label class="checkline"><input type="checkbox"> <span><strong>Clarity:</strong> pronouns have clear references; each sentence follows logically.</span></label>
+    <label class="checkline"><input type="checkbox"> <span><strong>Task Response:</strong> the paragraph develops one relevant argument and supports it with an explanation or example.</span></label>
+    <details><summary>Self-assessment prompts</summary><div class="answer">
+      <ul>
+        <li>Have I used at least two different complex sentence structures accurately?</li>
+        <li>Have I avoided joining independent clauses with a comma alone?</li>
+        <li>Does every sentence contribute to the paragraph's central argument?</li>
+        <li>Have I explained how or why my example supports the claim?</li>
+        <li>Can I simplify any sentence without losing meaning?</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section class="reflection">
+    <h2>Lesson reflection</h2>
+    <p>Complete these statements orally or in writing.</p>
+    <ol>
+      <li>The difference between <em>although</em> and <em>despite</em> is...</li>
+      <li>A comma splice occurs when...</li>
+      <li>One sentence structure I can now use more confidently is...</li>
+      <li>The error I need to watch for in my next essay is...</li>
+    </ol>
+    <label class="checkline"><input type="checkbox" class="section-done"> <span>I have completed the lesson and reviewed my writing.</span></label>
+  </section>
+
+  <section class="teacher">
+    <h2>Teacher's answer key</h2>
+    <p class="muted">The detailed keys for Exercises 1–4 are hidden in the relevant sections. Use the notes below when reviewing the student's independent paragraph.</p>
+    <details>
+      <summary>Teacher notes: what to look for</summary>
+      <div class="answer">
+        <h3>Priority 1: Clause structure</h3>
+        <p>Check whether the student distinguishes independent clauses from subordinate clauses. A sentence beginning with <em>although</em>, <em>because</em> or <em>if</em> usually needs a main clause to complete the meaning.</p>
+        <h3>Priority 2: Concession and reason</h3>
+        <p>Check the pattern after <em>although / despite</em> and <em>because / because of</em>. Ask the student to explain the grammatical form, not merely select the right answer.</p>
+        <h3>Priority 3: Relative clauses</h3>
+        <p>Check whether the relative clause is defining or non-defining. A defining clause normally has no comma; a non-defining clause is separated by commas.</p>
+        <h3>Priority 4: Accuracy over complexity</h3>
+        <p>Do not reward a long sentence if the grammar is unstable. A clear combination of simple and complex sentences is preferable to a series of overloaded sentences.</p>
+        <h3>Suggested evaluation</h3>
+        <ul>
+          <li><strong>Secure:</strong> the student identifies the structure and corrects it independently.</li>
+          <li><strong>Developing:</strong> the student can correct the error after a prompt or reminder.</li>
+          <li><strong>Needs further practice:</strong> the student repeatedly confuses clause types or cannot explain why the correction works.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <div class="footer">IELTS Writing Task 2 · Sentence Construction &amp; Grammatical Control</div>
+</main>
+
+<script>
+const choiceData = [
+ {q:"1. ______ smartphones provide access to educational resources, excessive use can be harmful.",opts:["Although","Despite"],a:0,why:"Although is followed by a subject and verb: 'smartphones provide'."},
+ {q:"2. ______ the benefits of modern technology, children should have limits on their screen time.",opts:["Although","Despite"],a:1,why:"Despite is followed by a noun phrase: 'the benefits'."},
+ {q:"3. ______ children spend too much time online, they may have less time for homework.",opts:["Because","Because of"],a:0,why:"Because introduces a clause: 'children spend'."},
+ {q:"4. ______ spending several hours on social media, some teenagers struggle to concentrate.",opts:["Although","Despite"],a:1,why:"Despite can be followed by an -ing form: 'spending'."},
+ {q:"5. ______ smartphones can be useful, they should not replace face-to-face communication.",opts:["Despite","Although"],a:1,why:"Although introduces the complete clause 'smartphones can be useful'."},
+ {q:"6. ______ the increasing popularity of online learning, classroom education remains important.",opts:["Although","Despite"],a:1,why:"Despite is followed by the noun phrase 'the increasing popularity'."}
+];
+const repairData = [
+ "Although smartphones are useful, but they can distract children from their studies.",
+ "Despite children spend several hours online, they still have to complete their homework.",
+ "There are many applications, that are designed to attract children's attention.",
+ "Modern technology develops rapidly, this creates new opportunities for education.",
+ "Children who spends too much time playing games may have problems with concentration.",
+ "Because of smartphones are easily accessible, children can use them almost anywhere.",
+ "Many applications contain entertaining content which makes children spend more time using them, this can affect their studies.",
+ "Despite of the advantages of technology, excessive screen time can be harmful."
+];
+const combineData = [
+ {prompt:"Smartphones provide entertainment. They can distract children from homework.",structure:"Use: Although",hint:"Although + subject + verb, main clause."},
+ {prompt:"Children spend too much time online. They may become less physically active.",structure:"Use: Because",hint:"Because + subject + verb."},
+ {prompt:"Applications attract children's attention. They contain colourful content.",structure:"Use a relative clause",hint:"Try: applications that..."},
+ {prompt:"Parents limit screen time. Children have more time for other activities.",structure:"Use: If",hint:"If + present simple, ... may/will + verb."},
+ {prompt:"Technology provides educational opportunities. It also creates certain risks.",structure:"Use: While",hint:"While can express contrast."},
+ {prompt:"Some children use smartphones excessively. Their academic performance may suffer.",structure:"Use a relative clause",hint:"Try: children who..."}
+];
+const classifyData = [
+ {q:"1. Children spend a considerable amount of time online, this can affect their sleep.",a:"Comma splice"},
+ {q:"2. Although smartphones are useful, many parents are concerned about their children's screen time.",a:"Correct"},
+ {q:"3. Children can access educational resources easily, which makes smartphones useful learning tools.",a:"Correct"},
+ {q:"4. Because many applications are entertaining.",a:"Fragment"},
+ {q:"5. Excessive smartphone use can affect children's studies, especially when they use their devices late at night.",a:"Correct"},
+ {q:"6. Smartphones are widely available. Which makes them particularly attractive to young people.",a:"Fragment"}
+];
+function renderChoices(){
+ const root=document.getElementById('choiceQuestions');
+ root.innerHTML=choiceData.map((x,i)=>`<div class="question"><div class="qtext">${x.q}</div><div class="options">${x.opts.map((o,j)=>`<button type="button" class="option" data-q="${i}" data-v="${j}" onclick="selectOption(this)">${o}</button>`).join('')}</div><div class="muted" id="why${i}" style="font-size:.88rem;margin-top:5px"></div></div>`).join('');
+}
+function selectOption(el){
+ document.querySelectorAll(`.option[data-q="${el.dataset.q}"]`).forEach(b=>b.classList.remove('selected','correct','incorrect'));
+ el.classList.add('selected');
+}
+function checkChoices(){
+ let score=0;
+ choiceData.forEach((x,i)=>{
+ const chosen=document.querySelector(`.option[data-q="${i}"].selected`);
+ document.querySelectorAll(`.option[data-q="${i}"]`).forEach((b,j)=>{if(j===x.a)b.classList.add('correct');});
+ const why=document.getElementById('why'+i);
+ if(chosen && Number(chosen.dataset.v)===x.a){score++;why.innerHTML=`<span class="good">Correct.</span> ${x.why}`;}
+ else{if(chosen)chosen.classList.add('incorrect');why.innerHTML=`<span class="bad">Not quite.</span> ${x.why}`;}
+ });
+ document.getElementById('choiceFeedback').textContent=`Your score: ${score}/${choiceData.length}. Review the explanation for each item.`;
+}
+function resetChoices(){renderChoices();document.getElementById('choiceFeedback').textContent='';}
+function renderRepairs(){
+ document.getElementById('repairQuestions').innerHTML=repairData.map((q,i)=>`<div class="question"><div class="qtext">${i+1}. ${q}</div><textarea rows="2" placeholder="Write your corrected sentence..."></textarea></div>`).join('');
+}
+function renderCombine(){
+ document.getElementById('combineQuestions').innerHTML=combineData.map((x,i)=>`<div class="question"><div class="qtext">${i+1}. ${x.prompt}</div><p class="muted"><strong>${x.structure}</strong></p><textarea rows="2" placeholder="Write one combined sentence..."></textarea><details><summary>Hint</summary><div class="answer">${x.hint}</div></details></div>`).join('');
+}
+function renderClassify(){
+ const opts=["Correct","Comma splice","Fragment","Other error"];
+ document.getElementById('classifyQuestions').innerHTML=classifyData.map((x,i)=>`<div class="question"><div class="qtext">${x.q}</div><div class="options">${opts.map(o=>`<button type="button" class="option" data-cq="${i}" data-v="${o}" onclick="selectClass(this)">${o}</button>`).join('')}</div></div>`).join('');
+}
+function selectClass(el){
+ document.querySelectorAll(`.option[data-cq="${el.dataset.cq}"]`).forEach(b=>b.classList.remove('selected','correct','incorrect'));
+ el.classList.add('selected');
+}
+function checkClassification(){
+ let score=0;
+ classifyData.forEach((x,i)=>{
+ const chosen=document.querySelector(`.option[data-cq="${i}"].selected`);
+ document.querySelectorAll(`.option[data-cq="${i}"]`).forEach(b=>{if(b.dataset.v===x.a)b.classList.add('correct');});
+ if(chosen && chosen.dataset.v===x.a)score++;
+ else if(chosen)chosen.classList.add('incorrect');
+ });
+ document.getElementById('classifyFeedback').textContent=`Your score: ${score}/${classifyData.length}. Open the answer section to review the explanations.`;
+}
+function resetClassification(){renderClassify();document.getElementById('classifyFeedback').textContent='';}
+function countWords(){
+ const t=document.getElementById('paragraph').value.trim();
+ const n=t?t.split(/\s+/).length:0;
+ document.getElementById('wordCount').textContent=`${n} words${n<100?' — aim for at least 100.':n>120?' — try to stay within 100–120 words.':' — within the target range.'}`;
+}
+let remaining=70*60,interval=null;
+function updateTimer(){document.getElementById('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');}
+function startTimer(){if(interval)return;interval=setInterval(()=>{if(remaining>0){remaining--;updateTimer()}else{pauseTimer();}},1000);}
+function pauseTimer(){clearInterval(interval);interval=null;}
+function resetTimer(){pauseTimer();remaining=70*60;updateTimer();}
+const sections=['ex1','ex2','ex3','ex4','writing'];
+function updateProgress(){
+ let done=0;
+ sections.forEach(id=>{const el=document.getElementById(id);if(el.querySelector('textarea') && id==='writing'){if(el.querySelector('#paragraph').value.trim().length>0)done++;}else if(el.querySelectorAll('textarea').length && [...el.querySelectorAll('textarea')].every(t=>t.value.trim().length>0))done++;});
+ const checks=document.querySelectorAll('.section-done');
+ if(checks.length && checks[0].checked)done=5;
+ document.getElementById('progressText').textContent=`${done} of 5 sections completed`;
+ document.getElementById('progressBar').style.width=(done/5*100)+'%';
+}
+document.addEventListener('input',e=>{if(e.target.matches('textarea'))updateProgress();});
+document.addEventListener('change',updateProgress);
+renderChoices();renderRepairs();renderCombine();renderClassify();updateTimer();updateProgress();
+</script>
+</body>
+</html>
