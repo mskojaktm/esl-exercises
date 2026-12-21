@@ -16,7 +16,7 @@
     /* Crossword Grid Sizing & Responsive Cells */
     .cw-grid {
       display: grid;
-      grid-template-columns: repeat(14, minmax(1.85rem, 2.35rem));
+      grid-template-columns: repeat(16, minmax(1.85rem, 2.35rem));
       grid-template-rows: repeat(14, minmax(1.85rem, 2.35rem));
       gap: 2px;
       background-color: #cbd5e1;
@@ -382,7 +382,7 @@
         number: 4,
         direction: 'across',
         row: 4,
-        col: 1,
+        col: 5,
         answer: 'PLAYTENNIS',
         wordsCount: 2,
         svg: `
@@ -417,7 +417,7 @@
         id: '5-across',
         number: 5,
         direction: 'across',
-        row: 8,
+        row: 10,
         col: 2,
         answer: 'RIDEABIKE',
         wordsCount: 3,
@@ -448,8 +448,8 @@
         id: '6-across',
         number: 6,
         direction: 'across',
-        row: 10,
-        col: 2,
+        row: 7,
+        col: 4,
         answer: 'PLAYFOOTBALL',
         wordsCount: 2,
         svg: `
@@ -477,7 +477,7 @@
     ];
 
     const NUM_ROWS = 14;
-    const NUM_COLS = 14;
+    const NUM_COLS = 16;
     const MAX_ATTEMPTS_PER_WORD = 5;
     const HINT_LENGTH_RATIO = 0.35; // Up to 35% of each word's letters can be revealed as hints
 
