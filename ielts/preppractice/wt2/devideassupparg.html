@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Writing Task 2 | Lesson 2 — Developing Ideas</title>
+<style>
+:root {
+  --bg:#f4f6fa; --surface:#fff; --ink:#172033; --muted:#667085;
+  --line:#dce2ec; --accent:#3157a4; --light:#eaf0ff;
+  --green:#16794b; --red:#b42318; --amber:#946200;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif
+}
+header {
+  background:linear-gradient(125deg,#172b55,#3157a4);
+  color:white;padding:38px 20px
+}
+.hero,.container {max-width:950px;margin:auto}
+h1 {font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:8px 0}
+header p {color:#e3eaff;max-width:700px}
+.meta {display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span {
+  border:1px solid #ffffff55;background:#ffffff15;
+  padding:5px 12px;border-radius:20px;font-size:.85rem
+}
+.container {padding:20px 16px 60px}
+.task,.intro,.teacher {
+  background:white;border:1px solid var(--line);
+  border-radius:16px;padding:23px;margin:18px 0;
+  box-shadow:0 6px 24px #18274b0b
+}
+h2 {font-size:1.4rem;margin:0 0 8px}
+h3 {font-size:1.05rem;margin:18px 0 7px}
+.muted {color:var(--muted)}
+.time {float:right;color:var(--muted);font-size:.85rem}
+.instruction {
+  background:#f7f9fd;border-left:4px solid var(--accent);
+  padding:12px 15px;border-radius:0 9px 9px 0;margin:13px 0
+}
+.question {padding:13px 0;border-bottom:1px solid var(--line)}
+.question:last-child {border-bottom:0}
+.qtext {font-weight:650;margin-bottom:8px}
+.options {display:flex;flex-wrap:wrap;gap:8px}
+.option {
+  border:1px solid var(--line);background:white;
+  border-radius:9px;padding:7px 12px;cursor:pointer;font:inherit
+}
+.option.selected {background:var(--light);border-color:var(--accent)}
+.option.correct {background:#e8f6ee;border-color:#65b58a;color:#11633d}
+.option.incorrect {background:#fff0ee;border-color:#e49a93;color:#a52820}
+textarea,input {
+  width:100%;border:1px solid #cbd3df;border-radius:9px;
+  padding:11px;font:inherit;color:var(--ink);background:white
+}
+textarea {min-height:90px;resize:vertical}
+button {
+  border:0;border-radius:9px;padding:10px 15px;
+  background:var(--accent);color:white;font-weight:650;
+  cursor:pointer
+}
+button.secondary {background:#edf1f7;color:#27344b}
+.actions {display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.feedback {font-size:.9rem;font-weight:650;margin-top:8px}
+.good {color:var(--green)} .bad {color:var(--red)}
+details {
+  border:1px solid var(--line);border-radius:11px;
+  padding:13px;margin:12px 0;background:#fbfcfe
+}
+summary {cursor:pointer;font-weight:700}
+.answer {padding:10px 0;color:#344054}
+.pill {
+  display:inline-block;background:var(--light);color:var(--accent);
+  padding:4px 9px;border-radius:20px;font-size:.78rem;font-weight:700
+}
+.progress-wrap {
+  position:sticky;top:0;background:#f4f6faee;
+  padding:12px 0;z-index:5
+}
+.progress {height:7px;background:#dfe5ef;border-radius:20px;overflow:hidden}
+.progress div {height:100%;width:0;background:var(--accent)}
+.progress-label {font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.teacher {border:2px solid var(--accent);background:#f8faff}
+.teacher summary {color:var(--accent)}
+.wordcount {text-align:right;color:var(--muted);font-size:.85rem}
+@media(max-width:600px) {
+  .task,.intro,.teacher {padding:17px}
+}
+@media print {
+  .progress-wrap,button {display:none}
+  body {background:white}
+  .task,.intro,.teacher {box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="hero">
+<div class="pill">IELTS WRITING TASK 2</div>
+<h1>Lesson 2: Developing Ideas and Supporting Arguments</h1>
+<p>Learn how to turn simple opinions into clear, logically developed and well-supported arguments.</p>
+<div class="meta">
+<span>70 minutes</span>
+<span>Band 6 → Band 7</span>
+<span>Argument development</span>
+<span>Interactive practice</span>
+</div>
+</div>
+</header>
+
+<main class="container">
+
+<div class="progress-wrap">
+<div class="progress-label">Lesson progress</div>
+<div class="progress"><div id="progressBar"></div></div>
+</div>
+
+<section class="intro">
+<h2>Lesson objectives</h2>
+<p>By the end of this lesson, you should be able to:</p>
+<ul>
+<li>Identify arguments that are too general or insufficiently developed.</li>
+<li>Explain why an argument is true instead of simply repeating it.</li>
+<li>Develop ideas through causes, mechanisms and consequences.</li>
+<li>Use examples to support arguments effectively.</li>
+<li>Construct a complete body paragraph.</li>
+</ul>
+<div class="instruction">
+<strong>Important principle:</strong> A strong IELTS argument does not simply state an opinion. It explains the idea, shows why it matters and supports it with relevant details.
+</div>
+</section>
+
+<!-- EXERCISE 1 -->
+
+<section class="task">
+<span class="time">10 minutes</span>
+<h2>Exercise 1 — Identify underdeveloped arguments</h2>
+<p class="muted">Recognise the difference between a basic statement and a developed argument.</p>
+
+<div class="instruction">
+Read each pair of statements. Choose the one that develops the idea more effectively.
+</div>
+
+<div id="exercise1"></div>
+
+<div class="actions">
+<button onclick="checkQuiz('exercise1')">Check answers</button>
+<button class="secondary" onclick="resetQuiz('exercise1')">Reset</button>
+</div>
+<div id="exercise1Feedback" class="feedback"></div>
+</section>
+
+<!-- EXERCISE 2 -->
+
+<section class="task">
+<span class="time">15 minutes</span>
+<h2>Exercise 2 — From general ideas to specific explanations</h2>
+<p class="muted">Make each argument more precise and convincing.</p>
+
+<div class="instruction">
+Each statement below is too general. Rewrite it by explaining WHY or HOW the situation happens.
+Aim for 2–3 complete sentences per answer.
+</div>
+
+<div class="question">
+<div class="qtext">1. Smartphones are bad for children.</div>
+<p class="muted">Explain what specific problems excessive smartphone use can cause and how they develop.</p>
+<textarea placeholder="Write your developed argument here..."></textarea>
+</div>
+
+<div class="question">
+<div class="qtext">2. Outdoor activities are important for young people.</div>
+<p class="muted">Explain the benefits and why they matter for children's development.</p>
+<textarea placeholder="Write your developed argument here..."></textarea>
+</div>
+
+<div class="question">
+<div class="qtext">3. Parents should control children's screen time.</div>
+<p class="muted">Explain why parental involvement is necessary and what it can achieve.</p>
+<textarea placeholder="Write your developed argument here..."></textarea>
+</div>
+
+<div class="question">
+<div class="qtext">4. Technology is useful in education.</div>
+<p class="muted">Explain how technology improves the learning process. Avoid simply saying that it makes learning easier.</p>
+<textarea placeholder="Write your developed argument here..."></textarea>
+</div>
+
+<details>
+<summary>Suggested model answers</summary>
+<div class="answer">
+<ol>
+<li>Excessive smartphone use can negatively affect children's concentration. Notifications and entertaining applications constantly interrupt their attention, making it more difficult for them to focus on homework or other demanding tasks.</li>
+<li>Outdoor activities help young people develop healthy physical habits. Regular exercise improves physical fitness and also provides opportunities to socialise and develop communication skills.</li>
+<li>Parents should monitor screen time because children may find it difficult to regulate their own behaviour. Setting reasonable limits can prevent excessive use and encourage children to spend time on studying, exercise and face-to-face interaction.</li>
+<li>Technology gives students access to a wide range of educational resources. For example, interactive applications can provide immediate feedback, allowing learners to identify mistakes and practise difficult topics at their own pace.</li>
+</ol>
+</div>
+</details>
+</section>
+
+<!-- EXERCISE 3 -->
+
+<section class="task">
+<span class="time">10 minutes</span>
+<h2>Exercise 3 — Explain the consequences</h2>
+<p class="muted">Develop a logical chain instead of jumping from a cause directly to a conclusion.</p>
+
+<div class="instruction">
+Complete each chain. Add the missing explanation and consequence. Each answer should contain a logical connection between the stages.
+</div>
+
+<div class="question">
+<div class="qtext">1. Children spend several hours playing online games.</div>
+<p>As a result, ...</p>
+<textarea placeholder="Explain the consequence and why it happens..."></textarea>
+</div>
+
+<div class="question">
+<div class="qtext">2. Schools introduce more technology into their classrooms.</div>
+<p>This can lead to ...</p>
+<textarea placeholder="Explain the possible positive consequence..."></textarea>
+</div>
+
+<div class="question">
+<div class="qtext">3. Parents encourage children to participate in team sports.</div>
+<p>Consequently, ...</p>
+<textarea placeholder="Explain the social or personal consequences..."></textarea>
+</div>
+
+<div class="question">
+<div class="qtext">4. Young people rely heavily on social media for communication.</div>
+<p>One possible consequence is ...</p>
+<textarea placeholder="Explain the mechanism and result..."></textarea>
+</div>
+
+<details>
+<summary>Suggested model answers</summary>
+<div class="answer">
+<ol>
+<li>As a result, they may have less time for homework and physical exercise. If this becomes a regular habit, their academic performance and physical health may suffer.</li>
+<li>This can lead to more interactive lessons. Digital resources allow teachers to present information in different formats, which may help students understand difficult concepts more easily.</li>
+<li>Consequently, children can learn how to cooperate with others and work towards shared goals. These skills may also help them communicate more effectively outside the sporting environment.</li>
+<li>One possible consequence is that they may have fewer opportunities to practise face-to-face communication. This could make it more difficult for some young people to develop confidence in real-life social situations.</li>
+</ol>
+</div>
+</details>
+</section>
+
+<!-- EXERCISE 4 -->
+
+<section class="task">
+<span class="time">15 minutes</span>
+<h2>Exercise 4 — Build a complete argument (PEEL)</h2>
+
+<p>Use the PEEL structure to develop a strong body paragraph.</p>
+
+<div class="instruction">
+<strong>P — Point:</strong> State your main argument.<br>
+<strong>E — Explanation:</strong> Explain why or how it happens.<br>
+<strong>E — Example:</strong> Give a relevant example.<br>
+<strong>L — Link:</strong> Connect the argument to the question.
+</div>
+
+<h3>Topic</h3>
+<p><strong>Some children spend hours every day on their smartphones. Why is this the case? Is this a positive or negative trend?</strong></p>
+
+<div class="question">
+<div class="qtext">1. POINT — What is your main argument?</div>
+<p class="muted">Example direction: excessive smartphone use can harm children's education.</p>
+<textarea placeholder="Write one clear topic sentence..."></textarea>
+</div>
+
+<div class="question">
+<div class="qtext">2. EXPLANATION — Why or how does this happen?</div>
+<p class="muted">Explain the mechanism. Avoid simply repeating the topic sentence.</p>
+<textarea placeholder="Develop the argument..."></textarea>
+</div>
+
+<div class="question">
+<div class="qtext">3. EXAMPLE — What situation illustrates your argument?</div>
+<p class="muted">Use a realistic example. You do not need statistics or invented research.</p>
+<textarea placeholder="Give a relevant example..."></textarea>
+</div>
+
+<div class="question">
+<div class="qtext">4. LINK — Why does this support your position?</div>
+<p class="muted">Connect the example and explanation to the overall argument.</p>
+<textarea placeholder="Write a concluding link sentence..."></textarea>
+</div>
+
+<details>
+<summary>Model PEEL paragraph</summary>
+<div class="answer">
+<p>One major reason why excessive smartphone use is a negative trend is that it can interfere with children's education. When young people spend several hours browsing social media or playing games, they have less time available for homework and other academic activities. Furthermore, frequent notifications can interrupt their concentration, making it harder for them to complete demanding tasks efficiently. For example, a student who regularly checks social media while studying may take much longer to finish a relatively simple assignment. Therefore, excessive smartphone use can undermine children's academic progress by reducing both the time and attention they devote to learning.</p>
+</div>
+</details>
+</section>
+
+<!-- EXERCISE 5 -->
+
+<section class="task">
+<span class="time">10 minutes</span>
+<h2>Exercise 5 — Improve weak examples</h2>
+
+<p class="muted">A good example illustrates a specific argument. It should not be vague, irrelevant or unnecessarily dramatic.</p>
+
+<div class="instruction">
+Choose the most effective example for each argument.
+</div>
+
+<div id="exercise5"></div>
+
+<div class="actions">
+<button onclick="checkQuiz('exercise5')">Check answers</button>
+<button class="secondary" onclick="resetQuiz('exercise5')">Reset</button>
+</div>
+<div id="exercise5Feedback" class="feedback"></div>
+
+<details>
+<summary>Teacher's explanation</summary>
+<div class="answer">
+<ol>
+<li>Option B: it illustrates the connection between screen time, reduced study time and academic performance.</li>
+<li>Option A: it provides a concrete example of how educational technology can support learning.</li>
+<li>Option B: it demonstrates a specific social benefit of team sports.</li>
+</ol>
+</div>
+</details>
+</section>
+
+<!-- EXERCISE 6 -->
+
+<section class="task">
+<span class="time">10 minutes</span>
+<h2>Exercise 6 — Independent writing</h2>
+
+<p><strong>Writing question:</strong></p>
+<blockquote>
+Some people believe that children should spend more time participating in outdoor activities rather than using electronic devices.
+
+To what extent do you agree or disagree?
+</blockquote>
+
+<div class="instruction">
+Write ONE body paragraph of approximately 100–120 words.
+<br><br>
+Your paragraph must:
+<ul>
+<li>Present one clear central argument.</li>
+<li>Explain why or how the argument is valid.</li>
+<li>Include one relevant example.</li>
+<li>Link the argument to your overall position.</li>
+<li>Use at least two complex sentence structures.</li>
+</ul>
+</div>
+
+<textarea id="writing" style="min-height:230px" placeholder="Write your paragraph here..."></textarea>
+<div class="wordcount">Word count: <strong id="wordCount">0</strong></div>
+
+<h3>Self-editing checklist</h3>
+<label><input type="checkbox"> My paragraph has one clear central idea.</label><br>
+<label><input type="checkbox"> I explain why or how the argument is valid.</label><br>
+<label><input type="checkbox"> My example supports the argument.</label><br>
+<label><input type="checkbox"> I explain the relevance of the example.</label><br>
+<label><input type="checkbox"> My sentences are grammatically complete.</label><br>
+<label><input type="checkbox"> I avoid repeating the same idea.</label><br>
+<label><input type="checkbox"> I use linking expressions naturally.</label>
+
+<details>
+<summary>Model answer (teacher reference)</summary>
+<div class="answer">
+<p>I strongly believe that children should spend more time participating in outdoor activities because these provide important physical and social benefits. Regular exercise helps young people maintain a healthy lifestyle and reduces the risks associated with spending long periods sitting in front of screens. Furthermore, outdoor activities often involve interaction with other people, which allows children to develop communication and teamwork skills. For instance, children who participate in team sports learn how to cooperate, resolve disagreements and achieve shared goals. Although electronic devices can be useful for educational purposes, they should not replace physical activity and face-to-face interaction. Therefore, outdoor activities should play an important role in children's daily routines.</p>
+</div>
+</details>
+</section>
+
+<!-- REFLECTION -->
+
+<section class="task">
+<h2>Lesson reflection</h2>
+<p>Complete the sentences:</p>
+<div class="question">
+<div class="qtext">1. A developed argument is different from a basic opinion because...</div>
+<textarea placeholder="Your answer..."></textarea>
+</div>
+<div class="question">
+<div class="qtext">2. The most useful way to explain an argument is...</div>
+<textarea placeholder="Your answer..."></textarea>
+</div>
+<div class="question">
+<div class="qtext">3. One mistake I should avoid in my next essay is...</div>
+<textarea placeholder="Your answer..."></textarea>
+</div>
+</section>
+
+<!-- TEACHER ANSWERS -->
+
+<section class="teacher">
+<details>
+<summary>CONFIDENTIAL — Complete teacher answer key</summary>
+<div class="answer">
+
+<h3>Exercise 1 — Correct options</h3>
+<ol>
+<li>B — It explains how interruptions affect concentration and academic work.</li>
+<li>A — It explains both physical and social benefits.</li>
+<li>B — It explains why parental control is needed and what it achieves.</li>
+<li>A — It gives a specific mechanism: immediate feedback and independent practice.</li>
+</ol>
+
+<h3>Exercise 2 — Model answers</h3>
+<ol>
+<li>Excessive smartphone use can negatively affect children's concentration. Notifications and entertaining applications constantly interrupt their attention, making it more difficult for them to focus on homework or other demanding tasks.</li>
+<li>Outdoor activities help young people develop healthy physical habits. Regular exercise improves physical fitness and also provides opportunities to socialise and develop communication skills.</li>
+<li>Parents should monitor screen time because children may find it difficult to regulate their own behaviour. Setting reasonable limits can prevent excessive use and encourage children to spend time on studying, exercise and face-to-face interaction.</li>
+<li>Technology gives students access to a wide range of educational resources. Interactive applications can provide immediate feedback, allowing learners to identify mistakes and practise difficult topics at their own pace.</li>
+</ol>
+
+<h3>Exercise 3 — Model answers</h3>
+<ol>
+<li>They may have less time for homework and physical exercise. If this becomes a regular habit, their academic performance and physical health may suffer.</li>
+<li>More interactive lessons may result. Digital resources allow teachers to present information in different formats, helping students understand difficult concepts.</li>
+<li>Children can learn how to cooperate with others and work towards shared goals. These skills may also improve communication outside the sporting environment.</li>
+<li>They may have fewer opportunities to practise face-to-face communication, which could make real-life social interactions more difficult.</li>
+</ol>
+
+<h3>Exercise 4 — PEEL structure</h3>
+<p><strong>Point:</strong> Excessive smartphone use can interfere with children's education.</p>
+<p><strong>Explanation:</strong> Children have less time for homework, and notifications interrupt their concentration.</p>
+<p><strong>Example:</strong> A student who checks social media while studying may take much longer to finish an assignment.</p>
+<p><strong>Link:</strong> Excessive smartphone use can undermine academic progress by reducing study time and attention.</p>
+
+<h3>Exercise 5 — Correct options</h3>
+<p>1 — B; 2 — A; 3 — B.</p>
+
+<h3>Exercise 6 — Writing assessment</h3>
+<p>The model paragraph demonstrates:</p>
+<ul>
+<li>A clear position.</li>
+<li>Two developed supporting points.</li>
+<li>A specific example.</li>
+<li>A logical link to the main argument.</li>
+<li>Complex sentences used accurately.</li>
+</ul>
+
+<h3>Suggested assessment criteria</h3>
+<ul>
+<li><strong>Argument development:</strong> Is the central idea explained rather than merely stated?</li>
+<li><strong>Logical progression:</strong> Does each sentence add new information?</li>
+<li><strong>Example relevance:</strong> Does the example illustrate the argument?</li>
+<li><strong>Language control:</strong> Are sentence structures accurate and varied?</li>
+<li><strong>Coherence:</strong> Are the connections between ideas clear?</li>
+</ul>
+
+<p><strong>Important:</strong> Accept alternative answers when the reasoning is clear, relevant and logically developed. Students should not be required to reproduce model wording.</p>
+</div>
+</details>
+</section>
+
+</main>
+
+<script>
+const quizData = {
+exercise1: [
+ {
+  q:"1. Argument: Smartphones are bad for children.",
+  options:[
+   "A. Smartphones are bad because children use them a lot.",
+   "B. Excessive smartphone use can reduce children's concentration because notifications and games frequently interrupt their attention."
+  ],
+  correct:1
+ },
+ {
+  q:"2. Argument: Outdoor activities are important.",
+  options:[
+   "A. Outdoor activities improve physical fitness and give children opportunities to develop social skills through interaction with others.",
+   "B. Outdoor activities are very good and important for everyone."
+  ],
+  correct:0
+ },
+ {
+  q:"3. Argument: Parents should control screen time.",
+  options:[
+   "A. Parents should control screen time because it is important.",
+   "B. Since children may struggle to regulate their own screen use, parental limits can help them maintain a healthier balance between digital entertainment and other activities."
+  ],
+  correct:1
+ },
+ {
+  q:"4. Argument: Technology is useful in education.",
+  options:[
+   "A. Interactive learning platforms can provide immediate feedback, allowing students to identify mistakes and practise difficult topics independently.",
+   "B. Technology is useful because there is a lot of technology in the world."
+  ],
+  correct:0
+ }
+],
+exercise5: [
+ {
+  q:"1. Argument: Excessive smartphone use can negatively affect academic performance.",
+  options:[
+   "A. Many children have smartphones, and smartphones are popular.",
+   "B. A student who frequently checks social media while studying may need more time to complete homework because their attention is repeatedly interrupted."
+  ],
+  correct:1
+ },
+ {
+  q:"2. Argument: Technology can make education more accessible.",
+  options:[
+   "A. A student who cannot attend an extra lesson in person can use an online learning platform to watch explanations and complete additional exercises.",
+   "B. Technology is everywhere, and many people use it every day."
+  ],
+  correct:0
+ },
+ {
+  q:"3. Argument: Team sports help children develop social skills.",
+  options:[
+   "A. Sport is popular in many countries and attracts millions of people.",
+   "B. During team games, children learn to communicate with teammates, coordinate their actions and resolve disagreements."
+  ],
+  correct:1
+ }
+]
+};
+
+function renderQuiz(id) {
+ const root=document.getElementById(id);
+ root.innerHTML="";
+ quizData[id].forEach((item,i)=>{
+  const div=document.createElement("div");
+  div.className="question";
+  const title=document.createElement("div");
+  title.className="qtext";
+  title.textContent=item.q;
+  div.appendChild(title);
+  const options=document.createElement("div");
+  options.className="options";
+  item.options.forEach((option,j)=>{
+   const btn=document.createElement("button");
+   btn.type="button";
+   btn.className="option";
+   btn.textContent=option;
+   btn.onclick=()=>{
+    div.dataset.selected=j;
+    options.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+    btn.classList.add("selected");
+   };
+   options.appendChild(btn);
+  });
+  div.appendChild(options);
+  root.appendChild(div);
+ });
+}
+
+function checkQuiz(id) {
+ const root=document.getElementById(id);
+ const questions=[...root.querySelectorAll(".question")];
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{
+  const selected=q.dataset.selected;
+  const buttons=q.querySelectorAll("button");
+  buttons.forEach(b=>b.classList.remove("correct","incorrect"));
+  if(selected===undefined)return;
+  answered++;
+  const correct=quizData[id][i].correct;
+  buttons[correct].classList.add("correct");
+  if(Number(selected)===correct)score++;
+  else buttons[Number(selected)].classList.add("incorrect");
+ });
+ const feedback=document.getElementById(id+"Feedback");
+ feedback.className="feedback "+(score===questions.length?"good":"bad");
+ feedback.textContent=`You scored ${score}/${questions.length}. Answered: ${answered}/${questions.length}.`;
+ updateProgress();
+}
+
+function resetQuiz(id) {
+ renderQuiz(id);
+ const feedback=document.getElementById(id+"Feedback");
+ feedback.textContent="";
+ updateProgress();
+}
+
+function updateProgress() {
+ const quizzes=["exercise1","exercise5"];
+ const total=quizzes.reduce((sum,id)=>sum+quizData[id].length,0);
+ let done=0;
+ quizzes.forEach(id=>{
+  document.querySelectorAll(`#${id} .question`).forEach(q=>{
+   if(q.dataset.selected!==undefined)done++;
+  });
+ });
+ const written=document.querySelectorAll(".task textarea").length;
+ const filled=[...document.querySelectorAll(".task textarea")].filter(t=>t.value.trim()).length;
+ const percentage=Math.round((done+filled)/(total+written)*100);
+ document.getElementById("progressBar").style.width=percentage+"%";
+}
+
+document.querySelectorAll("textarea").forEach(t=>{
+ t.addEventListener("input",updateProgress);
+});
+
+document.getElementById("writing").addEventListener("input",function(){
+ const words=this.value.trim()?this.value.trim().split(/\s+/).length:0;
+ document.getElementById("wordCount").textContent=words;
+});
+
+renderQuiz("exercise1");
+renderQuiz("exercise5");
+updateProgress();
+</script>
+
+</body>
+</html>
