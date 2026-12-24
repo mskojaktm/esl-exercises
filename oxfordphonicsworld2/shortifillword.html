@@ -557,9 +557,21 @@
 
       let success = false;
       let retries = 0;
-      while (!success && retries < 100) {
+      while (!success && retries < 200) {
         retries++;
         success = tryGenerateGrid();
+      }
+
+      // Final safety check: guarantee zero empty cells even in rare edge cases
+      if (!success) {
+        const safeFillers = ['X', 'Q', 'Z', 'J', 'V', 'Y', 'U', 'O', 'E', 'A'];
+        for (let r = 0; r < GRID_SIZE; r++) {
+          for (let c = 0; c < GRID_SIZE; c++) {
+            if (!grid[r][c]) {
+              grid[r][c] = safeFillers[(r * GRID_SIZE + c) % safeFillers.length];
+            }
+          }
+        }
       }
 
       renderGrid();
@@ -693,6 +705,16 @@
             }
           }
         }
+      }
+
+      // Final strict validation: no empty cells AND every target word appears strictly once
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          if (!grid[r][c]) return false;
+        }
+      }
+      for (const wordObj of TARGET_WORDS) {
+        if (countOccurrences(wordObj.word) !== 1) return false;
       }
 
       return true;
