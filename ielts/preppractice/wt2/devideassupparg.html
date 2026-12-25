@@ -1,1165 +1,779 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IELTS Writing Task 2 | Lesson 2 — Developing Ideas</title>
-
+<meta name="description" content="IELTS Writing Task 2 lesson: articles, prepositions and fixed phrases for grammatical control.">
+<title>IELTS Writing Task 2 | Articles and Fixed Phrases</title>
 <style>
-:root {
-  --bg:#f4f6fa;
-  --surface:#fff;
-  --ink:#172033;
-  --muted:#667085;
-  --line:#dce2ec;
-  --accent:#3157a4;
-  --light:#eaf0ff;
-  --green:#16794b;
-  --red:#b42318;
-  --amber:#946200;
+:root{
+  --bg:#f4f6fa;--surface:#fff;--ink:#172033;--muted:#667085;--line:#dce2ec;
+  --accent:#3157a4;--accent-light:#eaf0ff;--green:#16794b;--red:#b42318;
+  --amber:#946200;--shadow:0 8px 28px rgba(24,39,75,.08);--radius:16px;
 }
-
-* {
-  box-sizing:border-box;
-}
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-
-header {
-  background:linear-gradient(125deg,#172b55,#3157a4);
-  color:white;
-  padding:38px 20px;
-}
-
-.hero,.container {
-  max-width:950px;
-  margin:auto;
-}
-
-h1 {
-  font-size:clamp(2rem,5vw,3rem);
-  line-height:1.15;
-  margin:8px 0;
-}
-
-header p {
-  color:#e3eaff;
-  max-width:700px;
-}
-
-.meta {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:20px;
-}
-
-.meta span {
-  border:1px solid #ffffff55;
-  background:#ffffff15;
-  padding:5px 12px;
-  border-radius:20px;
-  font-size:.85rem;
-}
-
-.container {
-  padding:20px 16px 60px;
-}
-
-.task,.intro,.teacher {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:23px;
-  margin:18px 0;
-  box-shadow:0 6px 24px #18274b0b;
-}
-
-h2 {
-  font-size:1.4rem;
-  margin:0 0 8px;
-}
-
-h3 {
-  font-size:1.05rem;
-  margin:18px 0 7px;
-}
-
-.muted {
-  color:var(--muted);
-}
-
-.time {
-  float:right;
-  color:var(--muted);
-  font-size:.85rem;
-}
-
-.instruction {
-  background:#f7f9fd;
-  border-left:4px solid var(--accent);
-  padding:12px 15px;
-  border-radius:0 9px 9px 0;
-  margin:13px 0;
-}
-
-.question {
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.question:last-child {
-  border-bottom:0;
-}
-
-.qtext {
-  font-weight:650;
-  margin-bottom:8px;
-}
-
-.options {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-/* ANSWER OPTIONS — HIGH CONTRAST */
-
-.option {
-  border:1px solid #cbd3df;
-  background:#ffffff;
-  color:#172033 !important;
-  border-radius:9px;
-  padding:9px 13px;
-  cursor:pointer;
-  font:inherit;
-  font-weight:500;
-  text-align:left;
-  line-height:1.5;
-}
-
-.option:hover {
-  background:#f0f4ff;
-  border-color:#3157a4;
-  color:#172033 !important;
-}
-
-.option.selected {
-  background:#dce7ff;
-  border:2px solid #3157a4;
-  color:#17336e !important;
-  font-weight:700;
-}
-
-.option.correct {
-  background:#d9f2e3;
-  border:2px solid #16794b;
-  color:#105b38 !important;
-  font-weight:700;
-}
-
-.option.incorrect {
-  background:#fde2df;
-  border:2px solid #b42318;
-  color:#8f1d16 !important;
-  font-weight:700;
-}
-
-/* INPUT FIELDS */
-
-textarea,input {
-  width:100%;
-  border:1px solid #cbd3df;
-  border-radius:9px;
-  padding:11px;
-  font:inherit;
-  color:var(--ink);
-  background:white;
-}
-
-textarea {
-  min-height:90px;
-  resize:vertical;
-}
-
-textarea:focus,input:focus {
-  outline:3px solid #3157a422;
-  border-color:var(--accent);
-}
-
-/* GENERAL BUTTONS */
-
-button {
-  border:0;
-  border-radius:9px;
-  padding:10px 15px;
-  background:var(--accent);
-  color:white;
-  font-weight:650;
-  cursor:pointer;
-}
-
-button:hover {
-  filter:brightness(.94);
-}
-
-button.secondary {
-  background:#edf1f7;
-  color:#27344b;
-}
-
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin:14px 0;
-}
-
-.feedback {
-  font-size:.9rem;
-  font-weight:650;
-  margin-top:8px;
-}
-
-.good {
-  color:var(--green);
-}
-
-.bad {
-  color:var(--red);
-}
-
-/* MODEL ANSWERS */
-
-details {
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:13px;
-  margin:12px 0;
-  background:#fbfcfe;
-}
-
-summary {
-  cursor:pointer;
-  font-weight:700;
-  color:#172033;
-}
-
-.answer {
-  padding:10px 0;
-  color:#172033 !important;
-  line-height:1.7;
-}
-
-.answer p,
-.answer li,
-.answer strong,
-.answer ol,
-.answer ul {
-  color:#172033;
-}
-
-.answer blockquote {
-  border-left:3px solid var(--accent);
-  padding-left:14px;
-  margin:12px 0;
-  color:#172033;
-}
-
-/* TEACHER SECTION */
-
-.teacher {
-  border:2px solid var(--accent);
-  background:#f8faff;
-}
-
-.teacher summary {
-  color:#17336e;
-}
-
-/* OTHER ELEMENTS */
-
-.pill {
-  display:inline-block;
-  background:var(--light);
-  color:var(--accent);
-  padding:4px 9px;
-  border-radius:20px;
-  font-size:.78rem;
-  font-weight:700;
-}
-
-.progress-wrap {
-  position:sticky;
-  top:0;
-  background:#f4f6faee;
-  padding:12px 0;
-  z-index:5;
-}
-
-.progress {
-  height:7px;
-  background:#dfe5ef;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.progress div {
-  height:100%;
-  width:0;
-  background:var(--accent);
-  transition:width .25s;
-}
-
-.progress-label {
-  font-size:.8rem;
-  color:var(--muted);
-  margin-bottom:5px;
-}
-
-.wordcount {
-  text-align:right;
-  color:var(--muted);
-  font-size:.85rem;
-}
-
-label {
-  display:inline-block;
-  margin:4px 0;
-}
-
-label input[type="checkbox"] {
-  width:auto;
-  margin-right:7px;
-}
-
-@media(max-width:600px) {
-  .task,.intro,.teacher {
-    padding:17px;
-  }
-
-  .option {
-    width:100%;
-  }
-}
-
-@media print {
-  .progress-wrap,button {
-    display:none;
-  }
-
-  body {
-    background:white;
-  }
-
-  .task,.intro,.teacher {
-    box-shadow:none;
-    break-inside:avoid;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,#172b55,#3157a4);color:#fff;padding:42px 20px 34px}
+.hero,.container{max-width:980px;margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;font-weight:800;opacity:.8}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:.45rem 0}
+header p{max-width:720px;color:#e3eaff;margin:.7rem 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.meta span{border:1px solid #ffffff55;background:#ffffff14;padding:6px 11px;border-radius:99px;font-size:.85rem}
+.container{padding:26px 18px 60px}
+.progress-wrap{position:sticky;top:0;z-index:5;background:#f4f6faef;padding:12px 0 14px;backdrop-filter:blur(8px)}
+.progress-head{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--muted);margin-bottom:7px}
+.progress{height:8px;background:#dfe5ef;border-radius:99px;overflow:hidden}
+.progress>div{height:100%;width:0;background:var(--accent);transition:width .25s}
+.intro,.task,.teacher,.reflection{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:18px 0}
+h2{font-size:1.45rem;line-height:1.25;margin:0 0 8px}
+h3{font-size:1.08rem;margin:20px 0 8px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{background:var(--accent-light);color:var(--accent);font-size:.78rem;font-weight:700;padding:4px 9px;border-radius:99px}
+.time{float:right;color:var(--muted);font-size:.83rem;font-weight:650}
+.instruction{background:#f7f9fd;border-left:4px solid var(--accent);padding:12px 15px;border-radius:0 10px 10px 0;margin:14px 0}
+.question{padding:13px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border-bottom:0}
+.qtext{font-weight:620;margin-bottom:8px}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.option{border:1px solid #b9c4d6;background:#fff;color:#172033;border-radius:9px;padding:7px 12px;cursor:pointer;font:inherit;text-align:left}
+.section-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-top:8px;padding-bottom:2px}
+.section-nav a{flex:none;text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:700}
+.section-nav a:hover{text-decoration:underline}
+.section-nav button.copy-nav-btn{flex:none;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700;cursor:pointer}
+.section-nav button.copy-nav-btn:hover{filter:brightness(1.12)}
+#copyFallback textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+section{scroll-margin-top:130px}
+#saveNote{font-size:.8rem;color:var(--muted);margin-top:4px}
+.option:hover{border-color:var(--accent)}
+.option.selected{background:var(--accent-light);border-color:var(--accent);color:var(--accent);font-weight:700}
+.option.correct{background:#e8f6ee;border-color:#65b58a;color:#11633d}
+.option.incorrect{background:#fff0ee;border-color:#e49a93;color:#a52820}
+textarea,input[type=text]{width:100%;border:1px solid #cbd3df;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:76px;resize:vertical}
+textarea:focus,input:focus{outline:3px solid #3157a422;border-color:var(--accent)}
+input.phrase-input{display:inline-block;width:min(340px,100%);vertical-align:middle;margin:0 4px}
+input.phrase-input.ok{border-color:#65b58a;background:#e8f6ee}
+input.phrase-input.no{border-color:#e49a93;background:#fff0ee}
+button{border:0;border-radius:10px;padding:10px 15px;background:var(--accent);color:#fff;font:650 .92rem system-ui;cursor:pointer}
+button:hover{filter:brightness(.94)}
+button.secondary{background:#edf1f7;color:#27344b}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0;align-items:center}
+.feedback{margin-top:10px;font-size:.9rem;font-weight:650}
+.good{color:var(--green)}.bad{color:var(--red)}.note{color:var(--amber)}
+details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:12px 0;background:#fbfcfe}
+summary{cursor:pointer;font-weight:700;color:#27344b}
+.answer{padding:10px 0 0;color:#344054}
+.answer ol,.answer ul{padding-left:22px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93rem}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f5f7fb}
+.timerbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f7f9fd;border:1px solid var(--line);padding:12px 14px;border-radius:12px}
+#timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.2rem}
+.checkline{display:flex;gap:9px;align-items:flex-start;margin:9px 0}
+.checkline input{margin-top:6px;accent-color:var(--accent)}
+.answer-panel{display:none;border:1px solid #c9d8f2;border-radius:12px;padding:14px 16px;margin:12px 0;background:#f7faff;color:#344054}
+.answer-panel.open{display:block}
+.answer-panel h4{margin:0 0 8px;color:var(--accent);font-size:1rem}
+.answer-panel ol,.answer-panel ul{padding-left:22px;margin:6px 0}
+.answer-panel li{margin:6px 0}
+.answer-panel p{margin:6px 0}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px}
+@media(max-width:650px){.intro,.task,.teacher,.reflection{padding:18px}.time{float:none;display:block;margin:4px 0}table{font-size:.85rem}th,td{padding:7px}}
+@media print{body{background:#fff}.progress-wrap,.actions,.timerbox button,.option{display:none!important}.intro,.task,.teacher,.reflection{box-shadow:none;break-inside:avoid}.answer-panel{display:block}}
 </style>
 </head>
-
 <body>
-
+<a href="/materials/" style="position:fixed;top:8px;left:8px;z-index:9999;font:600 13px/1 system-ui,sans-serif;color:#fff;background:rgba(20,30,40,.72);padding:7px 11px;border-radius:999px;text-decoration:none;backdrop-filter:blur(4px)">← All materials</a>
 <header>
-<div class="hero">
-<div class="pill">IELTS WRITING TASK 2</div>
-
-<h1>Lesson 2: Developing Ideas and Supporting Arguments</h1>
-
-<p>
-Learn how to turn simple opinions into clear, logically developed and well-supported arguments.
-</p>
-
-<div class="meta">
-<span>70 minutes</span>
-<span>Band 6 → Band 7</span>
-<span>Argument development</span>
-<span>Interactive practice</span>
-</div>
-</div>
+  <div class="hero">
+    <div class="eyebrow">IELTS Academic · Writing Task 2 · Block 2</div>
+    <h1>Articles and<br>Fixed Phrases</h1>
+    <p>A focused lesson on the articles, prepositions and set phrases that IELTS examiners notice first — and that are easiest to fix.</p>
+    <div class="meta"><span>In class: about 90 minutes + homework</span><span>Level: B2 productive</span><span>Target: Band 7 transfer</span><span>4 core exercises + writing + homework</span></div>
+  </div>
 </header>
 
 <main class="container">
-
-<div class="progress-wrap">
-<div class="progress-label">Lesson progress</div>
-<div class="progress">
-<div id="progressBar"></div>
-</div>
-</div>
-
-<!-- INTRODUCTION -->
-
-<section class="intro">
-
-<h2>Lesson objectives</h2>
-
-<p>By the end of this lesson, you should be able to:</p>
-
-<ul>
-<li>Identify arguments that are too general or insufficiently developed.</li>
-<li>Explain why an argument is true instead of simply repeating it.</li>
-<li>Develop ideas through causes, mechanisms and consequences.</li>
-<li>Use examples to support arguments effectively.</li>
-<li>Construct a complete body paragraph.</li>
-</ul>
-
-<div class="instruction">
-<strong>Important principle:</strong>
-A strong IELTS argument does not simply state an opinion.
-It explains the idea, shows why it matters and supports it with relevant details.
-</div>
-
-</section>
-
-<!-- EXERCISE 1 -->
-
-<section class="task">
-
-<span class="time">10 minutes</span>
-
-<h2>Exercise 1 — Identify underdeveloped arguments</h2>
-
-<p class="muted">
-Recognise the difference between a basic statement and a developed argument.
-</p>
-
-<div class="instruction">
-Read each pair of statements. Choose the one that develops the idea more effectively.
-</div>
-
-<div id="exercise1"></div>
-
-<div class="actions">
-<button onclick="checkQuiz('exercise1')">Check answers</button>
-<button class="secondary" onclick="resetQuiz('exercise1')">Reset</button>
-</div>
-
-<div id="exercise1Feedback" class="feedback"></div>
-
-</section>
-
-<!-- EXERCISE 2 -->
-
-<section class="task">
-
-<span class="time">15 minutes</span>
-
-<h2>Exercise 2 — From general ideas to specific explanations</h2>
-
-<p class="muted">
-Make each argument more precise and convincing.
-</p>
-
-<div class="instruction">
-Each statement below is too general. Rewrite it by explaining WHY or HOW the situation happens.
-Aim for 2–3 complete sentences per answer.
-</div>
-
-<div class="question">
-<div class="qtext">1. Smartphones are bad for children.</div>
-<p class="muted">Explain what specific problems excessive smartphone use can cause and how they develop.</p>
-<textarea placeholder="Write your developed argument here..."></textarea>
-</div>
-
-<div class="question">
-<div class="qtext">2. Outdoor activities are important for young people.</div>
-<p class="muted">Explain the benefits and why they matter for children's development.</p>
-<textarea placeholder="Write your developed argument here..."></textarea>
-</div>
-
-<div class="question">
-<div class="qtext">3. Parents should control children's screen time.</div>
-<p class="muted">Explain why parental involvement is necessary and what it can achieve.</p>
-<textarea placeholder="Write your developed argument here..."></textarea>
-</div>
-
-<div class="question">
-<div class="qtext">4. Technology is useful in education.</div>
-<p class="muted">Explain how technology improves the learning process. Avoid simply saying that it makes learning easier.</p>
-<textarea placeholder="Write your developed argument here..."></textarea>
-</div>
-
-<details>
-<summary>Suggested model answers</summary>
-
-<div class="answer">
-<ol>
-
-<li>
-Excessive smartphone use can negatively affect children's concentration.
-Notifications and entertaining applications constantly interrupt their attention, making it more difficult for them to focus on homework or other demanding tasks.
-</li>
-
-<li>
-Outdoor activities help young people develop healthy physical habits.
-Regular exercise improves physical fitness and also provides opportunities to socialise and develop communication skills.
-</li>
-
-<li>
-Parents should monitor screen time because children may find it difficult to regulate their own behaviour.
-Setting reasonable limits can prevent excessive use and encourage children to spend time on studying, exercise and face-to-face interaction.
-</li>
-
-<li>
-Technology gives students access to a wide range of educational resources.
-For example, interactive applications can provide immediate feedback, allowing learners to identify mistakes and practise difficult topics at their own pace.
-</li>
-
-</ol>
-</div>
-</details>
-
-</section>
-
-<!-- EXERCISE 3 -->
-
-<section class="task">
-
-<span class="time">10 minutes</span>
-
-<h2>Exercise 3 — Explain the consequences</h2>
-
-<p class="muted">
-Develop a logical chain instead of jumping from a cause directly to a conclusion.
-</p>
-
-<div class="instruction">
-Complete each chain. Add the missing explanation and consequence.
-Each answer should contain a logical connection between the stages.
-</div>
-
-<div class="question">
-<div class="qtext">1. Children spend several hours playing online games.</div>
-<p>As a result, ...</p>
-<textarea placeholder="Explain the consequence and why it happens..."></textarea>
-</div>
-
-<div class="question">
-<div class="qtext">2. Schools introduce more technology into their classrooms.</div>
-<p>This can lead to ...</p>
-<textarea placeholder="Explain the possible positive consequence..."></textarea>
-</div>
-
-<div class="question">
-<div class="qtext">3. Parents encourage children to participate in team sports.</div>
-<p>Consequently, ...</p>
-<textarea placeholder="Explain the social or personal consequences..."></textarea>
-</div>
-
-<div class="question">
-<div class="qtext">4. Young people rely heavily on social media for communication.</div>
-<p>One possible consequence is ...</p>
-<textarea placeholder="Explain the mechanism and result..."></textarea>
-</div>
-
-<details>
-<summary>Suggested model answers</summary>
-
-<div class="answer">
-<ol>
-
-<li>
-As a result, they may have less time for homework and physical exercise.
-If this becomes a regular habit, their academic performance and physical health may suffer.
-</li>
-
-<li>
-This can lead to more interactive lessons.
-Digital resources allow teachers to present information in different formats, which may help students understand difficult concepts more easily.
-</li>
-
-<li>
-Consequently, children can learn how to cooperate with others and work towards shared goals.
-These skills may also help them communicate more effectively outside the sporting environment.
-</li>
-
-<li>
-One possible consequence is that they may have fewer opportunities to practise face-to-face communication.
-This could make it more difficult for some young people to develop confidence in real-life social situations.
-</li>
-
-</ol>
-</div>
-</details>
-
-</section>
-
-<!-- EXERCISE 4 -->
-
-<section class="task">
-
-<span class="time">15 minutes</span>
-
-<h2>Exercise 4 — Build a complete argument (PEEL)</h2>
-
-<p>Use the PEEL structure to develop a strong body paragraph.</p>
-
-<div class="instruction">
-<strong>P — Point:</strong> State your main argument.<br>
-<strong>E — Explanation:</strong> Explain why or how it happens.<br>
-<strong>E — Example:</strong> Give a relevant example.<br>
-<strong>L — Link:</strong> Connect the argument to the question.
-</div>
-
-<h3>Topic</h3>
-
-<p>
-<strong>
-Some children spend hours every day on their smartphones.
-Why is this the case? Is this a positive or negative trend?
-</strong>
-</p>
-
-<div class="question">
-<div class="qtext">1. POINT — What is your main argument?</div>
-<p class="muted">Example direction: excessive smartphone use can harm children's education.</p>
-<textarea placeholder="Write one clear topic sentence..."></textarea>
-</div>
-
-<div class="question">
-<div class="qtext">2. EXPLANATION — Why or how does this happen?</div>
-<p class="muted">Explain the mechanism. Avoid simply repeating the topic sentence.</p>
-<textarea placeholder="Develop the argument..."></textarea>
-</div>
-
-<div class="question">
-<div class="qtext">3. EXAMPLE — What situation illustrates your argument?</div>
-<p class="muted">Use a realistic example. You do not need statistics or invented research.</p>
-<textarea placeholder="Give a relevant example..."></textarea>
-</div>
-
-<div class="question">
-<div class="qtext">4. LINK — Why does this support your position?</div>
-<p class="muted">Connect the example and explanation to the overall argument.</p>
-<textarea placeholder="Write a concluding link sentence..."></textarea>
-</div>
-
-<details>
-<summary>Model PEEL paragraph</summary>
-
-<div class="answer">
-<p>
-One major reason why excessive smartphone use is a negative trend is that it can interfere with children's education.
-When young people spend several hours browsing social media or playing games, they have less time available for homework and other academic activities.
-Furthermore, frequent notifications can interrupt their concentration, making it harder for them to complete demanding tasks efficiently.
-For example, a student who regularly checks social media while studying may take much longer to finish a relatively simple assignment.
-Therefore, excessive smartphone use can undermine children's academic progress by reducing both the time and attention they devote to learning.
-</p>
-</div>
-</details>
-
-</section>
-
-<!-- EXERCISE 5 -->
-
-<section class="task">
-
-<span class="time">10 minutes</span>
-
-<h2>Exercise 5 — Improve weak examples</h2>
-
-<p class="muted">
-A good example illustrates a specific argument.
-It should not be vague, irrelevant or unnecessarily dramatic.
-</p>
-
-<div class="instruction">
-Choose the most effective example for each argument.
-</div>
-
-<div id="exercise5"></div>
-
-<div class="actions">
-<button onclick="checkQuiz('exercise5')">Check answers</button>
-<button class="secondary" onclick="resetQuiz('exercise5')">Reset</button>
-</div>
-
-<div id="exercise5Feedback" class="feedback"></div>
-
-<details>
-<summary>Teacher's explanation</summary>
-
-<div class="answer">
-<ol>
-<li>Option B: it illustrates the connection between screen time, reduced study time and academic performance.</li>
-<li>Option A: it provides a concrete example of how educational technology can support learning.</li>
-<li>Option B: it demonstrates a specific social benefit of team sports.</li>
-</ol>
-</div>
-</details>
-
-</section>
-
-<!-- EXERCISE 6 -->
-
-<section class="task">
-
-<span class="time">10 minutes</span>
-
-<h2>Exercise 6 — Independent writing</h2>
-
-<p><strong>Writing question:</strong></p>
-
-<blockquote>
-Some people believe that children should spend more time participating in outdoor activities rather than using electronic devices.
-
-To what extent do you agree or disagree?
-</blockquote>
-
-<div class="instruction">
-Write ONE body paragraph of approximately 100–120 words.
-
-<br><br>
-
-Your paragraph must:
-
-<ul>
-<li>Present one clear central argument.</li>
-<li>Explain why or how the argument is valid.</li>
-<li>Include one relevant example.</li>
-<li>Link the argument to your overall position.</li>
-<li>Use at least two complex sentence structures.</li>
-</ul>
-</div>
-
-<textarea id="writing" style="min-height:230px" placeholder="Write your paragraph here..."></textarea>
-
-<div class="wordcount">
-Word count: <strong id="wordCount">0</strong>
-</div>
-
-<h3>Self-editing checklist</h3>
-
-<label><input type="checkbox"> My paragraph has one clear central idea.</label><br>
-<label><input type="checkbox"> I explain why or how the argument is valid.</label><br>
-<label><input type="checkbox"> My example supports the argument.</label><br>
-<label><input type="checkbox"> I explain the relevance of the example.</label><br>
-<label><input type="checkbox"> My sentences are grammatically complete.</label><br>
-<label><input type="checkbox"> I avoid repeating the same idea.</label><br>
-<label><input type="checkbox"> I use linking expressions naturally.</label>
-
-<details>
-<summary>Model answer (teacher reference)</summary>
-
-<div class="answer">
-<p>
-I strongly believe that children should spend more time participating in outdoor activities because these provide important physical and social benefits.
-Regular exercise helps young people maintain a healthy lifestyle and reduces the risks associated with spending long periods sitting in front of screens.
-Furthermore, outdoor activities often involve interaction with other people, which allows children to develop communication and teamwork skills.
-For instance, children who participate in team sports learn how to cooperate, resolve disagreements and achieve shared goals.
-Although electronic devices can be useful for educational purposes, they should not replace physical activity and face-to-face interaction.
-Therefore, outdoor activities should play an important role in children's daily routines.
-</p>
-</div>
-</details>
-
-</section>
-
-<!-- REFLECTION -->
-
-<section class="task">
-
-<h2>Lesson reflection</h2>
-
-<p>Complete the sentences:</p>
-
-<div class="question">
-<div class="qtext">1. A developed argument is different from a basic opinion because...</div>
-<textarea placeholder="Your answer..."></textarea>
-</div>
-
-<div class="question">
-<div class="qtext">2. The most useful way to explain an argument is...</div>
-<textarea placeholder="Your answer..."></textarea>
-</div>
-
-<div class="question">
-<div class="qtext">3. One mistake I should avoid in my next essay is...</div>
-<textarea placeholder="Your answer..."></textarea>
-</div>
-
-</section>
-
-<!-- TEACHER ANSWER KEY -->
-
-<section class="teacher">
-
-<details>
-
-<summary>CONFIDENTIAL — Complete teacher answer key</summary>
-
-<div class="answer">
-
-<h3>Exercise 1 — Correct options</h3>
-
-<ol>
-<li>B — It explains how interruptions affect concentration and academic work.</li>
-<li>A — It explains both physical and social benefits.</li>
-<li>B — It explains why parental control is needed and what it achieves.</li>
-<li>A — It gives a specific mechanism: immediate feedback and independent practice.</li>
-</ol>
-
-<h3>Exercise 2 — Model answers</h3>
-
-<ol>
-<li>
-Excessive smartphone use can negatively affect children's concentration.
-Notifications and entertaining applications constantly interrupt their attention, making it more difficult for them to focus on homework or other demanding tasks.
-</li>
-
-<li>
-Outdoor activities help young people develop healthy physical habits.
-Regular exercise improves physical fitness and also provides opportunities to socialise and develop communication skills.
-</li>
-
-<li>
-Parents should monitor screen time because children may find it difficult to regulate their own behaviour.
-Setting reasonable limits can prevent excessive use and encourage children to spend time on studying, exercise and face-to-face interaction.
-</li>
-
-<li>
-Technology gives students access to a wide range of educational resources.
-Interactive applications can provide immediate feedback, allowing learners to identify mistakes and practise difficult topics at their own pace.
-</li>
-</ol>
-
-<h3>Exercise 3 — Model answers</h3>
-
-<ol>
-<li>
-They may have less time for homework and physical exercise.
-If this becomes a regular habit, their academic performance and physical health may suffer.
-</li>
-
-<li>
-More interactive lessons may result.
-Digital resources allow teachers to present information in different formats, helping students understand difficult concepts.
-</li>
-
-<li>
-Children can learn how to cooperate with others and work towards shared goals.
-These skills may also improve communication outside the sporting environment.
-</li>
-
-<li>
-They may have fewer opportunities to practise face-to-face communication, which could make real-life social interactions more difficult.
-</li>
-</ol>
-
-<h3>Exercise 4 — PEEL structure</h3>
-
-<p><strong>Point:</strong> Excessive smartphone use can interfere with children's education.</p>
-
-<p><strong>Explanation:</strong> Children have less time for homework, and notifications interrupt their concentration.</p>
-
-<p><strong>Example:</strong> A student who checks social media while studying may take much longer to finish an assignment.</p>
-
-<p><strong>Link:</strong> Excessive smartphone use can undermine academic progress by reducing study time and attention.</p>
-
-<h3>Exercise 5 — Correct options</h3>
-
-<p>1 — B; 2 — A; 3 — B.</p>
-
-<h3>Exercise 6 — Writing assessment</h3>
-
-<p>The model paragraph demonstrates:</p>
-
-<ul>
-<li>A clear position.</li>
-<li>Two developed supporting points.</li>
-<li>A specific example.</li>
-<li>A logical link to the main argument.</li>
-<li>Complex sentences used accurately.</li>
-</ul>
-
-<h3>Suggested assessment criteria</h3>
-
-<ul>
-<li><strong>Argument development:</strong> Is the central idea explained rather than merely stated?</li>
-<li><strong>Logical progression:</strong> Does each sentence add new information?</li>
-<li><strong>Example relevance:</strong> Does the example illustrate the argument?</li>
-<li><strong>Language control:</strong> Are sentence structures accurate and varied?</li>
-<li><strong>Coherence:</strong> Are the connections between ideas clear?</li>
-</ul>
-
-<p>
-<strong>Important:</strong>
-Accept alternative answers when the reasoning is clear, relevant and logically developed.
-Students should not be required to reproduce model wording.
-</p>
-
-</div>
-</details>
-
-</section>
-
+  <div class="progress-wrap">
+    <div class="progress-head"><span>Lesson progress</span><span id="progressText">0 of 6 sections completed</span></div>
+    <div class="progress"><div id="progressBar" style="width: 0%;"></div></div>
+    <nav class="section-nav" aria-label="Lesson sections">
+      <a href="#intro">Phrases</a><a href="#ex1">Exercise 1</a><a href="#ex2">Paragraph editing</a><a href="#ex3">From Russian</a><a href="#arg">Arguments</a><a href="#writing">Writing</a><a href="#homework">Homework</a><a href="#reflection">Reflection</a>
+    </nav>
+    <div class="actions" style="margin:8px 0 0"><button type="button" onclick="copySourceCode()">Копировать исходный код</button><span id="copyStatus" class="muted" style="font-size:.85rem" aria-live="polite"></span></div>
+    <div id="copyFallback" style="display:none;margin-top:6px"><textarea id="copyFallbackText" rows="6" readonly="" aria-label="Исходный код страницы — выделите и скопируйте"></textarea></div>
+    <div id="saveNote">Your writing autosaves on this device — you can close the page and continue later.</div>
+  </div>
+
+  <section class="intro">
+    <h2>Learning objectives</h2>
+    <p>By the end of this lesson, you should be able to:</p>
+    <ul>
+      <li>use <strong>most of the day</strong>, <strong>a growing number</strong> and <strong>an era</strong> correctly;</li>
+      <li>say <strong>despite the fact that</strong> + clause and <strong>on the other hand</strong> without errors;</li>
+      <li>use the fixed prepositions in <em>spend time <strong>on</strong></em>, <em>dedicate time <strong>to</strong></em>, <em>have an impact <strong>on</strong></em> and <em>access <strong>to</strong></em>;</li>
+      <li>write these phrases automatically, without translating them word by word from Russian;</li>
+      <li>find and correct article and preposition errors in a complete paragraph where nothing is underlined;</li>
+      <li>turn a bare claim into a developed argument: explanation, example and consequence (PEEL);</li>
+      <li>write a timed body paragraph with a topic sentence, an explanation, an example and a consequence;</li>
+      <li>qualify an overgeneral claim and answer a real counterargument (homework).</li>
+    </ul>
+    <div class="instruction"><strong>Important:</strong> Do not learn the article rule in general. Learn the whole phrase. In IELTS writing, <em>most of the day</em> is one block of language — you write it as one unit, the same way every time.</div>
+
+    <h3>The phrases to memorise</h3>
+    <table>
+      <tbody><tr><th>Phrase</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><strong>most of the day</strong></td><td>большую часть дня</td><td>Children spend <strong>most of the day</strong> online.</td></tr>
+      <tr><td><strong>in their lives</strong></td><td>в их жизни</td><td>Phones play a big role <strong>in their lives</strong>.</td></tr>
+      <tr><td><strong>on the other hand</strong></td><td>с другой стороны</td><td><strong>On the other hand</strong>, phones help children keep in touch.</td></tr>
+      <tr><td><strong>despite the fact that</strong> + clause</td><td>несмотря на то что</td><td><strong>Despite the fact that</strong> it is useful, excessive use is harmful.</td></tr>
+      <tr><td><strong>spend time on</strong> something</td><td>проводить время за чем-то</td><td>Children should spend more time <strong>on</strong> sport.</td></tr>
+      <tr><td><strong>dedicate time to</strong> something</td><td>посвящать время чему-то</td><td>Parents should dedicate time <strong>to</strong> talking with their children.</td></tr>
+      <tr><td><strong>have an impact on</strong></td><td>оказывать влияние на</td><td>Screen time can have a negative impact <strong>on</strong> sleep.</td></tr>
+      <tr><td><strong>have access to</strong></td><td>иметь доступ к</td><td>Teenagers have access <strong>to</strong> a lot of content online.</td></tr>
+    </tbody></table>
+    <details><summary>Five rules that fix most mistakes</summary><div class="answer">
+      <ol>
+        <li><strong><em>Most of</em> does not take <em>the</em>:</strong> <span class="bad">✗ the most of the day</span> → <span class="good">✓ most of the day</span>. But <em>the most</em> is correct in a different structure: <em>She spends <strong>the most time</strong> on her phone in her class.</em> (the most = больше всех).</li>
+        <li><strong>After <em>the fact</em> you need <em>that</em>:</strong> <span class="bad">✗ despite the fact it is useful</span> → <span class="good">✓ despite the fact <strong>that</strong> it is useful</span>. Shorter options: <em>although it is useful</em> / <em>despite its usefulness</em>.</li>
+        <li><strong>Fixed phrases are written exactly as a block:</strong> <span class="bad">✗ from the other hand / on the other side</span> → <span class="good">✓ on the other hand</span>; <span class="bad">✗ in their live</span> → <span class="good">✓ in their lives</span>.</li>
+        <li><strong>The verb chooses the preposition</strong> — you cannot guess it: <em>spend time <strong>on</strong></em>, <em>dedicate time <strong>to</strong></em>, <em>have an impact <strong>on</strong></em>, <em>access <strong>to</strong></em>, <em>keep up <strong>with</strong></em>. Learn verb + preposition together.</li>
+        <li><strong>A countable noun in the singular needs <em>a/an</em>:</strong> <span class="bad">✗ in era of technology / a new languages</span> → <span class="good">✓ in <strong>an</strong> era of technology / <strong>a</strong> new language</span>. No article is needed after <em>of</em> + plural: <em>most of the day</em>, <em>a number of children</em>.</li>
+      </ol>
+    </div></details>
+
+    <div class="timerbox">
+      <strong>Optional lesson timer</strong><span id="timer">110:00</span>
+      <button type="button" onclick="startTimer()">Start</button>
+      <button type="button" class="secondary" onclick="pauseTimer()">Pause</button>
+      <button type="button" class="secondary" onclick="resetTimer()">Reset</button>
+    </div>
+    <p class="muted"><small>Suggested timing — in class: Exercise 1 (warm-up diagnostic) — 8 min; Exercise 2 (paragraph editing) — 18 min; Exercise 3 — 15 min; Exercise 5 (building arguments) — 25 min; independent timed writing and review — 22 min (about 90 minutes in total). The old Exercise 4 now lives in the homework as Task 7. Do not rush the class exercises to fit a clock — the homework is deliberately split over two days.</small></p>
+  </section>
+
+  <section class="task" id="ex1">
+    <span class="time">8 minutes</span>
+    <h2>Exercise 1. Warm-up diagnostic: choose the correct form</h2>
+    <div class="pills"><span class="pill">Articles a / the / —</span><span class="pill">Fixed phrases</span><span class="pill">Prepositions</span></div>
+    <p>Work fast — this is a warm-up diagnostic (a quick test that shows your current level), not the main task. Choose the option that completes each sentence correctly. You are not looking for a general rule: you are choosing the memorised phrase. Two options will sound almost right.</p>
+    <div id="choiceQuestions"><div class="question"><div class="qtext">1. Children spend ______ the day scrolling through applications.</div><div class="options"><button type="button" class="option" data-q="0" data-v="0" onclick="selectOption(this)">the most of</button><button type="button" class="option" data-q="0" data-v="1" onclick="selectOption(this)">most of</button><button type="button" class="option" data-q="0" data-v="2" onclick="selectOption(this)">most of the</button></div><div class="muted" id="why0" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">2. Despite ______ it is useful, excessive use can harm education.</div><div class="options"><button type="button" class="option" data-q="1" data-v="0" onclick="selectOption(this)">the fact it is</button><button type="button" class="option" data-q="1" data-v="1" onclick="selectOption(this)">the fact that it is</button><button type="button" class="option" data-q="1" data-v="2" onclick="selectOption(this)">of the fact that</button></div><div class="muted" id="why1" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">3. ______, smartphones also help children keep in touch with friends abroad.</div><div class="options"><button type="button" class="option" data-q="2" data-v="0" onclick="selectOption(this)">From the other hand</button><button type="button" class="option" data-q="2" data-v="1" onclick="selectOption(this)">On the other hand</button><button type="button" class="option" data-q="2" data-v="2" onclick="selectOption(this)">On other hand</button></div><div class="muted" id="why2" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">4. Communication is an important part of ______.</div><div class="options"><button type="button" class="option" data-q="3" data-v="0" onclick="selectOption(this)">their live</button><button type="button" class="option" data-q="3" data-v="1" onclick="selectOption(this)">their lives</button><button type="button" class="option" data-q="3" data-v="2" onclick="selectOption(this)">their life</button></div><div class="muted" id="why3" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">5. Children should spend more time ______ activities outdoors.</div><div class="options"><button type="button" class="option" data-q="4" data-v="0" onclick="selectOption(this)">on</button><button type="button" class="option" data-q="4" data-v="1" onclick="selectOption(this)">for</button><button type="button" class="option" data-q="4" data-v="2" onclick="selectOption(this)">in</button></div><div class="muted" id="why4" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">6. Parents should dedicate more time ______ talking with their children.</div><div class="options"><button type="button" class="option" data-q="5" data-v="0" onclick="selectOption(this)">for</button><button type="button" class="option" data-q="5" data-v="1" onclick="selectOption(this)">to</button><button type="button" class="option" data-q="5" data-v="2" onclick="selectOption(this)">at</button></div><div class="muted" id="why5" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">7. Excessive use may have a negative impact ______ children’s education.</div><div class="options"><button type="button" class="option" data-q="6" data-v="0" onclick="selectOption(this)">for</button><button type="button" class="option" data-q="6" data-v="1" onclick="selectOption(this)">on</button><button type="button" class="option" data-q="6" data-v="2" onclick="selectOption(this)">to</button></div><div class="muted" id="why6" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">8. Young people want to keep up ______ the latest technology.</div><div class="options"><button type="button" class="option" data-q="7" data-v="0" onclick="selectOption(this)">with</button><button type="button" class="option" data-q="7" data-v="1" onclick="selectOption(this)">to</button><button type="button" class="option" data-q="7" data-v="2" onclick="selectOption(this)">for</button></div><div class="muted" id="why7" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">9. Children should have limited access ______ social media late at night.</div><div class="options"><button type="button" class="option" data-q="8" data-v="0" onclick="selectOption(this)">for</button><button type="button" class="option" data-q="8" data-v="1" onclick="selectOption(this)">to</button><button type="button" class="option" data-q="8" data-v="2" onclick="selectOption(this)">with</button></div><div class="muted" id="why8" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">10. Children can learn ______ new language if they have a foreign friend.</div><div class="options"><button type="button" class="option" data-q="9" data-v="0" onclick="selectOption(this)">a</button><button type="button" class="option" data-q="9" data-v="1" onclick="selectOption(this)">the</button><button type="button" class="option" data-q="9" data-v="2" onclick="selectOption(this)">— (no article)</button></div><div class="muted" id="why9" style="font-size:.88rem;margin-top:5px"></div></div></div>
+    <div class="actions">
+      <button onclick="checkChoices()">Check answers</button>
+      <button class="secondary" onclick="resetChoices()">Try again</button>
+      <button class="ghost ans-btn" data-target="ans1" onclick="toggleAnswer(this)">Show answers</button>
+    </div>
+    <div id="choiceFeedback" class="feedback" aria-live="polite"></div>
+    <div class="answer-panel" id="ans1">
+      <h4>Answers — Exercise 1</h4>
+      <ol>
+        <li><strong>most of</strong> — Children spend <em>most of</em> the day scrolling through applications. (<em>The most of</em> is wrong here.)</li>
+        <li><strong>the fact that</strong> — Despite <em>the fact that</em> it is useful, excessive use can harm education. (<em>That</em> is obligatory after <em>the fact</em>.)</li>
+        <li><strong>On the other hand</strong> — <em>On the other hand</em>, smartphones also help children keep in touch with friends abroad. (Not <em>from</em>, not <em>side</em>.)</li>
+        <li><strong>their lives</strong> — Communication is an important part of <em>their lives</em>. (With plural people, use plural <em>lives</em>.)</li>
+        <li><strong>on</strong> — Children should spend more time <em>on</em> activities outdoors. (<em>Spend time on</em> + something.)</li>
+        <li><strong>to</strong> — Parents should dedicate more time <em>to</em> talking with their children. (<em>Dedicate time to</em> + something.)</li>
+        <li><strong>on</strong> — Excessive use may have a negative impact <em>on</em> children’s education. (<em>Have an impact on</em>.)</li>
+        <li><strong>with</strong> — Young people want to keep up <em>with</em> the latest technology. (<em>Keep up with</em>.)</li>
+        <li><strong>to</strong> — Children should have limited access <em>to</em> social media late at night. (<em>Access to</em>.)</li>
+        <li><strong>a</strong> — Children can learn <em>a</em> new language if they have a foreign friend. (Singular countable noun needs <em>a</em>.)</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="task" id="ex2">
+    <span class="time">18 minutes</span>
+    <h2>Exercise 2. Repair the paragraph</h2>
+    <div class="pills"><span class="pill">Paragraph editing</span><span class="pill">Unmarked errors</span><span class="pill">Articles &amp; prepositions</span></div>
+    <p>Read the draft paragraph below as a whole. It contains <strong>eight errors</strong> with articles, prepositions and fixed phrases — nothing is underlined, and one sentence contains two errors. Rewrite the <strong>whole paragraph</strong> correctly in the box, without changing its meaning or its order of ideas. Then compare your version with the suggested corrections.</p>
+    <div id="repairQuestions"><div class="instruction">As a result, many employees spend the most of the day working online instead of travelling to an office. Despite the fact it is convenient to keep up with the latest technology, excessive remote work may have a negative impact for teamwork. From the other hand, working from home saves time and money. Employees should spend more time for face-to-face communication, which builds trust. Companies should dedicate more time for face-to-face meetings where difficult problems can be discussed. Remote staff have constant access for company systems, yet many feel isolated. Technology plays an increasingly important role in their working live. We live in era of digital technology.</div><textarea rows="9" placeholder="Rewrite the whole paragraph here..." aria-label="corrected paragraph"></textarea></div>
+    <div class="actions">
+      <button class="ghost ans-btn" data-target="ans2" onclick="toggleAnswer(this)">Show suggested answers</button>
+    </div>
+    <div class="answer-panel" id="ans2">
+      <h4>Suggested answers — Exercise 2</h4>
+      <p><strong>The corrected paragraph as one text</strong> (compare it with yours sentence by sentence):</p>
+      <p>As a result, many employees spend most of the day working online instead of travelling to an office. Despite the fact that it is convenient to keep up with the latest technology, excessive remote work may have a negative impact on teamwork. On the other hand, working from home saves time and money. Employees should spend more time on face-to-face communication, which builds trust. Companies should dedicate more time to face-to-face meetings where difficult problems can be discussed. Remote staff have constant access to company systems, yet many feel isolated. Technology plays an increasingly important role in their working lives. We live in an era of digital technology.</p>
+      <p><strong>What was wrong, sentence by sentence:</strong></p>
+      <ol>
+        <li><strong>As a result, many employees spend most of the day working online instead of travelling to an office.</strong> Remove <em>the</em> before <em>most</em>.</li>
+        <li><strong>Despite the fact that it is convenient to keep up with the latest technology, excessive remote work may have a negative impact on teamwork.</strong> Two errors: add <em>that</em> after <em>the fact</em>, and use <em>impact <strong>on</strong></em>, not <em>for</em>.</li>
+        <li><strong>On the other hand, working from home saves time and money.</strong> The fixed phrase is <em>on the other hand</em>, not <em>from</em>.</li>
+        <li><strong>Employees should spend more time on face-to-face communication, which builds trust.</strong> <em>Spend time <strong>on</strong></em> + noun, not <em>for</em>.</li>
+        <li><strong>Companies should dedicate more time to face-to-face meetings where difficult problems can be discussed.</strong> <em>Dedicate time <strong>to</strong></em> + noun/-ing, not <em>for</em>.</li>
+        <li><strong>Remote staff have constant access to company systems, yet many feel isolated.</strong> <em>Access <strong>to</strong></em>, not <em>access for</em>.</li>
+        <li><strong>Technology plays an increasingly important role in their working lives.</strong> Plural <em>lives</em>, not <em>live</em>.</li>
+        <li><strong>We live in an era of digital technology.</strong> The singular noun <em>era</em> needs <em>an</em>.</li>
+      </ol>
+      <p><strong>Teacher note:</strong> Accept other grammatically sound rewrites that preserve the intended meaning and the order of ideas (for example item 2 with <em>Although it is convenient…</em>). Award the point for finding the error, not for matching the model word for word.</p>
+    </div>
+  </section>
+
+  <section class="task" id="ex3">
+    <span class="time">15 minutes</span>
+    <h2>Exercise 3. From Russian to English</h2>
+    <div class="pills"><span class="pill">Translation</span><span class="pill">Fixed phrases</span><span class="pill">Automaticity</span></div>
+    <p>You think in Russian first — so train the English phrase as a ready-made block. Read the Russian cue, complete the English sentence, and type <strong>the whole missing phrase</strong> — a verb with its preposition, not the preposition alone. Press <em>Check phrases</em> when you finish.</p>
+    <div id="phraseQuestions"><div class="question"><div class="qtext">1. <span class="muted">Русская подсказка:</span> «большую часть дня»</div><p>She spends <span class="gap"><input type="text" class="phrase-input" data-i="0" data-a="most of the day" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="missing phrase" placeholder="type the phrase"></span> scrolling through social media.</p></div><div class="question"><div class="qtext">2. <span class="muted">Русская подсказка:</span> «с другой стороны»</div><p><span class="gap"><input type="text" class="phrase-input" data-i="1" data-a="on the other hand" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="missing phrase" placeholder="type the phrase"></span>, phones help children keep in touch with friends.</p></div><div class="question"><div class="qtext">3. <span class="muted">Русская подсказка:</span> «несмотря на то что»</div><p><span class="gap"><input type="text" class="phrase-input" data-i="2" data-a="despite the fact that|although" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="missing phrase" placeholder="type the phrase"></span> it is useful, excessive use is harmful.</p></div><div class="question"><div class="qtext">4. <span class="muted">Русская подсказка:</span> «в их жизни»</div><p>Communication is an important part of <span class="gap"><input type="text" class="phrase-input" data-i="3" data-a="their lives" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="missing phrase" placeholder="type the phrase"></span>.</p></div><div class="question"><div class="qtext">5. <span class="muted">Русская подсказка:</span> «оказывает влияние на»</div><p>Excessive screen time can <span class="gap"><input type="text" class="phrase-input" data-i="4" data-a="have an impact on|have a negative impact on" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="missing phrase" placeholder="type the phrase"></span> sleep.</p></div><div class="question"><div class="qtext">6. <span class="muted">Русская подсказка:</span> «посвящать время чему-то»</div><p>Parents should <span class="gap"><input type="text" class="phrase-input" data-i="5" data-a="dedicate some time to|dedicate time to|dedicate more time to" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="missing phrase" placeholder="type the phrase"></span> reading together with their children.</p></div><div class="question"><div class="qtext">7. <span class="muted">Русская подсказка:</span> «проводить больше времени за чем-то»</div><p>Children should <span class="gap"><input type="text" class="phrase-input" data-i="6" data-a="spend more time on|spend time on" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="missing phrase" placeholder="type the phrase"></span> sport and outdoor games.</p></div><div class="question"><div class="qtext">8. <span class="muted">Русская подсказка:</span> «иметь доступ к»</div><p>Teenagers <span class="gap"><input type="text" class="phrase-input" data-i="7" data-a="have access to|have easy access to" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="missing phrase" placeholder="type the phrase"></span> a lot of content online.</p></div></div>
+    <div class="actions">
+      <button onclick="checkPhrases()">Check phrases</button>
+      <button class="secondary" onclick="resetPhrases()">Try again</button>
+      <button class="ghost ans-btn" data-target="ans3" onclick="toggleAnswer(this)">Show answers</button>
+    </div>
+    <div id="phraseFeedback" class="feedback" aria-live="polite"></div>
+    <div class="answer-panel" id="ans3">
+      <h4>Answers — Exercise 3</h4>
+      <ol>
+        <li><strong>most of the day</strong> — She spends <em>most of the day</em> scrolling through social media. (большую часть дня)</li>
+        <li><strong>On the other hand</strong> — <em>On the other hand</em>, phones help children keep in touch with friends. (с другой стороны)</li>
+        <li><strong>Despite the fact that</strong> — <em>Despite the fact that</em> it is useful, excessive use is harmful. (несмотря на то что)</li>
+        <li><strong>their lives</strong> — Communication is an important part of <em>their lives</em>. (в их жизни)</li>
+        <li><strong>have an impact on</strong> — Excessive screen time can <em>have an impact on</em> sleep. (оказывает влияние на)</li>
+        <li><strong>dedicate some time to</strong> — Parents should <em>dedicate some time to</em> reading together with their children. (посвящать время чему-то)</li>
+        <li><strong>spend more time on</strong> — Children should <em>spend more time on</em> sport and outdoor games. (проводить больше времени за чем-то)</li>
+        <li><strong>have access to</strong> — Teenagers <em>have access to</em> a lot of content online. (иметь доступ к)</li>
+      </ol>
+      <p>Write these eight phrases in your notebook. Read each one aloud three times — they must become automatic. Grammatical variants (<em>dedicate time to</em>, <em>spend time on</em>, <em>although…</em>) are also accepted by the checker.</p>
+    </div>
+  </section>
+
+  <!-- The "choose the correct sentence" set from Exercise 4 now lives in the homework (Task 7) as spaced repetition, to avoid repeating Exercise 1 in class. -->
+
+  <section class="task" id="arg">
+    <span class="time">25 minutes</span>
+    <h2>Exercise 5. Build the argument: from claim to explanation</h2>
+    <div class="pills"><span class="pill">Claim → Explanation</span><span class="pill">Consequence chains</span><span class="pill">Effective examples</span></div>
+    <p class="muted">A sentence can be grammatically perfect and still say nothing. A Band 7 argument explains <strong>how</strong> and <strong>why</strong> something happens, then shows the consequence.</p>
+
+    <h3>A. Which argument is developed?</h3>
+    <div class="instruction">Read each pair. Choose the version that <strong>develops</strong> the idea — it explains a mechanism and a consequence instead of repeating the claim.</div>
+    <div id="argQuestions"><div class="question"><div class="qtext">1. Working from home is bad for teamwork.</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-group="arg" data-q="0" data-v="0" onclick="selectQuiz(this)">A. Working from home is bad because employees spend most of the day online.</button><button type="button" class="option" data-group="arg" data-q="0" data-v="1" onclick="selectQuiz(this)">B. Working from home can weaken teamwork because colleagues spend less time on face-to-face communication, so trust and informal cooperation gradually decline.</button></div><div class="muted" id="argWhy0" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">2. Investment in public transport improves life in cities.</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-group="arg" data-q="1" data-v="0" onclick="selectQuiz(this)">A. Public transport is important because many people use it every day.</button><button type="button" class="option" data-group="arg" data-q="1" data-v="1" onclick="selectQuiz(this)">B. Investment in public transport can improve urban life because reliable buses give commuters a realistic alternative to private cars, which reduces congestion and pollution.</button></div><div class="muted" id="argWhy1" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">3. Technology helps students.</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-group="arg" data-q="2" data-v="0" onclick="selectQuiz(this)">A. Technology is useful because students enjoy using it.</button><button type="button" class="option" data-group="arg" data-q="2" data-v="1" onclick="selectQuiz(this)">B. Technology can improve learning when interactive platforms give immediate feedback, allowing students to identify mistakes and practise difficult topics independently.</button></div><div class="muted" id="argWhy2" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">4. Free university education would benefit society.</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-group="arg" data-q="3" data-v="0" onclick="selectQuiz(this)">A. Free university education can widen access because talented students from low-income families are not discouraged by tuition fees, although governments would have to fund the places instead.</button><button type="button" class="option" data-group="arg" data-q="3" data-v="1" onclick="selectQuiz(this)">B. Free university education is good because education is important for everyone.</button></div><div class="muted" id="argWhy3" style="font-size:.88rem;margin-top:5px"></div></div></div>
+    <div class="actions">
+      <button onclick="checkArgAnswers()">Check answers</button>
+      <button class="secondary" onclick="resetArgAnswers()">Try again</button>
+      <button class="ghost ans-btn" data-target="ansArg" onclick="toggleAnswer(this)">Show answers</button>
+    </div>
+    <div id="argFeedback" class="feedback" aria-live="polite"></div>
+
+    <h3>B. Expand the claim</h3>
+    <div class="instruction">Each statement is too general. Rewrite it as <strong>2–3 complete sentences</strong> that explain <strong>how or why</strong> it is true. Use the target phrases named under each item.</div>
+    <div class="question">
+      <div class="qtext">1. Remote work harms employees’ mental health.</div>
+      <p class="muted">Explain the mechanism: what do employees do all day, and what contact do they lose? Use <em>have an impact on</em> and <em>spend time on</em>.</p>
+      <textarea rows="3" placeholder="Write 2–3 developed sentences here..."></textarea>
+    </div>
+    <div class="question">
+      <div class="qtext">2. Investment in public transport improves quality of life in cities.</div>
+      <p class="muted">Explain how better transport changes daily life. Use <em>access to</em> and <em>in their daily lives</em>.</p>
+      <textarea rows="3" placeholder="Write 2–3 developed sentences here..."></textarea>
+    </div>
+
+    <h3>C. Complete the consequence chain</h3>
+    <div class="instruction">Do not jump from cause to conclusion. Complete the chain in <strong>two sentences</strong>: first the mechanism, then the broader consequence.</div>
+    <div class="question">
+      <div class="qtext">1. Employees work from home every day.</div>
+      <p class="muted">Continue with <em>As a result, …</em> — explain what becomes rarer, then what that leads to.</p>
+      <textarea rows="3" placeholder="As a result, ..."></textarea>
+    </div>
+    <div class="question">
+      <div class="qtext">2. A city builds a reliable bus network.</div>
+      <p class="muted">Continue with <em>This can lead to …</em> — explain the mechanism, then the wider effect.</p>
+      <textarea rows="3" placeholder="This can lead to ..."></textarea>
+    </div>
+
+    <h3>D. Choose the effective example</h3>
+    <div class="instruction">The best example is <strong>concrete</strong> and clearly linked to the argument. Popularity and general statements are not examples.</div>
+    <div id="exampleQuestions"><div class="question"><div class="qtext">1. Argument: Remote work reduces informal learning.</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-group="example" data-q="0" data-v="0" onclick="selectQuiz(this)">A. Many companies allow remote work, and it is becoming very popular.</button><button type="button" class="option" data-group="example" data-q="0" data-v="1" onclick="selectQuiz(this)">B. A new employee who works entirely online may take weeks to learn unwritten team practices that office colleagues absorb through daily conversations.</button></div><div class="muted" id="exampleWhy0" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">2. Argument: Better public transport reduces pollution.</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-group="example" data-q="1" data-v="0" onclick="selectQuiz(this)">A. If 1,000 car journeys a day are replaced by bus trips, exhaust emissions fall because buses carry many passengers at once.</button><button type="button" class="option" data-group="example" data-q="1" data-v="1" onclick="selectQuiz(this)">B. Public transport is clean and modern in many large cities.</button></div><div class="muted" id="exampleWhy1" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">3. Argument: Regular exercise improves students’ concentration.</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-group="example" data-q="2" data-v="0" onclick="selectQuiz(this)">A. Sport is popular and attracts millions of fans around the world.</button><button type="button" class="option" data-group="example" data-q="2" data-v="1" onclick="selectQuiz(this)">B. A teenager who plays football twice a week may sleep better and, as a result, concentrate more easily during morning lessons.</button></div><div class="muted" id="exampleWhy2" style="font-size:.88rem;margin-top:5px"></div></div></div>
+    <div class="actions">
+      <button onclick="checkExampleAnswers()">Check answers</button>
+      <button class="secondary" onclick="resetExampleAnswers()">Try again</button>
+    </div>
+    <div id="exampleFeedback" class="feedback" aria-live="polite"></div>
+
+    <h3>E. Explain why the example matters</h3>
+    <div class="instruction">An example alone proves nothing. After each example, write <strong>one link sentence</strong> that explains what it shows. Start with <em>This matters because…</em> or <em>This shows that…</em></div>
+    <div class="question">
+      <div class="qtext">1. Argument: Remote work weakens team trust. Example: “A new employee who works entirely online may take weeks to learn unwritten team practices that office colleagues absorb through daily conversations.”</div>
+      <textarea rows="2" placeholder="This matters because..."></textarea>
+    </div>
+    <div class="question">
+      <div class="qtext">2. Argument: Better public transport reduces pollution. Example: “If 1,000 car journeys a day are replaced by bus trips, exhaust emissions fall.”</div>
+      <textarea rows="2" placeholder="This shows that..."></textarea>
+    </div>
+
+    <div class="answer-panel" id="ansArg">
+      <h4>Answers — Exercise 5</h4>
+      <p><strong>A. Developed arguments:</strong> 1 — B (mechanism: less face-to-face communication → declining trust); 2 — B (alternative to cars → less congestion and pollution); 3 — B (immediate feedback → independent practice); 4 — A (no tuition fees → wider access).</p>
+      <p><strong>B. Model expansions:</strong></p>
+      <ol>
+        <li>Remote work can <em>have a negative impact on</em> mental health because employees <em>spend most of the day</em> online and <em>spend less time on</em> face-to-face interaction. Without informal conversations, they may feel isolated even though they are constantly connected.</li>
+        <li>Reliable public transport gives residents <em>access to</em> jobs, education and services across the city. This improves <em>their daily lives</em> because people spend less time and money on private cars.</li>
+      </ol>
+      <p><strong>C. Model chains:</strong></p>
+      <ol>
+        <li>As a result, employees have fewer opportunities for informal cooperation. This can weaken team trust, <em>which</em> may reduce productivity in the long run.</li>
+        <li>This can lead to fewer private car journeys because buses offer a realistic alternative for daily commuting. As a result, congestion and air pollution may gradually decline.</li>
+      </ol>
+      <p><strong>D. Effective examples:</strong> 1 — B (a new employee learning unwritten practices); 2 — A (1,000 car journeys replaced by bus trips); 3 — B (sleep and concentration after regular football).</p>
+      <p><strong>E. Model link sentences:</strong> 1 — <em>This matters because unwritten practices are exactly how trust is built in a team, so remote newcomers may remain outsiders for much longer.</em> 2 — <em>This shows that the effect works through scale: one bus replaces hundreds of individual car journeys.</em></p>
+    </div>
+  </section>
+
+  <section class="task" id="writing">
+    <span class="time">22 minutes</span>
+    <h2>Independent writing and self-editing</h2>
+    <div class="pills"><span class="pill">Transfer to IELTS writing</span><span class="pill">Self-correction</span></div>
+    <p><strong>IELTS-style question:</strong></p>
+    <div class="instruction">In recent years, more people have been working from home instead of travelling to an office every day. Is this a positive or negative development?</div>
+    <p><strong>Plan with PEEL below (4 minutes)</strong>, then write one body paragraph of <strong>120–140 words</strong> against the clock. The paragraph must contain: a clear topic sentence; one explanation; one concrete example; one consequence. Use <strong>at least four</strong> of these phrases correctly: <em>most of the day</em>, <em>on the other hand</em>, <em>despite the fact that</em>, <em>have an impact on</em>, <em>spend time on</em>, <em>dedicate time to</em>, <em>in their lives</em>. Use also <strong>at least one relative clause</strong> from Block 1 (for example <em>apps that…</em>, <em>spaces where…</em>) and <strong>no comma splices</strong>. Two relative clauses are a bonus, not a requirement — accuracy first.</p>
+    <h3>PEEL plan — fill this first</h3>
+    <p class="muted"><strong>P</strong>oint = your main argument · <strong>E</strong>xplanation = the mechanism (how/why) · <strong>E</strong>xample = one concrete situation · <strong>L</strong>ink = the consequence that ties it back to your position.</p>
+    <div class="question"><div class="qtext">P — Point</div><textarea id="peelP" rows="2" placeholder="One clear topic sentence..."></textarea></div>
+    <div class="question"><div class="qtext">E — Explanation</div><textarea id="peelE1" rows="2" placeholder="The mechanism: what exactly happens, and why..."></textarea></div>
+    <div class="question"><div class="qtext">E — Example</div><textarea id="peelE2" rows="2" placeholder="One concrete, realistic example..."></textarea></div>
+    <div class="question"><div class="qtext">L — Link</div><textarea id="peelL" rows="2" placeholder="The consequence and how it supports your position..."></textarea></div>
+    <div class="actions"><button class="secondary" type="button" onclick="copyPeelPlan()">Copy my PEEL plan into the paragraph box ↓</button></div>
+    <h3>Your paragraph</h3>
+    <textarea id="paragraph" placeholder="Write your body paragraph here..." rows="8"></textarea>
+    <div class="actions">
+      <button class="secondary" onclick="countWords()">Count words</button>
+      <span id="wordCount" class="muted" aria-live="polite">0 words</span>
+      <button class="ghost ans-btn" data-target="ans5" onclick="toggleAnswer(this)">Show sample answer</button>
+    </div>
+    <div class="answer-panel" id="ans5">
+      <h4>Sample answer (one possible version) — Exercise 5</h4>
+      <p>Although working from home can be convenient, many employees now spend <strong>most of the day</strong> online. <strong>On the other hand</strong>, this pattern can <strong>have a negative impact on</strong> their social skills and mental health. <strong>Despite the fact that</strong> remote tools make teamwork easier, employees often spend less time <strong>on</strong> face-to-face communication. As a result, they may feel isolated, even though they are constantly connected. In the long run, this can contribute to weaker cooperation and lower job satisfaction. Companies therefore need to organise regular meetings <strong>that involve the whole team</strong> and <strong>dedicate</strong> more time <strong>to</strong> team-building activities. They also need quiet spaces <strong>where</strong> staff can concentrate without constant interruptions. In my view, this is mainly a negative development because offices help people build trust and cooperate effectively.</p>
+      <p><strong>Why this works:</strong> the paragraph follows topic sentence → explanation → consequence → recommendation; every fixed phrase is written as a memorised block (<em>most of the day</em>, <em>on the other hand</em>, <em>despite the fact that</em>, <em>have a negative impact on</em>); each verb keeps its own preposition (<em>spend time <strong>on</strong></em>, <em>dedicate time <strong>to</strong></em>); two relative clauses from Block 1 are used correctly (<em>meetings <strong>that</strong> involve…</em>, <em>spaces <strong>where</strong>…</em>); there are no article errors (<em>a negative impact</em>, <em>a negative development</em>) and no comma splices.</p>
+    </div>
+
+    <h3>Five-pass editing checklist</h3>
+    <p class="muted">Read your paragraph five times. Each time, focus on a different type of problem.</p>
+    <label class="checkline"><input type="checkbox"> <span><strong>Articles:</strong> <em>most of the day</em> (no <em>the</em> before <em>most</em>), <em>an era</em>, <em>a new language</em>, <em>a negative impact</em>.</span></label>
+    <label class="checkline"><input type="checkbox"> <span><strong>Fixed phrases:</strong> <em>on the other hand</em>, <em>despite the fact that</em>, <em>in their lives</em> — written exactly as blocks.</span></label>
+    <label class="checkline"><input type="checkbox"> <span><strong>Prepositions:</strong> <em>spend time on</em>, <em>dedicate time to</em>, <em>impact on</em>, <em>access to</em>, <em>keep up with</em>.</span></label>
+    <label class="checkline"><input type="checkbox"> <span><strong>Sentence construction:</strong> no fragments, no comma splices (Block 1).</span></label>
+    <label class="checkline"><input type="checkbox"> <span><strong>Task Response:</strong> topic sentence → explanation → example → consequence, all on one clear position.</span></label>
+    <details><summary>Self-assessment prompts</summary><div class="answer">
+      <ul>
+        <li>Have I used at least four fixed phrases from the list — exactly as written?</li>
+        <li>Does every <em>most of</em> stand without <em>the</em> before it, and every <em>fact</em> have <em>that</em> after it?</li>
+        <li>Have I checked every preposition after <em>spend / dedicate / impact / access</em>?</li>
+        <li>Does every singular countable noun have <em>a/an</em> where it needs one?</li>
+        <li>Have I included a concrete example and a consequence, and at least one relative clause from Block 1?</li>
+        <li>After editing, have I rewritten my weakest sentence instead of just crossing it out?</li>
+      </ul>
+    </div></details>
+    <h3>Second draft: rewrite your weakest sentence</h3>
+    <p class="muted">Copy the weakest sentence from your paragraph (the one with a grammar problem, or the one that only states an opinion). Rewrite it completely — do not just correct one word. Then read both versions aloud.</p>
+    <div class="question">
+      <div class="qtext">Your original sentence:</div>
+      <textarea rows="2" placeholder="Paste or write the original sentence..."></textarea>
+    </div>
+    <div class="question">
+      <div class="qtext">Your rewritten sentence:</div>
+      <textarea rows="2" placeholder="Write the improved version here..."></textarea>
+    </div>
+  </section>
+
+  <section class="task" id="homework">
+    <span class="time">Homework · about 45 minutes</span>
+    <h2>Homework: consolidate and transfer</h2>
+    <div class="pills"><span class="pill">Qualification</span><span class="pill">Counterargument</span><span class="pill">Second paragraph</span><span class="pill">Phrase dictation</span></div>
+    <p class="muted">Do Tasks 1–2 today, Task 3 tomorrow, and the dictation last — from memory, without looking at the table at the top. Bring both drafts to the next lesson.</p>
+
+    <h3>Task 1. Qualify the overgeneralisation</h3>
+    <div class="instruction">Rewrite each statement so that it is balanced and academically defensible (that is, a statement you can support with reasons, instead of an absolute claim). Use combinations of: <em>may / might / can</em>, <em>in some cases</em>, <em>particularly when</em>, <em>to a certain extent</em>, <em>does not necessarily mean that</em>.</div>
+    <div class="question"><div class="qtext">1. All children who use smartphones perform badly at school.</div><textarea rows="2" placeholder="Qualified version..."></textarea></div>
+    <div class="question"><div class="qtext">2. Working from home is always better than working in an office.</div><textarea rows="2" placeholder="Qualified version..."></textarea></div>
+    <div class="question"><div class="qtext">3. University education guarantees a successful career.</div><textarea rows="2" placeholder="Qualified version..."></textarea></div>
+
+    <h3>Task 2. Counterargument frame</h3>
+    <div class="instruction">Topic: <em>In recent years, more people have been working from home instead of travelling to an office every day. Is this a positive or negative development?</em> Complete all four steps. Your opposing argument must be genuinely reasonable — do not invent a weak view just to dismiss it.</div>
+    <div class="question"><div class="qtext">1. My position (one sentence)</div><textarea rows="2" placeholder="In my view,..."></textarea></div>
+    <div class="question"><div class="qtext">2. The strongest opposing argument</div><textarea rows="2" placeholder="Supporters may argue that..."></textarea></div>
+    <div class="question"><div class="qtext">3. My response</div><textarea rows="2" placeholder="However, ... because..."></textarea></div>
+    <div class="question"><div class="qtext">4. Linking sentence (back to my position)</div><textarea rows="2" placeholder="Therefore,..."></textarea></div>
+
+    <h3>Task 3. Second body paragraph on a new topic</h3>
+    <div class="instruction"><strong>Question:</strong> Some people believe that governments should spend more money on public transport than on building new roads. To what extent do you agree or disagree?<br><br>Use the PEEL plan again. Write <strong>120–140 words</strong>, with at least <strong>three</strong> Block 2 phrases and <strong>at least one</strong> relative clause (two is a bonus). Then do the five-pass edit yourself before showing it to your teacher.<br><br><strong>Useful topic language:</strong> reduce congestion · commute · household transport costs · <em>impose restrictions on</em> · job satisfaction · face-to-face interaction · in the long run.</div>
+    <div class="question"><div class="qtext">P — Point</div><textarea rows="2" placeholder="Your topic sentence..."></textarea></div>
+    <div class="question"><div class="qtext">E — Explanation</div><textarea rows="2" placeholder="The mechanism..."></textarea></div>
+    <div class="question"><div class="qtext">E — Example</div><textarea rows="2" placeholder="One concrete example..."></textarea></div>
+    <div class="question"><div class="qtext">L — Link</div><textarea rows="2" placeholder="Consequence + link to your position..."></textarea></div>
+    <textarea id="hwParagraph" rows="8" placeholder="Write your second paragraph here..."></textarea>
+    <div class="actions">
+      <button class="secondary" onclick="countWords('hwParagraph','hwWordCount')">Count words</button>
+      <span id="hwWordCount" class="muted" aria-live="polite">0 words</span>
+    </div>
+
+    <h3>Task 4. Phrase dictation from memory</h3>
+    <div class="instruction">Close the table at the top of the lesson. Write the English phrase for each Russian cue, one per line: большую часть дня; с другой стороны; несмотря на то что; в их жизни; оказывать влияние на; посвящать время чему-то; проводить больше времени за чем-то; иметь доступ к.</div>
+    <textarea rows="8" placeholder="One phrase per line..."></textarea>
+
+    <h3>Task 5. Spelling rescue: your own frequent errors</h3>
+    <div class="instruction">Write the correct form of each item, one per line, from memory: <em>thay</em> · <em>theil</em> · <em>such us</em> · <em>lerning</em> · <em>mobilephones</em> · <em>cild's</em> · <em>live</em> (in the phrase “in their ___”). These are the exact words that cost you marks in your last essay.</div>
+    <textarea rows="7" placeholder="One correct form per line..."></textarea>
+
+    <h3>Task 6. What does the pronoun refer to?</h3>
+    <div class="instruction">Choose what each bold pronoun points to. If a reference is unclear, the reader loses marks for cohesion — so the antecedent must be obvious.</div>
+    <div id="pronounQuestions"><div class="question"><div class="qtext">1. Some applications send frequent notifications. They are designed to encourage users to return. — “They” means:</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-group="pronoun" data-q="0" data-v="0" onclick="selectQuiz(this)">A. users</button><button type="button" class="option" data-group="pronoun" data-q="0" data-v="1" onclick="selectQuiz(this)">B. applications</button></div><div class="muted" id="pronounWhy0" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">2. Parents restrict screen time because it can interfere with homework. — “It” means:</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-group="pronoun" data-q="1" data-v="0" onclick="selectQuiz(this)">A. homework</button><button type="button" class="option" data-group="pronoun" data-q="1" data-v="1" onclick="selectQuiz(this)">B. screen time</button></div><div class="muted" id="pronounWhy1" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">3. Smartphones provide access to educational resources, which makes them useful for learning. — “Them” means:</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-group="pronoun" data-q="2" data-v="0" onclick="selectQuiz(this)">A. smartphones</button><button type="button" class="option" data-group="pronoun" data-q="2" data-v="1" onclick="selectQuiz(this)">B. educational resources</button></div><div class="muted" id="pronounWhy2" style="font-size:.88rem;margin-top:5px"></div></div></div>
+    <div class="actions">
+      <button onclick="checkPronounAnswers()">Check answers</button>
+      <button class="secondary" onclick="resetPronounAnswers()">Try again</button>
+    </div>
+    <div id="pronounFeedback" class="feedback" aria-live="polite"></div>
+
+    <h3>Task 7. Choose the correct sentence (spaced repetition)</h3>
+    <p class="muted">These sentences repeat the phrases from Exercise 1 on purpose — recognition today becomes recall tomorrow. Read all three versions slowly: two sound almost right.</p>
+    <div id="sentenceQuestions"><div class="question"><div class="qtext">1. Which sentence is correct?</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-sq="0" data-v="0" onclick="selectSentence(this)">Many children spend most of the day online.</button><button type="button" class="option" data-sq="0" data-v="1" onclick="selectSentence(this)">Many children spend the most of the day online.</button><button type="button" class="option" data-sq="0" data-v="2" onclick="selectSentence(this)">Many children spend most of day online.</button></div><div class="muted" id="swhy0" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">2. Which sentence is correct?</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-sq="1" data-v="0" onclick="selectSentence(this)">Despite the fact phones are useful, they can distract children.</button><button type="button" class="option" data-sq="1" data-v="1" onclick="selectSentence(this)">Despite of the fact that phones are useful, they can distract children.</button><button type="button" class="option" data-sq="1" data-v="2" onclick="selectSentence(this)">Despite the fact that phones are useful, they can distract children.</button></div><div class="muted" id="swhy1" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">3. Which sentence is correct?</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-sq="2" data-v="0" onclick="selectSentence(this)">From the other hand, smartphones help children make friends abroad.</button><button type="button" class="option" data-sq="2" data-v="1" onclick="selectSentence(this)">On the other side, smartphones help children make friends abroad.</button><button type="button" class="option" data-sq="2" data-v="2" onclick="selectSentence(this)">On the other hand, smartphones help children make friends abroad.</button></div><div class="muted" id="swhy2" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">4. Which sentence is correct?</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-sq="3" data-v="0" onclick="selectSentence(this)">Communication plays an important role in their live.</button><button type="button" class="option" data-sq="3" data-v="1" onclick="selectSentence(this)">Communication plays an important role in their lives.</button><button type="button" class="option" data-sq="3" data-v="2" onclick="selectSentence(this)">Communication plays an important role in their life.</button></div><div class="muted" id="swhy3" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">5. Which sentence is correct?</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-sq="4" data-v="0" onclick="selectSentence(this)">Children should spend more time for homework.</button><button type="button" class="option" data-sq="4" data-v="1" onclick="selectSentence(this)">Children should spend more time on homework.</button><button type="button" class="option" data-sq="4" data-v="2" onclick="selectSentence(this)">Children should spend more time in doing homework.</button></div><div class="muted" id="swhy4" style="font-size:.88rem;margin-top:5px"></div></div><div class="question"><div class="qtext">6. Which sentence is correct?</div><div class="options" style="flex-direction:column;align-items:stretch"><button type="button" class="option" data-sq="5" data-v="0" onclick="selectSentence(this)">Excessive use can have a negative impact for sleep.</button><button type="button" class="option" data-sq="5" data-v="1" onclick="selectSentence(this)">Excessive use can have a negative impact to sleep.</button><button type="button" class="option" data-sq="5" data-v="2" onclick="selectSentence(this)">Excessive use can have a negative impact on sleep.</button></div><div class="muted" id="swhy5" style="font-size:.88rem;margin-top:5px"></div></div></div>
+    <div class="actions">
+      <button onclick="checkSentences()">Check answers</button>
+      <button class="secondary" onclick="resetSentences()">Try again</button>
+      <button class="ghost ans-btn" data-target="ans4" onclick="toggleAnswer(this)">Show answers</button>
+    </div>
+    <div id="sentenceFeedback" class="feedback" aria-live="polite"></div>
+    <div class="answer-panel" id="ans4">
+      <h4>Answers and explanations — Task 7</h4>
+      <ol>
+        <li><strong>Many children spend most of the day online.</strong> No <em>the</em> before <em>most</em>, but <em>the</em> after <em>of</em> is required.</li>
+        <li><strong>Despite the fact that phones are useful, they can distract children from their studies.</strong> After <em>the fact</em> you need <em>that</em>; <em>despite of</em> does not exist.</li>
+        <li><strong>On the other hand, smartphones help children make friends abroad.</strong> The fixed phrase is <em>on the other hand</em> — not <em>from</em>, not <em>side</em>.</li>
+        <li><strong>Communication plays an important role in their lives.</strong> Plural people → plural <em>lives</em>.</li>
+        <li><strong>Children should spend more time on homework.</strong> <em>Spend time on</em> + noun.</li>
+        <li><strong>Excessive use can have a negative impact on sleep.</strong> <em>Have an impact on</em> — not <em>for</em> or <em>to</em>.</li>
+      </ol>
+    </div>
+
+    <div class="actions"><button class="ghost ans-btn" data-target="ansHW" onclick="toggleAnswer(this)">Show homework answers</button></div>
+    <div class="answer-panel" id="ansHW">
+      <h4>Homework answers and models</h4>
+      <p><strong>Task 1 — qualified versions:</strong></p>
+      <ol>
+        <li>Children who spend excessive amounts of time on smartphones may, in some cases, perform worse at school, particularly when this use replaces homework and sleep.</li>
+        <li>Working from home can be better for many employees, particularly when it removes a long commute, but this does not necessarily mean that it suits every job or every person.</li>
+        <li>A university degree can improve career prospects to a certain extent, but it does not necessarily guarantee a successful career, especially in competitive job markets.</li>
+      </ol>
+      <p><strong>Task 2 — model frame:</strong> Position — remote work is mainly negative for teamwork. Opposing argument — supporters correctly note that it saves commuting time and money, and can increase concentration on independent tasks. Response — these benefits are real for individuals, but they do not outweigh the loss of informal cooperation and trust, particularly for new team members. Link — therefore, most companies should prefer a hybrid model rather than fully remote work.</p>
+      <p><strong>Task 3 — model paragraph:</strong> Governments should prioritise public transport because it can have a positive impact on the daily lives of urban residents. Reliable buses give people access to workplaces and services without owning a car, which reduces household transport costs. For example, commuters who switch from private cars to buses may save substantial amounts of money each month and spend less time on congested roads. As a result, fewer vehicles may mean cleaner air and safer streets. Despite the fact that road building is also important, investing in public transport helps transport systems that serve the whole population. Authorities also need to provide safe stations, frequent services in growing cities and clear information for passengers every day. Therefore, I agree that public transport deserves greater funding.</p>
+      <p><strong>Task 4 — dictation key:</strong> most of the day; on the other hand; despite the fact that; in their lives; have an impact on; dedicate time to; spend more time on; have access to.</p>
+      <p><strong>Task 5 — spelling key:</strong> they; their; such as; learning; mobile phones; child's; lives.</p>
+      <p><strong>Task 6 — pronoun references:</strong> 1 — B (<em>they</em> = applications, the subject of the first sentence); 2 — B (<em>it</em> = screen time, the thing that interferes); 3 — A (<em>them</em> = smartphones, the main subject).</p>
+    </div>
+  </section>
+
+  <section class="reflection">
+    <h2>Lesson reflection</h2>
+    <p>Complete these statements orally or in writing.</p>
+    <ol>
+      <li>The phrase <em>most of the day</em> is correct because...</li>
+      <li>After <em>the fact</em> I must write...</li>
+      <li>The prepositions I have memorised today are: spend time ___, dedicate time ___, impact ___, access ___.</li>
+      <li>One fixed phrase I will check in my next essay is...</li>
+    </ol>
+    <label class="checkline"><input type="checkbox" class="section-done"> <span>I have completed the lesson and reviewed my writing.</span></label>
+  </section>
+
+  <section class="teacher">
+    <h2>Teacher's answer key</h2>
+    <p class="muted">The detailed keys for Exercises 1–5 and for the homework are available under the “Show answers” button in each section. Use the notes below when reviewing the student's independent paragraphs.</p>
+    <details>
+      <summary>Teacher notes: what to look for</summary>
+      <div class="answer">
+        <h3>Priority 1: The eight memorised phrases</h3>
+        <p>Check <em>most of the day</em>, <em>in their lives</em>, <em>on the other hand</em>, <em>despite the fact that</em>, <em>spend time on</em>, <em>dedicate time to</em>, <em>have an impact on</em>, <em>have access to</em>. Ask the student to explain the phrase, not merely select the right answer.</p>
+        <h3>Priority 2: Extra and missing words</h3>
+        <p>Most errors in this block are single words: an extra <em>the</em> (<em>the most of</em>), a missing <em>that</em> (<em>the fact it is</em>), a missing <em>a/an</em> (<em>in era</em>). Train the student to hunt for these words when proofreading.</p>
+        <h3>Priority 3: Verb + preposition pairs</h3>
+        <p>Do not accept a correct meaning with a wrong preposition (<em>impact for</em>, <em>dedicate time for</em>). The pair must be memorised together: the verb chooses the preposition.</p>
+        <h3>Priority 4: Automaticity</h3>
+        <p>Ask the student to translate the eight Russian cues from Exercise 3 without looking, first orally, then in writing. If the phrase is not automatic, return to the table at the top of the lesson.</p>
+        <h3>Priority 5: Argument before grammar</h3>
+        <p>Check Exercise 5 and the PEEL boxes before correcting language. Ask: does each sentence explain <em>how</em>, give a concrete example, and end with a consequence? Do not rewrite sentences for the student — ask her to identify the structure, say what she intended, and correct it herself. Require at least three self-found problems in the five-pass edit before giving feedback.</p>
+        <h3>Suggested evaluation</h3>
+        <ul>
+          <li><strong>Secure:</strong> the student writes all eight phrases correctly and explains each one.</li>
+          <li><strong>Developing:</strong> the student finds the error after a prompt such as “Is there an extra word here?”</li>
+          <li><strong>Needs further practice:</strong> the student repeats the same extra/missing word in the free paragraph.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+  <div class="footer">IELTS Writing Task 2 · Articles and Fixed Phrases · Block 2</div>
 </main>
 
 <script>
+const choiceData = [
+ {q:"1. Children spend ______ the day scrolling through applications.",opts:["the most of","most of","most of the"],a:1,why:"Most of never takes the before it: most of the day."},
+ {q:"2. Despite ______ it is useful, excessive use can harm education.",opts:["the fact it is","the fact that it is","of the fact that"],a:1,why:"After the fact you need that: despite the fact that it is useful."},
+ {q:"3. ______, smartphones also help children keep in touch with friends abroad.",opts:["From the other hand","On the other hand","On other hand"],a:1,why:"The fixed phrase is on the other hand."},
+ {q:"4. Communication is an important part of ______.",opts:["their live","their lives","their life"],a:1,why:"With plural children (separate lives) use lives: in their lives. Live is a verb here."},
+ {q:"5. Children should spend more time ______ activities outdoors.",opts:["on","for","in"],a:0,why:"Spend time on something: spend time on activities."},
+ {q:"6. Parents should dedicate more time ______ talking with their children.",opts:["for","to","at"],a:1,why:"Dedicate time to something: dedicate time to talking."},
+ {q:"7. Excessive use may have a negative impact ______ children’s education.",opts:["for","on","to"],a:1,why:"Have an impact on something."},
+ {q:"8. Young people want to keep up ______ the latest technology.",opts:["with","to","for"],a:0,why:"Keep up with something: keep up with the latest technology."},
+ {q:"9. Children should have limited access ______ social media late at night.",opts:["for","to","with"],a:1,why:"Access to something."},
+ {q:"10. Children can learn ______ new language if they have a foreign friend.",opts:["a","the","— (no article)"],a:0,why:"A singular countable noun needs a: a new language."}
+];
 
-/* QUIZ DATA */
+const sentenceData = [
+ {q:"1. Which sentence is correct?",opts:["Many children spend most of the day online.","Many children spend the most of the day online.","Many children spend most of day online."],a:0,why:"Most of the day — no the before most, but the after of is required."},
+ {q:"2. Which sentence is correct?",opts:["Despite the fact phones are useful, they can distract children.","Despite of the fact that phones are useful, they can distract children.","Despite the fact that phones are useful, they can distract children."],a:2,why:"Despite the fact that + clause. Despite of does not exist."},
+ {q:"3. Which sentence is correct?",opts:["From the other hand, smartphones help children make friends abroad.","On the other side, smartphones help children make friends abroad.","On the other hand, smartphones help children make friends abroad."],a:2,why:"On the other hand is the fixed phrase."},
+ {q:"4. Which sentence is correct?",opts:["Communication plays an important role in their live.","Communication plays an important role in their lives.","Communication plays an important role in their life."],a:1,why:"With plural people (children), their separate lives take the plural: lives."},
+ {q:"5. Which sentence is correct?",opts:["Children should spend more time for homework.","Children should spend more time on homework.","Children should spend more time in doing homework."],a:1,why:"Spend time on + noun."},
+ {q:"6. Which sentence is correct?",opts:["Excessive use can have a negative impact for sleep.","Excessive use can have a negative impact to sleep.","Excessive use can have a negative impact on sleep."],a:2,why:"Have an impact on something."}
+];
 
-const quizData = {
+const repairData = [
+ "As a result, many employees spend the most of the day working online instead of travelling to an office.",
+ "Despite the fact it is convenient to keep up with the latest technology, excessive remote work may have a negative impact for teamwork.",
+ "From the other hand, working from home saves time and money.",
+ "Employees should spend more time for face-to-face communication, which builds trust.",
+ "Companies should dedicate more time for face-to-face meetings where difficult problems can be discussed.",
+ "Remote staff have constant access for company systems, yet many feel isolated.",
+ "Technology plays an increasingly important role in their working live.",
+ "We live in era of digital technology."
+];
 
-exercise1: [
+const phraseData = [
+ {ru:"большую часть дня",sent:"She spends <span class=\"gap\">______</span> scrolling through social media.",a:"most of the day"},
+ {ru:"с другой стороны",sent:"<span class=\"gap\">______</span>, phones help children keep in touch with friends.",a:"on the other hand"},
+ {ru:"несмотря на то что",sent:"<span class=\"gap\">______</span> it is useful, excessive use is harmful.",a:"despite the fact that|although"},
+ {ru:"в их жизни",sent:"Communication is an important part of <span class=\"gap\">______</span>.",a:"their lives"},
+ {ru:"оказывает влияние на",sent:"Excessive screen time can <span class=\"gap\">______</span> sleep.",a:"have an impact on|have a negative impact on"},
+ {ru:"посвящать время чему-то",sent:"Parents should <span class=\"gap\">______</span> reading together with their children.",a:"dedicate some time to|dedicate time to|dedicate more time to"},
+ {ru:"проводить больше времени за чем-то",sent:"Children should <span class=\"gap\">______</span> sport and outdoor games.",a:"spend more time on|spend time on"},
+ {ru:"иметь доступ к",sent:"Teenagers <span class=\"gap\">______</span> a lot of content online.",a:"have access to|have easy access to"}
+];
 
-{
-q:"1. Argument: Smartphones are bad for children.",
-options:[
-"A. Smartphones are bad because children use them a lot.",
-"B. Excessive smartphone use can reduce children's concentration because notifications and games frequently interrupt their attention."
-],
-correct:1
-},
+const argData = [
+ {q:"1. Working from home is bad for teamwork.",opts:["A. Working from home is bad because employees spend most of the day online.","B. Working from home can weaken teamwork because colleagues spend less time on face-to-face communication, so trust and informal cooperation gradually decline."],a:1,why:"B explains the mechanism (less communication) and the consequence (declining trust). A only repeats the claim."},
+ {q:"2. Investment in public transport improves life in cities.",opts:["A. Public transport is important because many people use it every day.","B. Investment in public transport can improve urban life because reliable buses give commuters a realistic alternative to private cars, which reduces congestion and pollution."],a:1,why:"B shows how the benefit happens and what wider effects follow."},
+ {q:"3. Technology helps students.",opts:["A. Technology is useful because students enjoy using it.","B. Technology can improve learning when interactive platforms give immediate feedback, allowing students to identify mistakes and practise difficult topics independently."],a:1,why:"B names a specific mechanism (immediate feedback) instead of a general feeling."},
+ {q:"4. Free university education would benefit society.",opts:["A. Free university education can widen access because talented students from low-income families are not discouraged by tuition fees, although governments would have to fund the places instead.","B. Free university education is good because education is important for everyone."],a:0,why:"A explains who benefits and why, and already acknowledges the cost — a qualified, developed argument."}
+];
 
-{
-q:"2. Argument: Outdoor activities are important.",
-options:[
-"A. Outdoor activities improve physical fitness and give children opportunities to develop social skills through interaction with others.",
-"B. Outdoor activities are very good and important for everyone."
-],
-correct:0
-},
+const exampleData = [
+ {q:"1. Argument: Remote work reduces informal learning.",opts:["A. Many companies allow remote work, and it is becoming very popular.","B. A new employee who works entirely online may take weeks to learn unwritten team practices that office colleagues absorb through daily conversations."],a:1,why:"B is concrete and shows the mechanism. A only states popularity."},
+ {q:"2. Argument: Better public transport reduces pollution.",opts:["A. If 1,000 car journeys a day are replaced by bus trips, exhaust emissions fall because buses carry many passengers at once.","B. Public transport is clean and modern in many large cities."],a:0,why:"A quantifies the change and explains why emissions fall."},
+ {q:"3. Argument: Regular exercise improves students’ concentration.",opts:["A. Sport is popular and attracts millions of fans around the world.","B. A teenager who plays football twice a week may sleep better and, as a result, concentrate more easily during morning lessons."],a:1,why:"B links the activity to sleep and then to classroom concentration."}
+];
 
-{
-q:"3. Argument: Parents should control screen time.",
-options:[
-"A. Parents should control screen time because it is important.",
-"B. Since children may struggle to regulate their own screen use, parental limits can help them maintain a healthier balance between digital entertainment and other activities."
-],
-correct:1
-},
+const pronounData = [
+ {q:"1. Some applications send frequent notifications. They are designed to encourage users to return. — “They” means:",opts:["A. users","B. applications"],a:1,why:"They = applications, the subject of the first sentence (the designer of the encouragement)."},
+ {q:"2. Parents restrict screen time because it can interfere with homework. — “It” means:",opts:["A. homework","B. screen time"],a:1,why:"It = screen time: screen time is what interferes with homework."},
+ {q:"3. Smartphones provide access to educational resources, which makes them useful for learning. — “Them” means:",opts:["A. smartphones","B. educational resources"],a:0,why:"Them = smartphones, the main subject of the sentence."}
+];
 
-{
-q:"4. Argument: Technology is useful in education.",
-options:[
-"A. Interactive learning platforms can provide immediate feedback, allowing students to identify mistakes and practise difficult topics independently.",
-"B. Technology is useful because there is a lot of technology in the world."
-],
-correct:0
+function renderChoices(){
+ const root=document.getElementById('choiceQuestions');
+ root.innerHTML=choiceData.map((x,i)=>`<div class="question"><div class="qtext">${x.q}</div><div class="options">${x.opts.map((o,j)=>`<button type="button" class="option" data-q="${i}" data-v="${j}" onclick="selectOption(this)">${o}</button>`).join('')}</div><div class="muted" id="why${i}" style="font-size:.88rem;margin-top:5px"></div></div>`).join('');
 }
-
-],
-
-exercise5: [
-
-{
-q:"1. Argument: Excessive smartphone use can negatively affect academic performance.",
-options:[
-"A. Many children have smartphones, and smartphones are popular.",
-"B. A student who frequently checks social media while studying may need more time to complete homework because their attention is repeatedly interrupted."
-],
-correct:1
-},
-
-{
-q:"2. Argument: Technology can make education more accessible.",
-options:[
-"A. A student who cannot attend an extra lesson in person can use an online learning platform to watch explanations and complete additional exercises.",
-"B. Technology is everywhere, and many people use it every day."
-],
-correct:0
-},
-
-{
-q:"3. Argument: Team sports help children develop social skills.",
-options:[
-"A. Sport is popular in many countries and attracts millions of people.",
-"B. During team games, children learn to communicate with teammates, coordinate their actions and resolve disagreements."
-],
-correct:1
+function selectOption(el){
+ document.querySelectorAll(`.option[data-q="${el.dataset.q}"]`).forEach(b=>b.classList.remove('selected','correct','incorrect'));
+ el.classList.add('selected');
 }
-
-]
-
-};
-
-/* RENDER QUIZZES */
-
-function renderQuiz(id) {
-
- const root=document.getElementById(id);
- root.innerHTML="";
-
- quizData[id].forEach((item,i)=>{
-
-  const div=document.createElement("div");
-  div.className="question";
-
-  const title=document.createElement("div");
-  title.className="qtext";
-  title.textContent=item.q;
-
-  div.appendChild(title);
-
-  const options=document.createElement("div");
-  options.className="options";
-
-  item.options.forEach((option,j)=>{
-
-   const btn=document.createElement("button");
-
-   btn.type="button";
-   btn.className="option";
-   btn.textContent=option;
-
-   btn.onclick=()=>{
-
-    div.dataset.selected=j;
-
-    options.querySelectorAll("button").forEach(b=>{
-      b.classList.remove("selected");
-    });
-
-    btn.classList.add("selected");
-
-    updateProgress();
-   };
-
-   options.appendChild(btn);
-
-  });
-
-  div.appendChild(options);
-  root.appendChild(div);
-
- });
-
-}
-
-/* CHECK ANSWERS */
-
-function checkQuiz(id) {
-
- const root=document.getElementById(id);
- const questions=[...root.querySelectorAll(".question")];
-
+function checkChoices(){
  let score=0;
- let answered=0;
+ choiceData.forEach((x,i)=>{
+ const chosen=document.querySelector(`.option[data-q="${i}"].selected`);
+ document.querySelectorAll(`.option[data-q="${i}"]`).forEach((b,j)=>{if(j===x.a)b.classList.add('correct');});
+ const why=document.getElementById('why'+i);
+ if(chosen && Number(chosen.dataset.v)===x.a){score++;why.innerHTML=`<span class="good">Correct.</span> ${x.why}`;}
+ else if(!chosen){why.innerHTML='<span class="note">No answer yet.</span> Choose an option, then press Check answers again.';}else{chosen.classList.add('incorrect');why.innerHTML=`<span class="bad">Not quite.</span> ${x.why}`;}
+ });
+ document.getElementById('choiceFeedback').textContent=`Your score: ${score}/${choiceData.length}. Review the explanation for each item or open the answers below.`;
+}
+function resetChoices(){renderChoices();document.getElementById('choiceFeedback').textContent='';}
 
- questions.forEach((q,i)=>{
+function renderRepairs(){
+ const el=document.getElementById('repairQuestions');
+ el.innerHTML='<div class="instruction">'+repairData.join(' ')+'</div><textarea rows="9" placeholder="Rewrite the whole paragraph here..." aria-label="corrected paragraph"></textarea>';
+}
 
-  const selected=q.dataset.selected;
-  const buttons=q.querySelectorAll("button");
-
-  buttons.forEach(b=>{
-    b.classList.remove("correct","incorrect");
-  });
-
-  if(selected===undefined)return;
-
+function renderPhrases(){
+ const root=document.getElementById('phraseQuestions');
+ root.innerHTML=phraseData.map((x,i)=>`<div class="question"><div class="qtext">${i+1}. <span class="muted">Русская подсказка:</span> «${x.ru}»</div><p>${x.sent.replace('______','<input type="text" class="phrase-input" data-i="'+i+'" data-a="'+x.a+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="missing phrase" placeholder="type the phrase">')}</p></div>`).join('');
+}
+function normPhrase(s){return s.toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").trim();}
+function checkPhrases(){
+ let score=0,answered=0;
+ document.querySelectorAll('.phrase-input').forEach(inp=>{
+  const v=normPhrase(inp.value);
+  inp.classList.remove('ok','no');
+  if(!v){return;}
   answered++;
+  const ok=inp.dataset.a.split('|').some(a=>normPhrase(a)===v);
+  inp.classList.add(ok?'ok':'no');
+  if(ok)score++;
+ });
+ document.getElementById('phraseFeedback').textContent=answered?`Your score: ${score}/${phraseData.length}. Green = correct phrase. Open the answers below to check the exact wording.`:'Type at least one phrase first.';
+ updateProgress();
+}
+function resetPhrases(){
+ document.querySelectorAll('.phrase-input').forEach(inp=>{inp.value='';inp.classList.remove('ok','no');});
+ document.getElementById('phraseFeedback').textContent='';
+ updateProgress();
+}
 
-  const correct=quizData[id][i].correct;
+function renderSentences(){
+ const root=document.getElementById('sentenceQuestions');
+ root.innerHTML=sentenceData.map((x,i)=>`<div class="question"><div class="qtext">${x.q}</div><div class="options" style="flex-direction:column;align-items:stretch">${x.opts.map((o,j)=>`<button type="button" class="option" data-sq="${i}" data-v="${j}" onclick="selectSentence(this)">${o}</button>`).join('')}</div><div class="muted" id="swhy${i}" style="font-size:.88rem;margin-top:5px"></div></div>`).join('');
+}
+function selectSentence(el){
+ document.querySelectorAll(`.option[data-sq="${el.dataset.sq}"]`).forEach(b=>b.classList.remove('selected','correct','incorrect'));
+ el.classList.add('selected');
+}
+function checkSentences(){
+ let score=0;
+ sentenceData.forEach((x,i)=>{
+ const chosen=document.querySelector(`.option[data-sq="${i}"].selected`);
+ document.querySelectorAll(`.option[data-sq="${i}"]`).forEach((b,j)=>{if(j===x.a)b.classList.add('correct');});
+ const why=document.getElementById('swhy'+i);
+ if(chosen && Number(chosen.dataset.v)===x.a){score++;why.innerHTML=`<span class="good">Correct.</span> ${x.why}`;}
+ else if(!chosen){why.innerHTML='<span class="note">No answer yet.</span> Choose an option, then press Check answers again.';}else{chosen.classList.add('incorrect');why.innerHTML=`<span class="bad">Not quite.</span> ${x.why}`;}
+ });
+ document.getElementById('sentenceFeedback').textContent=`Your score: ${score}/${sentenceData.length}. Open the answers below to review the explanations.`;
+}
+function resetSentences(){renderSentences();document.getElementById('sentenceFeedback').textContent='';}
 
-  buttons[correct].classList.add("correct");
+function renderQuiz(id,data,prefix){
+ const root=document.getElementById(id);
+ root.innerHTML=data.map((x,i)=>`<div class="question"><div class="qtext">${x.q}</div><div class="options" style="flex-direction:column;align-items:stretch">${x.opts.map((o,j)=>`<button type="button" class="option" data-group="${prefix}" data-q="${i}" data-v="${j}" onclick="selectQuiz(this)">${o}</button>`).join('')}</div><div class="muted" id="${prefix}Why${i}" style="font-size:.88rem;margin-top:5px"></div></div>`).join('');
+}
+function selectQuiz(el){
+ document.querySelectorAll(`.option[data-group="${el.dataset.group}"][data-q="${el.dataset.q}"]`).forEach(b=>b.classList.remove('selected','correct','incorrect'));
+ el.classList.add('selected');
+}
+function checkQuiz(prefix,data,fbId){
+ let score=0;
+ data.forEach((x,i)=>{
+ const chosen=document.querySelector(`.option[data-group="${prefix}"][data-q="${i}"].selected`);
+ document.querySelectorAll(`.option[data-group="${prefix}"][data-q="${i}"]`).forEach((b,j)=>{if(j===x.a)b.classList.add('correct');});
+ const why=document.getElementById(prefix+'Why'+i);
+ if(chosen && Number(chosen.dataset.v)===x.a){score++;why.innerHTML=`<span class="good">Correct.</span> ${x.why}`;}
+ else if(!chosen){why.innerHTML='<span class="note">No answer yet.</span> Choose an option, then press Check answers again.';}else{chosen.classList.add('incorrect');why.innerHTML=`<span class="bad">Not quite.</span> ${x.why}`;}
+ });
+ document.getElementById(fbId).textContent=`Your score: ${score}/${data.length}. Green = the developed version.`;
+ updateProgress();
+}
+function resetQuiz(prefix,data,containerId,fbId){renderQuiz(containerId,data,prefix);document.getElementById(fbId).textContent='';updateProgress();}
+function checkArgAnswers(){checkQuiz('arg',argData,'argFeedback');}
+function resetArgAnswers(){resetQuiz('arg',argData,'argQuestions','argFeedback');}
+function checkPronounAnswers(){checkQuiz('pronoun',pronounData,'pronounFeedback');}
+function resetPronounAnswers(){resetQuiz('pronoun',pronounData,'pronounQuestions','pronounFeedback');}
+function checkExampleAnswers(){checkQuiz('example',exampleData,'exampleFeedback');}
+function resetExampleAnswers(){resetQuiz('example',exampleData,'exampleQuestions','exampleFeedback');}
 
-  if(Number(selected)===correct) {
-    score++;
-  } else {
-    buttons[Number(selected)].classList.add("incorrect");
+function toggleAnswer(btn){
+ const panel=document.getElementById(btn.dataset.target);
+ if(!panel.classList.contains('open')){
+  const sec=panel.closest('section');
+  const attempted=sec && (sec.querySelector('.option.selected') || [...sec.querySelectorAll('textarea,input')].some(el=>el.type==='checkbox'?el.checked:el.value.trim().length>0));
+  if(!attempted){
+   const old=btn.textContent;
+   btn.textContent='Make an attempt first — then show answers';
+   setTimeout(()=>{btn.textContent=old;},1800);
+   return;
   }
-
- });
-
- const feedback=document.getElementById(id+"Feedback");
-
- feedback.className="feedback "+(
-   score===questions.length?"good":"bad"
- );
-
- feedback.textContent=
- `You scored ${score}/${questions.length}. Answered: ${answered}/${questions.length}.`;
-
- updateProgress();
-
+ }
+ const open=panel.classList.toggle('open');
+ btn.textContent=open ? btn.textContent.replace('Show','Hide') : btn.textContent.replace('Hide','Show');
 }
 
-/* RESET QUIZZES */
-
-function resetQuiz(id) {
-
- renderQuiz(id);
-
- const feedback=document.getElementById(id+"Feedback");
-
- feedback.textContent="";
-
- updateProgress();
-
+function countWords(id,spanId){
+ const el=document.getElementById(id||'paragraph'); if(!el)return;
+ const t=el.value.trim();
+ const n=t?t.split(/\s+/).length:0;
+ document.getElementById(spanId||'wordCount').textContent=`${n} words${n<120?' — aim for 120–140 words.':n>140?' — try to stay within 120–140 words.':' — within the target range.'}`;
 }
 
-/* PROGRESS TRACKER */
+async function copySourceCode(){
+ const src='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+ const status=document.getElementById('copyStatus');
+ try{
+  await navigator.clipboard.writeText(src);
+  if(status)status.textContent='Скопировано! Теперь на GitHub: Add file → Create new file → вставьте код (Ctrl+V) и укажите имя файла, например ielts-articles-and-fixed-phrases.html';
+ }catch(e){
+  const fb=document.getElementById('copyFallback');
+  const ta=document.getElementById('copyFallbackText');
+  if(fb&&ta){ta.value=src;fb.style.display='block';ta.focus();ta.select();if(status)status.textContent='Автокопирование недоступно — код выделен в поле ниже, нажмите Ctrl+C (Cmd+C).';}
+ }
+}
 
-function updateProgress() {
+function copyPeelPlan(){
+ const para=document.getElementById('paragraph');
+ if(para.value.includes('P — Point:')){para.scrollIntoView({behavior:'smooth',block:'center'});para.focus();return;}
+ const parts=[['P — Point:','peelP'],['E — Explanation:','peelE1'],['E — Example:','peelE2'],['L — Link:','peelL']].map(pair=>{const v=document.getElementById(pair[1]).value.trim();return v?pair[0]+' '+v:'';}).filter(Boolean);
+ if(!parts.length){para.focus();return;}
+ para.value=parts.join('\n')+(para.value.trim()?'\n'+para.value.trim():'');
+ saveFields(); countWords();
+ para.scrollIntoView({behavior:'smooth',block:'center'}); para.focus();
+}
 
- const quizzes=["exercise1","exercise5"];
+const SAVE_KEY='kojak-block2-v2';
+function saveFields(){
+ try{
+  const data={};
+  document.querySelectorAll('textarea,input[type="text"],input.phrase-input').forEach((el,i)=>{data[el.id||('f'+i)]=el.value;});
+  document.querySelectorAll('input[type="checkbox"]').forEach((el,i)=>{data['cb'+i]=el.checked;});
+  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+  const n=document.getElementById('saveNote'); if(n)n.textContent='Saved automatically on this device.';
+ }catch(e){}
+}
+function loadFields(){
+ try{
+  const data=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');
+  document.querySelectorAll('textarea,input[type="text"],input.phrase-input').forEach((el,i)=>{const k=el.id||('f'+i); if(data[k])el.value=data[k];});
+  document.querySelectorAll('input[type="checkbox"]').forEach((el,i)=>{if(data['cb'+i])el.checked=true;});
+ }catch(e){}
+}
 
- const total=quizzes.reduce(
-   (sum,id)=>sum+quizData[id].length,0
- );
+let remaining=110*60,interval=null;
+function updateTimer(){document.getElementById('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');}
+function startTimer(){if(interval)return;interval=setInterval(()=>{if(remaining>0){remaining--;updateTimer()}else{pauseTimer();}},1000);}
+function pauseTimer(){clearInterval(interval);interval=null;}
+function resetTimer(){pauseTimer();remaining=110*60;updateTimer();}
 
+const sections=['ex1','ex2','ex3','arg','writing','homework'];
+function scorePass(el){
+ const fbs=[...el.querySelectorAll('.feedback')].filter(f=>/Your score:/.test(f.textContent));
+ if(!fbs.length)return false;
+ return fbs.every(f=>{const m=f.textContent.match(/Your score:\s*(\d+)\/(\d+)/);return m && +m[1]>=0.8*+m[2];});
+}
+function updateProgress(){
  let done=0;
-
- quizzes.forEach(id=>{
-
-  document.querySelectorAll(`#${id} .question`).forEach(q=>{
-
-   if(q.dataset.selected!==undefined)done++;
-
-  });
-
+ sections.forEach(id=>{
+  const el=document.getElementById(id); if(!el)return;
+  if(id==='writing'){
+    const wc=el.querySelector('#paragraph').value.trim().split(/\s+/).filter(Boolean).length;
+    if(wc>=100)done++;
+  }
+  else if(id==='ex3'){
+    const ins=[...el.querySelectorAll('.phrase-input')];
+    const ok=ins.filter(t=>t.classList.contains('ok')).length;
+    if(ins.length && ok>=Math.ceil(ins.length*0.8))done++;
+  }
+  else if(id==='ex1'){ if(scorePass(el))done++; }
+  else if(id==='arg'){
+    const tas=[...el.querySelectorAll('textarea')];
+    if(tas.length && tas.every(t=>t.value.trim().length>0) && scorePass(el))done++;
+  }
+  else if(el.querySelectorAll('textarea').length){
+    if([...el.querySelectorAll('textarea')].every(t=>t.value.trim().length>0))done++;
+  }
  });
-
- const written=document.querySelectorAll(".task textarea").length;
-
- const filled=[...document.querySelectorAll(".task textarea")]
- .filter(t=>t.value.trim()).length;
-
- const percentage=Math.round(
-   (done+filled)/(total+written)*100
- );
-
- document.getElementById("progressBar").style.width=
- percentage+"%";
-
+ const checks=document.querySelectorAll('.section-done');
+ if(checks.length && checks[0].checked) done=sections.length;
+ document.getElementById('progressText').textContent=`${done} of ${sections.length} sections completed`;
+ document.getElementById('progressBar').style.width=(done/sections.length*100)+'%';
 }
-
-/* WORD COUNT */
-
-document.getElementById("writing").addEventListener("input",function(){
-
- const words=this.value.trim()
- ?this.value.trim().split(/\s+/).length
- :0;
-
- document.getElementById("wordCount").textContent=words;
-
-});
-
-/* INITIALISE */
-
-document.querySelectorAll("textarea").forEach(t=>{
-
- t.addEventListener("input",updateProgress);
-
-});
-
-renderQuiz("exercise1");
-renderQuiz("exercise5");
-
-updateProgress();
-
+document.addEventListener('input',e=>{saveFields();if(e.target.matches('textarea')||e.target.matches('.phrase-input'))updateProgress();});
+document.addEventListener('change',()=>{saveFields();updateProgress();});
+renderChoices();renderRepairs();renderPhrases();renderSentences();renderQuiz('argQuestions',argData,'arg');renderQuiz('exampleQuestions',exampleData,'example');renderQuiz('pronounQuestions',pronounData,'pronoun');loadFields();updateTimer();updateProgress();if(document.getElementById('paragraph').value.trim())countWords();
 </script>
 
-</body>
-</html>
+
+</body></html>
